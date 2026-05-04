@@ -1,0 +1,10 @@
+{
+  "sections": [
+    { "id": "main",     "label": "Main Quests",      "icon": "🐉", "color": "rose",  "taskType": "main",     "enabled": true  },
+    { "id": "meeting",  "label": "Today's Meetings",  "icon": "📅", "color": "sky",   "taskType": "meeting",  "enabled": true  },
+    { "id": "side",     "label": "Side Quests",       "icon": "🌸", "color": "mint",  "taskType": "side",     "enabled": true  },
+    { "id": "boss",     "label": "Boss Encounters",   "icon": "☠️", "color": "lilac", "taskType": "boss",     "enabled": false },
+    { "id": "triage",   "label": "Triage Support",    "icon": "🧙", "color": "peach", "taskType": "triage",   "enabled": false },
+    { "id": "learning", "label": "Daily Learning",    "icon": "",   "color": "lilac", "taskType": "learning", "enabled": true  }
+  ]
+}

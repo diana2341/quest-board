@@ -1,0 +1,389 @@
+{
+  "taught": [],
+  "tracks": {
+    "swe": { "label": "Software Engineering", "icon": "⚙️" },
+    "fe": { "label": "Frontend", "icon": "🖥️" },
+    "ai": { "label": "AI Tools", "icon": "🤖" },
+    "data": { "label": "Data Engineering", "icon": "🗄️" }
+  },
+  "concepts": [
+    {
+      "id": "swe-php-vardump",
+      "track": "swe",
+      "title": "PHP debugging: var_dump as binary search, not random guessing",
+      "summary": "Every PHP developer uses var_dump() — but most use it reactively, one guess at a time. The strategic version is binary search: start at the point where data *should* be correct and work inward only if it is. If the function's input is wrong, the bug is upstream. If the input looks right but the output is wrong, the bug is in this function. This cuts investigation time roughly in half.",
+      "link": "https://www.php.net/manual/en/function.var-dump.php",
+      "challenge": "Try this in 10 min: Find a PHP function in Qgiv that transforms or processes data. Add `var_dump($input); die();` at the very top. Is the input what you expected? Write one sentence: 'The input was [correct/wrong] because...' Remove it when done. The goal is building the habit of checking inputs before assuming the bug is inside the function.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "fe-react-hooks-rules",
+      "track": "fe",
+      "title": "React hooks: the rules and when to use each one",
+      "summary": "useState stores a value and re-renders when it changes. useEffect runs code after render — usually for data fetching or subscriptions. useRef holds a value without triggering a re-render, great for DOM references or tracking a previous value. The two rules that trip everyone up: hooks can only be called at the top level (not inside loops or conditions), and only inside function components. Break these and React silently behaves in ways that are painful to debug.",
+      "link": "https://react.dev/reference/react/hooks",
+      "challenge": "Try this in 10 min: Find a React component in Qgiv that uses at least 2 hooks. For each hook call, write one sentence: 'This hook is here because...' If you can't finish the sentence confidently, that hook might be doing too much. Write down what you'd split it into.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "ai-claude-prompting",
+      "track": "ai",
+      "title": "Prompting Claude: context, role, and output format",
+      "summary": "Claude performs better when you give it three things upfront: context (what situation is this, what codebase, what constraints), a role (act as a senior PHP engineer reviewing this), and an output format (give me a numbered list, show only the changed lines, explain like I'm new to this). The most common prompting mistake is asking for a result without explaining the situation — Claude has to guess, and guesses wrong about things only you know.",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "challenge": "Try this in 10 min: Find a prompt you've used with Claude recently that gave a mediocre answer. Rewrite it with: 1) a one-sentence context, 2) an explicit role for Claude, 3) the format you want the answer in. Run both versions and write one sentence about what changed in the output.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-log-levels",
+      "track": "swe",
+      "title": "Log levels: reading logs like a story",
+      "summary": "Every log line has a severity level — ERROR means something broke, WARNING means something suspicious happened, INFO is normal progress, DEBUG is developer breadcrumbs. Most devs scan for ERROR and skip the rest, but the real story is usually in the WARNINGs just before a failure. Once you read logs as a narrative — what happened first, what changed, when it broke — investigations shrink from hours to minutes.",
+      "link": "https://docs.sentry.io/product/issues/",
+      "challenge": "Try this in 10 min: Find a recent Sentry error or error log from Qgiv. Write 3 sentences describing the event as a story: what was the system trying to do, what signal appeared first, and what line finally broke. Don't fix anything — just practice reading it as a sequence of events.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "fe-js-closures",
+      "track": "fe",
+      "title": "Closures: why your function still remembers that variable",
+      "summary": "A closure is a function that remembers the variables from the scope where it was created — even after that scope is gone. This is why a click handler can still reference a variable from the component that created it, why useState setters work, and why setTimeout callbacks sometimes log stale values. Once you understand closures, a whole category of subtle React bugs (stale state in useEffect, event handlers not updating) starts making sense.",
+      "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures",
+      "challenge": "Try this in 10 min: Open a React component in Qgiv that uses useEffect with a dependency array. For each variable inside the effect, ask: 'Is this from the outer scope?' Those are closures. Now look at the dependency array — is every outer-scope variable listed? If not, write down which one is missing and what bug that could cause.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "ai-claude-code-features",
+      "track": "ai",
+      "title": "Claude Code features you might not be using yet",
+      "summary": "Claude Code has several features that most people discover by accident: /memory for storing facts across sessions, custom skills (like the ones powering your quest board), MCP servers for connecting to Jira/Slack/GitHub directly, and the ability to run terminal commands. The biggest time-savers are MCP integrations — instead of copy-pasting ticket info, Claude can pull it directly. If you're mostly just chatting with it, you're using about 20% of what it can do.",
+      "link": "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "challenge": "Try this in 10 min: Type /help in Claude Code and read through the available commands. Pick one you've never used. Try it on something small right now — a question about a file, a memory save, or a slash command. Write one sentence: 'I didn't know Claude Code could do this.'",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-sentry-first-look",
+      "track": "swe",
+      "title": "Sentry: finding the broken line in 10 minutes",
+      "summary": "Sentry captures PHP exceptions and shows the full stack trace — the exact file and line that threw, every function call that led to it, and the request context at the moment of failure. A stack trace reads bottom-up (oldest call) to top (where it broke). Once you know how to read one, a 2-hour manual debugging session becomes a 10-minute triage.",
+      "link": "https://docs.sentry.io/product/issues/",
+      "challenge": "Try this in 15 min: Find one unresolved Sentry issue in the Qgiv project. Open the stack trace. Starting at the top frame, write one sentence per frame going down: 'This line was doing X.' Stop when you hit the frame where something looks wrong — that's your bug location. Don't fix it, just locate it and write it down.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "fe-css-layout",
+      "track": "fe",
+      "title": "Flexbox vs Grid: when to reach for each one",
+      "summary": "Flexbox is for laying out items in one direction — a row of buttons, a column of cards, aligning things along an axis. Grid is for two-dimensional layouts — rows AND columns at the same time, like a form with labels on the left and inputs on the right. The rule of thumb: if you're thinking about a single line of things, reach for flex. If you're thinking about a page section with rows and columns, reach for grid. Using flex for everything is why layouts get messy when content wraps.",
+      "link": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
+      "challenge": "Try this in 10 min: Find a layout in Qgiv that uses flexbox. Open it in Chrome DevTools, turn on the flexbox overlay (the little icon next to 'flex' in the Styles panel). Look at how the items are distributed. Now ask: would Grid have made this easier? Write one sentence about why flex was the right (or wrong) choice here.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "ai-mcp-servers",
+      "track": "ai",
+      "title": "MCP servers: giving Claude direct access to your tools",
+      "summary": "MCP (Model Context Protocol) servers are connections between Claude and external tools — Jira, Slack, GitHub, databases. Without MCP, you copy-paste info into Claude. With MCP, Claude fetches it directly. Your setup already has Jira and Slack wired in — that's why Claude can pull your tickets and check your messages without you pasting anything. New MCP servers can be added for almost any tool with an API, which means the more you configure, the less you manually copy-paste.",
+      "link": "https://docs.anthropic.com/en/docs/claude-code/mcp",
+      "challenge": "Try this in 10 min: In Claude Code, ask it to fetch your current Jira tickets directly without you pasting anything. If it works, write one sentence about what it returned. If it doesn't, check your MCP config and write down what's missing. The goal is understanding how Claude is (or isn't) connected to your tools.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-git-daily",
+      "track": "swe",
+      "title": "Git: the 6 commands you actually use every day",
+      "summary": "Most day-to-day git work uses six commands: status (what changed), diff (show me exactly what changed), log (what happened before), checkout (switch branch or restore a file), pull (get latest from remote), and branch (see or create branches). Understanding what each one is *showing you* — not just what it does — is what makes git feel like version control instead of magic.",
+      "link": "https://www.youtube.com/results?search_query=git+basics+for+beginners+tutorial",
+      "challenge": "Try this in 10 min: In any Qgiv repo, run `git log --oneline -10` and read the last 10 commit messages. Write a one-sentence summary of what changed in the last week based only on those messages. Notice which commit messages are clear vs. cryptic — that tells you something about the team's communication habits.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "fe-debugging-devtools",
+      "track": "fe",
+      "title": "Chrome DevTools: setting breakpoints instead of console.logging everything",
+      "summary": "console.log debugging works, but breakpoints are faster for anything complex. In the Sources panel, click a line number to set a breakpoint — Chrome pauses execution there and lets you inspect every variable at that exact moment. You can step line-by-line, jump into function calls, and watch values change in real time. The other underused tool: the Network tab filtered to XHR/Fetch shows every API call your page makes, its request body, and the response — no Postman needed for quick checks.",
+      "link": "https://developer.chrome.com/docs/devtools/javascript/",
+      "challenge": "Try this in 15 min: Find a component in Qgiv that makes an API call. Open DevTools → Network → Fetch/XHR. Trigger the call (submit a form, click a button). Find the request in the list, open it, and read the Response tab. Write one sentence about what the API returned. Then set a breakpoint on the line that handles the response and reload — see what the data looks like before it hits the component.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "ai-prompt-patterns",
+      "track": "ai",
+      "title": "Prompt patterns: chain of thought, few-shot, and step-back",
+      "summary": "Three patterns that consistently get better results: Chain of thought — ask Claude to 'think step by step' before answering, especially for logic or debugging. Few-shot — give 1–2 examples of the input/output you want before your real question, so Claude matches your format exactly. Step-back — when a direct question gives a shallow answer, first ask a broader version of the question, then use that answer as context for the specific one. These aren't tricks — they're how Claude's reasoning actually works better.",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/chain-of-thought",
+      "challenge": "Try this in 10 min: Pick a question you'd normally just ask Claude directly. Rewrite it using chain of thought ('think through this step by step before answering'). Run both versions. Write one sentence about whether the step-by-step version caught something the direct version missed.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-bash-navigate",
+      "track": "swe",
+      "title": "Bash: 6 commands that cover 90% of terminal work",
+      "summary": "Six commands cover most of what a PHP developer needs in the terminal: `ls` (what's here), `cd` (go somewhere), `pwd` (where am I), `grep` (find text in files), `cat` (read a file), and `|` (pipe output into the next command). The discomfort with the terminal usually comes from not knowing what a command will *output*, not from anything inherently hard about the commands themselves.",
+      "link": "https://www.youtube.com/results?search_query=bash+command+line+basics+for+beginners",
+      "challenge": "Try this in 10 min: Navigate to the Qgiv codebase root in your terminal. Run `ls` to see top-level folders. Then run `grep -r 'processPayment' . --include='*.php' -l` to find every PHP file that references processPayment. Write down what you found — that's grep doing in 3 seconds what manual file-browsing would take 10 minutes.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "fe-js-async",
+      "track": "fe",
+      "title": "Async/await: what's actually happening under the hood",
+      "summary": "JavaScript is single-threaded — it can only do one thing at a time. async/await doesn't change that; it just pauses the current function and lets other code run while waiting for a Promise to resolve. The common trap: forgetting await means you get a Promise object instead of the value, and your code keeps running with the wrong thing. The second trap: putting async/await inside a forEach loop — forEach doesn't wait for async callbacks, so all the awaits fire at once and resolve out of order.",
+      "link": "https://javascript.info/async-await",
+      "challenge": "Try this in 10 min: Find an async function in Qgiv that fetches data. Trace what happens if you remove one of the awaits — what would the variable hold? Write one sentence: 'Without await here, the code would receive a [Promise/wrong value] instead of [what it expects].' You don't have to change anything — just reason through it.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "ai-cursor-vs-claude-code",
+      "track": "ai",
+      "title": "Cursor vs Claude Code: when each one shines",
+      "summary": "Cursor is an IDE with AI built in — best for inline completions, quick edits, and staying in your editor flow. Claude Code is a terminal agent — best for multi-file changes, running commands, fetching from Jira/Slack, and tasks that need tool access. The practical difference: Cursor is great when you know what to type and want help finishing it. Claude Code is great when you're not sure what needs to change and want it to figure that out across multiple files. Most developers end up using both.",
+      "link": "https://www.cursor.com/",
+      "challenge": "Try this in 10 min: Think of the last 3 times you asked Claude for help. For each one, write which tool would have been faster — Cursor (you knew what to write, needed completion) or Claude Code (you needed it to reason and search). Notice if you have a pattern: are you using the right tool for the job?",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-reading-code-entry",
+      "track": "swe",
+      "title": "Reading unfamiliar code: follow one request end-to-end",
+      "summary": "The fastest way into an unfamiliar codebase is to pick one endpoint and trace a single request all the way through: URL → router → controller → service → database and back. Write each step as a numbered list as you go. You're building a map, not memorizing a maze — and writing it down is what makes it stick. Randomly reading files is slow; following one path is fast.",
+      "link": "https://www.youtube.com/results?search_query=how+to+read+and+understand+code+you+didn't+write",
+      "challenge": "Try this in 20 min: Pick one Qgiv endpoint you've worked with before. Starting from the route definition, trace the path to the database and back. Write it as a numbered list: '1. Route hits DonationController@store. 2. Controller calls DonationService@process.' Continue until you hit the SQL query. That numbered list is your mental model of this feature.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "fe-react-rerender",
+      "track": "fe",
+      "title": "Why React re-renders and how to stop the unnecessary ones",
+      "summary": "React re-renders a component when its state or props change. The hidden cost: every child component re-renders too, even if nothing changed for them. React.memo wraps a component and skips re-render if props didn't change. useCallback memoizes a function so it's not recreated every render (important when passing functions as props). useMemo memoizes an expensive calculation. You don't need these everywhere — only when a component is genuinely slow. Profile first with React DevTools, then optimize.",
+      "link": "https://react.dev/learn/render-and-commit",
+      "challenge": "Try this in 15 min: Open React DevTools in Chrome (install the extension if needed). Find a component in Qgiv that feels slow or renders a lot. Turn on 'Highlight updates when components render.' Interact with the page and watch which components flash. Write down any component that flashes more than you'd expect — that's your optimization candidate.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "ai-copilot",
+      "track": "ai",
+      "title": "GitHub Copilot: inline completions and when to trust them",
+      "summary": "GitHub Copilot suggests code as you type, completing functions, generating boilerplate, and writing tests. It's fastest for repetitive patterns — API route handlers, test cases, form validation. The thing most people don't know: Copilot's suggestions are based on the surrounding file context, so the more descriptive your function names and comments, the better its completions. The risk: accepting suggestions without reading them. Copilot confidently writes bugs. The skill is quick verification, not blind acceptance.",
+      "link": "https://docs.github.com/en/copilot/about-github-copilot/what-is-github-copilot",
+      "challenge": "Try this in 10 min: If you have Copilot access, open a file in VS Code and start writing a new function — just the name and opening brace. Watch what Copilot suggests. Accept a suggestion, then read every line of it carefully. Write one sentence about whether it did what you actually wanted. If you don't have Copilot, do the same exercise by asking Claude to complete the function instead.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-dry",
+      "track": "swe",
+      "title": "DRY: the principle that saves you from future-you",
+      "summary": "Don't Repeat Yourself means if you copy-paste logic twice, you now have two places to fix when requirements change — and you will forget one. In PHP, the most common violations are duplicated validation blocks, repeated database queries with slight condition differences, and copy-pasted formatting logic. The fix is almost always: extract a function with a name that says exactly what it does.",
+      "link": "https://www.freecodecamp.org/news/the-dry-principle-dont-repeat-yourself/",
+      "challenge": "Try this in 10 min: Open a PHP file in Qgiv you've recently worked on. Look for any block of 5+ lines that appears more than once, or any condition that gets checked in multiple places. Write down what is duplicated and what you would name the function you'd extract it into. Just name it — you don't have to refactor anything.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "fe-accessibility",
+      "track": "fe",
+      "title": "Accessibility basics: semantic HTML and why it matters",
+      "summary": "A screen reader navigates a page using HTML semantics — headings for structure, buttons for actions, labels tied to inputs. When a div has an onClick instead of a button, or a heading is just bold text, screen readers have nothing to work with. The common violations: clickable divs, images without alt text, form inputs without labels, and modals that trap keyboard focus. Fixing these isn't extra work — it's writing HTML the way it was designed to be used.",
+      "link": "https://web.dev/accessibility/",
+      "challenge": "Try this in 10 min: Open a Qgiv form in Chrome. Tab through it using only the keyboard — no mouse. Write down any place where tab focus jumps somewhere unexpected, gets trapped, or skips a field entirely. Each one is an accessibility issue. You don't have to fix them — just identifying them trains the eye.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "ai-code-review-with-ai",
+      "track": "ai",
+      "title": "Using AI for code review: what to trust vs. verify yourself",
+      "summary": "AI is fast and useful for code review — catching obvious bugs, suggesting better variable names, spotting missing edge cases. What it's unreliable at: understanding your specific business logic, knowing what's already tested elsewhere, and catching requirements mismatches (it can only see the code, not the ticket). The right mental model: AI review catches the things you'd catch on a good day. You still need to verify: does this match the ticket? Does this break anything else? Did the tests pass?",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "challenge": "Try this in 10 min: Take a PR you're reviewing (or one you've written). Ask Claude to review it. Compare what Claude flagged vs. what you noticed yourself. Write one thing Claude caught that you might have missed, and one thing you caught that Claude didn't mention. That gap is your calibration.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-solid-s",
+      "track": "swe",
+      "title": "SOLID — S: one class, one job",
+      "summary": "The S in SOLID is Single Responsibility: a class should have exactly one reason to change. A good test: can you describe what this class does in one sentence without the word 'and'? If a PHP controller sends emails AND formats responses AND queries the database, it has three reasons to change and three places for bugs to hide. Each 'and' is a responsibility that belongs in a separate class.",
+      "link": "https://laracasts.com/series/solid-principles-in-php",
+      "challenge": "Try this in 10 min: Pick a PHP class in Qgiv you've worked with recently. Write one sentence describing what it does. Count how many times you used the word 'and.' For each 'and,' write the name of the class that should own that responsibility. That's a refactoring map — even if you never run it, you've now diagnosed the design.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "fe-typescript-basics",
+      "track": "fe",
+      "title": "TypeScript: why types catch bugs before the browser does",
+      "summary": "TypeScript adds types to JavaScript — you declare what a variable is allowed to be, and the editor yells at you before you even run the code. The most useful types for day-to-day work: string, number, boolean, arrays (string[]), objects (interfaces), and union types (string | null). The thing that confuses people: TypeScript only exists at compile time. It disappears at runtime. So TypeScript can't catch a bug caused by a bad API response — only bugs caused by your own code misusing a value it already has.",
+      "link": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      "challenge": "Try this in 10 min: Find a TypeScript file in Qgiv that defines an interface or type. Read it. Then find where that type is used. Write one sentence: 'This type prevents the bug where...' If you can't finish it, the type might be too loose (like `any`) — write what a better type would look like instead.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "ai-other-tools",
+      "track": "ai",
+      "title": "AI tools beyond Claude: ChatGPT, Gemini, and Perplexity",
+      "summary": "Different AI tools have different strengths. ChatGPT (OpenAI) has a large plugin ecosystem and is good for general reasoning and document analysis. Gemini (Google) is strong for things connected to Google Workspace and has a very large context window. Perplexity is built for research — it cites sources and searches the web by default, making it better than Claude for 'what's the current best practice for X' questions. Claude is generally strongest for coding tasks, long documents, and following complex instructions. Knowing which to reach for saves time.",
+      "link": "https://www.perplexity.ai/",
+      "challenge": "Try this in 10 min: Take one question you'd normally ask Claude. Ask the same question to either ChatGPT or Perplexity (both have free tiers). Write one sentence comparing the answers: which was more useful, and why? This isn't about picking a winner — it's about knowing when to switch tools.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-service-repository",
+      "track": "swe",
+      "title": "Service + Repository: the pattern that thins controllers",
+      "summary": "A Repository handles data access only — it knows about tables and queries, nothing else. A Service handles business logic only — it knows about rules, calculations, and orchestration. A Controller handles HTTP only — receive a request, call a Service, return a response. When each layer does exactly one job, bugs stop hiding behind each other and new developers can follow the code without a tour guide.",
+      "link": "https://laracasts.com/series/design-patterns-in-php",
+      "challenge": "Try this in 15 min: Find a Repository class in Qgiv. Write one sentence per method: 'This method does X with the database.' Then find the Service that calls it and write one sentence per method: 'This method enforces the business rule that X.' Notice where the line between data access and business logic is clean — and where it isn't.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "fe-performance",
+      "track": "fe",
+      "title": "Web performance: what actually makes pages slow",
+      "summary": "Most frontend slowness comes from four things: too many network requests (every import, image, and API call adds time), JavaScript that blocks rendering (large bundles parsed before the page shows), layout thrash (reading and writing to the DOM alternately forces recalculation), and images that aren't sized or compressed. The Lighthouse tab in Chrome DevTools scores your page and tells you exactly which of these is hurting you — no guessing required.",
+      "link": "https://web.dev/performance/",
+      "challenge": "Try this in 15 min: Open any Qgiv page in Chrome. Open DevTools → Lighthouse tab → run a Performance audit (desktop mode). Read the first 3 'Opportunities' it lists. Write one sentence for each: 'This is slow because...' You don't have to fix anything — diagnosing accurately is the first skill.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "swe-unit-test-anatomy",
+      "track": "swe",
+      "title": "Unit tests: what they actually test and why",
+      "summary": "A unit test tests one function in isolation: give it a known input, assert the output matches what you expect. If your test requires setting up a database, a file system, or an HTTP call, it's not a unit test — it's an integration test. Both matter, but they fail for different reasons and tell you different things. Knowing which you're writing is the first step to tests that actually tell you something useful when they break.",
+      "link": "https://phpunit.de/getting-started/phpunit-11.html",
+      "challenge": "Try this in 10 min: Find a pure PHP function in Qgiv — one that takes inputs and returns an output without touching the database. Write a test plan in plain English: 'Given input X, I expect output Y. Given bad input Z, I expect exception W.' Write 3 test cases. No PHP code yet — just the plan. Planning the test is the hardest and most skipped part.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "fe-testing-rtl",
+      "track": "fe",
+      "title": "React Testing Library: test what the user sees, not the implementation",
+      "summary": "React Testing Library renders your component and lets you query it the way a user would — find by text, by label, by role. The core principle: don't test implementation details (internal state, method calls). Test what actually appears on screen. This is why `getByText('Submit')` is better than `getByTestId('submit-btn')` — the first breaks if the button text changes (a real bug); the second breaks if you rename an internal attribute (a refactor, not a bug).",
+      "link": "https://testing-library.com/docs/react-testing-library/intro/",
+      "challenge": "Try this in 15 min: Find a React component test in Qgiv. Read through the queries it uses — getBy*, queryBy*, findBy*. For each one, write: 'This is querying by [role/text/label/testId].' Then check: could a user actually find this element the same way? If it's using testId for something that has visible text, write a version that uses getByText instead.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "swe-honeycomb-tracing",
+      "track": "swe",
+      "title": "Honeycomb: following a slow request through the system",
+      "summary": "Honeycomb records distributed traces — the full journey of one request through your system, with every step timed. Where logs say 'something went wrong here,' a Honeycomb trace says 'this step took 4.2 seconds, everything else was fast.' A span is one step of the journey; a trace is all spans stitched together in time order. This is how you answer 'why is this endpoint slow' in 5 minutes instead of 2 hours.",
+      "link": "https://docs.honeycomb.io/get-started/",
+      "challenge": "Try this in 10 min: Ask a teammate where to find Honeycomb for Qgiv, or look for a slow endpoint you know about. Find one trace for a slow request. Write down: how many spans are in the trace, which one is slowest, and what that step is doing. That slow span is your optimization target — and you found it without reading a single line of code.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-kafka-intro",
+      "track": "swe",
+      "title": "Kafka: the world's most patient event bus",
+      "summary": "Kafka is a message queue that holds events in order until something is ready to process them. A producer puts a message into a topic; a consumer reads from that topic at its own pace. The key difference from a direct function call: the producer doesn't wait for the consumer. This decoupling is why Kafka is used for high-volume events — you can notify 15 downstream systems without slowing down the original action.",
+      "link": "https://kafka.apache.org/intro",
+      "challenge": "Try this in 10 min: Read the linked intro. Then write in your own words: what problem does Kafka solve that a direct function call can't? Give a specific example using a Qgiv donation event — name 3 things that need to happen when a donation comes in, and explain why Kafka makes that better than 3 synchronous calls in the same request.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "swe-playwright-e2e",
+      "track": "swe",
+      "title": "Playwright: end-to-end tests that click like a user",
+      "summary": "Playwright is a browser automation framework that tests what actually happens in the browser — navigate here, click this button, fill this form, assert this text appeared. Unlike unit tests that verify logic in isolation, Playwright tests the full stack at once: your server code, your database, your HTML, your JavaScript, all running together in a real browser. Its killer feature is codegen: it watches you use the app and writes the test code for you, so your first working test can exist before you've learned the API.",
+      "link": "https://playwright.dev/docs/intro",
+      "challenge": "Try this in 20 min: In a scratch folder, run `npm init playwright@latest` and accept the defaults. Then run `npx playwright codegen http://localhost:8080` — this opens your Quest Board in a recording session. Click a quest card, mark it done, then stop the recorder. Open the generated test file and read what Playwright wrote. Run `npx playwright test` and watch it replay your actions in a browser window. That's a working E2E test you produced without writing a line from scratch.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "data-explain-basics",
+      "track": "data",
+      "title": "EXPLAIN: the X-ray for slow queries",
+      "summary": "MySQL's EXPLAIN command shows you what the database plans to do before running your query — which indexes it'll use, how many rows it'll scan, and whether it's hitting the whole table. The most important column to read first is `type`: if it says `ALL`, that's a full table scan and almost always the bottleneck. Running EXPLAIN before optimizing any query is the difference between guessing and knowing.",
+      "link": "https://dev.mysql.com/doc/refman/8.0/en/using-explain.html",
+      "challenge": "Try this in 15 min: Find one slow query from a recent Qgiv ticket or one you've written yourself. Run `EXPLAIN SELECT ...` in front of it in your local DB. Write down exactly what the `type` column says, how many rows MySQL estimates scanning, and whether it says 'Using index.' That's your diagnostic baseline.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "data-joins-refresher",
+      "track": "data",
+      "title": "Joins: what happens when rows don't match",
+      "summary": "INNER JOIN returns rows where both sides match — donors who have donations. LEFT JOIN returns everything on the left plus matches on the right, with NULLs where nothing matched — donors whether or not they've donated. The trick to remembering which is which: ask 'what do I want to happen when a left-side row has no match on the right?' Keep it → LEFT JOIN. Only matched pairs → INNER JOIN.",
+      "link": "https://www.w3schools.com/sql/sql_join.asp",
+      "challenge": "Try this in 10 min: Write two versions of the same query against Qgiv data — one with INNER JOIN and one with LEFT JOIN between two related tables. Run both. Write one sentence describing the difference in row count and why it changed. That difference *is* the definition of those join types.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "data-normalization-1nf",
+      "track": "data",
+      "title": "First Normal Form: one thing per cell",
+      "summary": "First Normal Form (1NF) says each cell holds exactly one value and each row is uniquely identifiable. A table with phone1, phone2, phone3 columns violates 1NF — that's a repeating group that should be a separate phones table. A cell containing 'tag1,tag2,tag3' as a comma-separated string also violates it. The rule of thumb: if you find yourself doing string parsing in SQL to extract a value from a cell, that cell isn't in 1NF.",
+      "link": "https://www.youtube.com/results?search_query=database+normalization+first+normal+form+explained",
+      "challenge": "Try this in 10 min: Look at one table in the Qgiv database you've worked with recently. Hunt for columns that store comma-separated values, numbered suffixes (address1/address2), or JSON blobs. Write down what you find. For each violation, sketch what the normalized version would look like — just a table name and column list is enough.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "data-normalization-2nf-3nf",
+      "track": "data",
+      "title": "2NF and 3NF: chasing out hidden dependencies",
+      "summary": "Second Normal Form says every non-key column must depend on the whole primary key. Third Normal Form says every non-key column must describe only the row itself — not something else. A donations table with a 'donor_city' column violates 3NF because city describes the donor, not the donation. These violations create update anomalies: update the city in one row but miss another, and your data silently becomes inconsistent.",
+      "link": "https://www.youtube.com/results?search_query=second+third+normal+form+database+explained",
+      "challenge": "Try this in 15 min: Find a table in the Qgiv DB with more than 10 columns. For each non-key column, ask: 'Does this describe this row, or something else (a person, an org, a campaign)?' Write down any columns that describe something outside the row — those are normalization violations and candidates for their own table.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "data-indexes-how-they-work",
+      "track": "data",
+      "title": "Indexes: what's physically happening under the hood",
+      "summary": "An index is a sorted copy of one or more columns MySQL maintains alongside the table — like a book's index pointing to page numbers instead of reading every page. Adding the right index turns a 10-second full table scan into a 0.1-second lookup. The hidden cost: every INSERT and UPDATE also updates the index, so indexes aren't free and the skill is knowing which columns are worth it.",
+      "link": "https://use-the-index-luke.com/sql/anatomy",
+      "challenge": "Try this in 15 min: Read the linked page (it's short and excellent). Then pick one table in the Qgiv DB you work with regularly. Run `SHOW INDEX FROM table_name;` in your local DB. Write down which columns are indexed and think of a query you've written — does its WHERE clause use those columns? If not, it's likely doing a full scan.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "data-etl-map",
+      "track": "data",
+      "title": "ETL: mapping the journey data takes",
+      "summary": "ETL stands for Extract, Transform, Load. Extract: pull data from the source exactly as-is. Transform: clean, reshape, validate, convert types. Load: write to the destination. The most common ETL bugs happen at the Transform step — bad data gets silently mishandled. The second most common happen at boundaries: encoding mismatches, null handling, type coercions gone wrong.",
+      "link": "https://aws.amazon.com/what-is/etl/",
+      "challenge": "Try this in 10 min: Think of one data import, migration, or sync job you've worked on in Qgiv. Map it as a numbered list: 1) Source — what is it, what format? 2) Transform steps — list each one explicitly. 3) Destination — what table/format? Write it down. That map tells you exactly where to add a log line when it breaks next time.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "data-etl-debug",
+      "track": "data",
+      "title": "Debugging a broken ETL: source → transform → destination",
+      "summary": "When an ETL breaks, the fastest fix comes from checking in order: first, is the source data valid? Second, is each transform step producing correct output? Third, did the load actually succeed? Working backwards from the destination wastes time. Go source → transform → destination — the bug reveals itself at exactly the step where output first looks wrong.",
+      "link": "https://aws.amazon.com/what-is/etl/",
+      "challenge": "Try this in 15 min: Find an ETL job or data import script in the Qgiv codebase. Map where you would add a log statement at each of the 3 checkpoints: after extract, after transform, before load. Write the file path and approximate line number for each insertion point. You don't have to add the logs — just find where they'd go.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "data-olap-oltp-deep",
+      "track": "data",
+      "title": "OLAP vs OLTP: why analytics crush your MySQL",
+      "summary": "OLTP databases like Qgiv's MySQL are optimized for many small fast transactions — insert a donation, update a donor, read one row by ID. OLAP systems like Redshift or BigQuery are optimized for few, large analytical reads — sum all donations by state across 5 years and millions of rows. Running analytics against an OLTP database is why that report takes 45 seconds: the storage format, indexing, and execution engine are all wrong for that workload.",
+      "link": "https://aws.amazon.com/compare/the-difference-between-olap-and-oltp/",
+      "challenge": "Try this in 10 min: Think of the slowest query or report you've encountered in Qgiv. Write two sentences: 1) What makes it 'analytical' rather than 'transactional' — aggregations, date ranges, joins across millions of rows? 2) Would an OLAP system help, and what would be the tradeoff of moving that query there?",
+      "difficulty": "snack"
+    },
+    {
+      "id": "data-warehouse-basics",
+      "track": "data",
+      "title": "Data warehouses: fact tables and the star schema",
+      "summary": "A data warehouse organizes data into fact tables (things that happened — donations, transactions, page views) and dimension tables (context — donors, campaigns, organizations, dates). The star schema puts one fact table in the center with dimension tables branching out. This structure makes analytical queries fast because joins follow a predictable pattern instead of navigating a normalized transactional schema designed for writes.",
+      "link": "https://aws.amazon.com/what-is/data-warehouse/",
+      "challenge": "Try this in 15 min: Design a minimal star schema for Qgiv donation data in a text file. Start with a 'donations' fact table — what measures does it hold? Then name 3 dimension tables it joins to and list their key columns. That's a working data warehouse design, and you probably already know most of what goes in it.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "data-databricks",
+      "track": "data",
+      "title": "Databricks: what it is and where it fits",
+      "summary": "Databricks is a cloud data platform built on Apache Spark. It runs big data processing jobs — transforming millions of records, building pipelines, running complex analytics — much faster than a traditional database can. If MySQL is your application database and Redshift is your reporting database, Databricks is the engine room for transforming data between them at scale. You don't need it until queries involve hundreds of millions of rows or complex multi-step transformations.",
+      "link": "https://docs.databricks.com/en/introduction/index.html",
+      "challenge": "Try this in 10 min: Read the linked intro (it's short). Write 2 sentences: what problem does Databricks solve that Redshift alone can't, and name one hypothetical Qgiv data task that might benefit from it someday — even if it's years out. This is about building vocabulary to talk about the concept, not use it today.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "data-retention-advanced",
+      "track": "data",
+      "title": "Data retention: beyond logs to donor PII and financials",
+      "summary": "You already wrote a retention policy for logs — now apply the same thinking to harder categories. Donor PII is governed by state privacy laws. Financial records may need to be kept 7 years for IRS audit purposes. The concept you may not have hit yet: 'legal hold' — data that would normally be deleted but must be preserved because of pending litigation or regulatory audit. Legal hold overrides the retention schedule.",
+      "link": "https://www.techtarget.com/searchdatamanagement/definition/data-retention-policy",
+      "challenge": "Try this in 10 min: For the Qgiv donations and donors tables, write one row per major data category — PII, financial, audit trail: what's the data, how long should it be kept, and what happens at the end of that period (delete, anonymize, archive)? Compare your instincts to whatever Qgiv's current retention docs say. The differences are the questions worth asking.",
+      "difficulty": "snack"
+    }
+  ]
+}

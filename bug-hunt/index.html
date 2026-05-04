@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bug Hunt 🐛</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ── Light mode — Select * (Mario) theme ── */
+    :root {
+      --bg:      #EEF6FF;
+      --bg2:     #FFFFFF;
+      --bg3:     #E0EFFF;
+      --border:  #BAD4F5;
+      --border2: #8BB8EF;
+      --ink:     #1A1A2E;
+      --ink2:    #3D3D6B;
+      --ink3:    #6B6B9B;
+      --crit:    #E52222;  --crit-lt: #FDEAEA;
+      --high:    #F97316;  --high-lt: #FEF0E4;
+      --med:     #EAB308;  --med-lt:  #FEFAE4;
+      --low:     #4CAF50;  --low-lt:  #E8F5EE;
+      --acc:     #7B4FC9;  --acc-lt:  #F0EBFB;
+      --acc2:    #4A2490;
+      --mint:    #1B5E20;
+      --shadow:  rgba(26,143,227,.15);
+      --r:       12px;
+    }
+
+    /* ── Dark mode ── */
+    body[data-mode="dark"] {
+      --bg:      #0B0E18;
+      --bg2:     #111526;
+      --bg3:     #181D32;
+      --border:  #222840;
+      --border2: #2E3755;
+      --ink:     #DDE6F8;
+      --ink2:    #8A9FC0;
+      --ink3:    #445070;
+      --crit:    #FF5252;  --crit-lt: #260808;
+      --high:    #FF9442;  --high-lt: #231208;
+      --med:     #F9C74F;  --med-lt:  #221C06;
+      --low:     #4ADE80;  --low-lt:  #06200E;
+      --acc:     #8B5CF6;  --acc-lt:  #160C38;
+      --acc2:    #A78BFA;
+      --mint:    #34D399;
+      --shadow:  rgba(0,0,0,.35);
+    }
+
+    /* ── Cause palette — light ── */
+    .cause-medical      { --ci:#FDF0F3; --cb:#E0B4C4; --ct:#8B3A4A; --ch:#C97B8A; }
+    .cause-conservation { --ci:#EFFAF2; --cb:#AEDCBA; --ct:#2A6B3A; --ch:#5A9B6A; }
+    .cause-animals      { --ci:#FEF6EE; --cb:#F0C898; --ct:#8A5010; --ch:#D4891A; }
+    .cause-faith        { --ci:#FFF0F0; --cb:#F0AAAA; --ct:#8B2020; --ch:#C83030; }
+    .cause-education    { --ci:#EDF5FC; --cb:#A8CFF0; --ct:#2A5A8B; --ch:#4A85C9; }
+    .cause-veterans     { --ci:#EFF5ED; --cb:#AACCA5; --ct:#2A5A25; --ch:#5A8A4A; }
+    .cause-community    { --ci:#F8F0FC; --cb:#D0A8E8; --ct:#6A3A8B; --ch:#9B6AB0; }
+
+    /* ── Cause palette — dark ── */
+    body[data-mode="dark"] .cause-medical      { --ci:#2A0810; --cb:#5A1825; --ct:#F0A0B5; --ch:#E8809A; }
+    body[data-mode="dark"] .cause-conservation { --ci:#061A0A; --cb:#1E5028; --ct:#90D8A0; --ch:#60C878; }
+    body[data-mode="dark"] .cause-animals      { --ci:#1A0E02; --cb:#5A3808; --ct:#F0BE80; --ch:#D89840; }
+    body[data-mode="dark"] .cause-faith        { --ci:#200808; --cb:#5A1818; --ct:#F09090; --ch:#E06060; }
+    body[data-mode="dark"] .cause-education    { --ci:#060E1A; --cb:#1A3C60; --ct:#90C8F0; --ch:#60A8E0; }
+    body[data-mode="dark"] .cause-veterans     { --ci:#060E04; --cb:#1A3C18; --ct:#90CA88; --ch:#60A858; }
+    body[data-mode="dark"] .cause-community    { --ci:#160A28; --cb:#4A2468; --ct:#D0A8F8; --ch:#A878E0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      transition: background .2s, color .2s;
+    }
+
+    /* ── Header ── */
+    .hdr {
+      background: var(--bg2);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .hdr-logo {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 21px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hdr-logo .ico { font-size: 26px; }
+    .hdr-sub { font-size: 11px; color: var(--ink3); font-weight: 700; letter-spacing: .6px; text-transform: uppercase; margin-top: 1px; }
+    .hdr-stats { display: flex; gap: 10px; margin-left: auto; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--bg3);
+      border: 1.5px solid var(--border2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 13px;
+      color: var(--ink2);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .stat-pill b { color: var(--ink); font-size: 15px; }
+    .mode-btn {
+      background: var(--bg3);
+      border: 1.5px solid var(--border2);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all .15s;
+      line-height: 1;
+    }
+    .mode-btn:hover { border-color: var(--acc); }
+    .back-btn {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink3);
+      text-decoration: none;
+      border: 1.5px solid var(--border2);
+      border-radius: 8px;
+      padding: 5px 13px;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .back-btn:hover { color: var(--ink2); border-color: var(--acc); }
+
+    /* ── Filters ── */
+    .filters { padding: 18px 28px 0; display: flex; flex-direction: column; gap: 10px; }
+    .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-label {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--ink3);
+      width: 62px;
+      flex-shrink: 0;
+    }
+    .filt {
+      background: var(--bg3);
+      border: 1.5px solid var(--border2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 13px;
+      color: var(--ink2);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .filt:hover { color: var(--ink); border-color: var(--border2); }
+
+    /* Severity active states */
+    .filt.on.f-all  { background: var(--acc-lt);  border-color: var(--acc);  color: var(--acc2); }
+    .filt.on.f-crit { background: var(--crit-lt); border-color: var(--crit); color: var(--crit); }
+    .filt.on.f-high { background: var(--high-lt); border-color: var(--high); color: var(--high); }
+    .filt.on.f-med  { background: var(--med-lt);  border-color: var(--med);  color: var(--med); }
+    .filt.on.f-low  { background: var(--low-lt);  border-color: var(--low);  color: var(--low); }
+
+    /* Cause active states — use cause CSS vars */
+    .filt.cause-filt.on {
+      background: var(--ci);
+      border-color: var(--cb);
+      color: var(--ct);
+    }
+    .filt.f-cause-all.on { background: var(--acc-lt); border-color: var(--acc); color: var(--acc2); }
+
+    /* Age filter active states */
+    .filt.on.f-age-all     { background: var(--acc-lt);  border-color: var(--acc);  color: var(--acc2); }
+    .filt.on.f-age-fresh   { background: var(--low-lt);  border-color: var(--low);  color: var(--low); }
+    .filt.on.f-age-aging   { background: var(--med-lt);  border-color: var(--med);  color: var(--med); }
+    .filt.on.f-age-old     { background: var(--high-lt); border-color: var(--high); color: var(--high); }
+    .filt.on.f-age-ancient { background: var(--crit-lt); border-color: var(--crit); color: var(--crit); }
+
+    /* Bounty multiplier badge */
+    .xp-mult {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      margin-left: 4px;
+      background: var(--high-lt);
+      color: var(--high);
+      border: 1px solid var(--high);
+    }
+    .xp-mult.x3 { background: var(--crit-lt); color: var(--crit); border-color: var(--crit); }
+
+    /* ── Status tags ── */
+    .status-tag {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .status-todo       { background: var(--acc-lt);  color: var(--acc2); border: 1px solid var(--acc); }
+    .status-inprogress { background: #E3F0FF;         color: #1A5FA8;     border: 1px solid #7BAED8; }
+    .status-backlog    { background: var(--bg3);      color: var(--ink3); border: 1px solid var(--border2); }
+    .status-other      { background: var(--bg3);      color: var(--ink3); border: 1px solid var(--border2); }
+    body[data-mode="dark"] .status-inprogress { background: #0C1E38; color: #7BAED8; border-color: #2A4A70; }
+
+    /* Backlog card — dashed border, slightly dimmed */
+    .bcard.is-backlog { opacity: .72; border-style: dashed; }
+    .bcard.is-backlog:hover { opacity: .88; box-shadow: 0 3px 12px var(--shadow); }
+
+    /* Non-squashable action labels */
+    .status-action {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink3);
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--bg3);
+      border: 1.5px solid var(--border2);
+    }
+
+    /* Status filter active states */
+    .filt.on.f-st-all        { background: var(--acc-lt);  border-color: var(--acc);     color: var(--acc2); }
+    .filt.on.f-st-todo       { background: var(--acc-lt);  border-color: var(--acc);     color: var(--acc2); }
+    .filt.on.f-st-inprogress { background: #E3F0FF;         border-color: #7BAED8;        color: #1A5FA8; }
+    .filt.on.f-st-backlog    { background: var(--bg3);      border-color: var(--border2); color: var(--ink3); }
+
+    /* ── Main ── */
+    .main { padding: 20px 28px 60px; }
+
+    /* ── Card grid ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    /* ── Section label ── */
+    .sec-lbl {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--ink3);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-cnt { background: var(--bg3); border-radius: 10px; padding: 1px 10px; font-size: 11px; }
+
+    /* ── Bug card ── */
+    .bcard {
+      background: var(--bg2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px 18px 14px;
+      border-left-width: 4px;
+      transition: border-color .18s, box-shadow .18s;
+      box-shadow: 0 1px 4px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .bcard:hover { box-shadow: 0 3px 12px var(--shadow); }
+    .bcard.sev-critical,
+    .bcard.sev-high,
+    .bcard.sev-medium,
+    .bcard.sev-low { border-left-color: var(--cb, var(--border2)); }
+    .bcard.done { opacity: .38; pointer-events: none; }
+    .bcard.done .btitle { text-decoration: line-through; }
+
+    /* Cause-tinted card gradient */
+    .bcard.has-cause {
+      background: linear-gradient(145deg, var(--ci) 0%, var(--bg2) 60%);
+    }
+
+    /* Help phrase */
+    .help-phrase {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 12px;
+      letter-spacing: .3px;
+      margin-bottom: 4px;
+      color: var(--ch, var(--ink3));
+    }
+    .help-phrase.no-cause { color: var(--ink3); }
+
+    /* Inspirational banner */
+    .inspire-banner {
+      margin: 14px 28px 0;
+      background: var(--bg3);
+      border: 1.5px solid var(--border2);
+      border-radius: var(--r);
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink2);
+      line-height: 1.4;
+    }
+    .inspire-ico { font-size: 22px; flex-shrink: 0; }
+
+    .bcard-head { margin-bottom: 10px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; padding-right: 72px; }
+
+    .sev-tag {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .sev-tag.sev-critical { background: var(--crit-lt); color: var(--crit); border: 1px solid var(--crit); }
+    .sev-tag.sev-high     { background: var(--high-lt); color: var(--high); border: 1px solid var(--high); }
+    .sev-tag.sev-medium   { background: var(--med-lt);  color: var(--med);  border: 1px solid var(--med); }
+    .sev-tag.sev-low      { background: var(--low-lt);  color: var(--low);  border: 1px solid var(--low); }
+
+    /* Cause tag inherits cause CSS vars */
+    .cause-tag {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      background: var(--ci);
+      color: var(--ct);
+      border: 1px solid var(--cb);
+    }
+
+    .bcard-meta { }
+    .bkey { font-family: 'Fredoka One', sans-serif; font-size: 11px; color: var(--ink3); margin-bottom: 3px; }
+    .btitle { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .bdesc { font-size: 13px; color: var(--ink2); margin-top: 5px; line-height: 1.5; }
+
+    /* ── Org callout ── */
+    .org-callout {
+      margin-top: auto;
+      padding-top: 12px;
+      border-radius: 9px;
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--ci, var(--bg3));
+      border: 1.5px solid var(--cb, var(--border2));
+    }
+    .org-callout.no-cause {
+      background: var(--bg3);
+      border-color: var(--border2);
+    }
+    .org-ico { font-size: 20px; flex-shrink: 0; line-height: 1; margin-top: 1px; }
+    .org-body { flex: 1; min-width: 0; }
+    .org-name {
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 13px;
+      color: var(--ch, var(--ink3));
+      margin-bottom: 2px;
+    }
+    .org-mission { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+
+    /* ── Actions ── */
+    .bcard-acts { display: flex; align-items: center; gap: 10px; margin-top: 13px; }
+    .squash-btn {
+      background: linear-gradient(to bottom, #7DC272, #5F9A56);
+      border: none;
+      border-radius: 9px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.18);
+      padding: 8px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity .15s, transform .1s;
+    }
+    .squash-btn:hover { opacity: .88; transform: scale(1.04); }
+    body[data-mode="dark"] .squash-btn { background: #3D5C3A; }
+    .squash-btn:active { transform: scale(.97); }
+    .card-bug-ico { font-size: 20px; line-height: 1; }
+    .xp-tag {
+      position: absolute;
+      top: 13px;
+      right: 15px;
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 13px;
+      color: var(--ch, var(--ink3));
+    }
+    .jira-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink3);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .jira-link:hover { color: var(--acc2); }
+
+    /* ── Done section ── */
+    .done-toggle {
+      background: none;
+      border: none;
+      font-family: 'Fredoka One', sans-serif;
+      font-size: 14px;
+      color: var(--mint);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0;
+      margin: 20px 0 10px;
+    }
+    .done-toggle:hover { opacity: .8; }
+
+    /* ── Empty states ── */
+    .empty { text-align: center; padding: 70px 40px; }
+    .empty-ico { font-size: 58px; margin-bottom: 14px; }
+    .empty-title { font-family: 'Fredoka One', sans-serif; font-size: 24px; color: var(--ink); margin-bottom: 8px; }
+    .empty-sub { font-size: 14px; color: var(--ink2); line-height: 1.6; }
+    .empty-sub strong { color: var(--acc2); }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bg2);
+      border: 2px solid var(--acc);
+      border-radius: var(--r);
+      padding: 14px 20px;
+      max-width: 440px;
+      width: 92vw;
+      box-shadow: 0 8px 40px var(--shadow);
+      opacity: 0;
+      transition: all .28s cubic-bezier(.34,1.56,.64,1);
+      z-index: 500;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-row { display: flex; align-items: flex-start; gap: 12px; }
+    .toast-ico { font-size: 26px; flex-shrink: 0; }
+    .toast-title { font-family: 'Fredoka One', sans-serif; font-size: 16px; color: var(--ink); margin-bottom: 3px; }
+    .toast-msg { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+
+    /* ── Confetti ── */
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 400; }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<header class="hdr">
+  <div class="hdr-logo">
+    <span class="ico">🐛</span>
+    <div>
+      <div>Bug Hunt</div>
+      <div class="hdr-sub">DATA · Open Bugs</div>
+    </div>
+  </div>
+  <div class="hdr-stats">
+    <div class="stat-pill">🐛 <b id="s-rem">—</b> remaining</div>
+    <div class="stat-pill">⚡ <b id="s-xp">0</b> XP today</div>
+    <div class="stat-pill">🌍 <b id="s-orgs">0</b> orgs helped</div>
+  </div>
+  <button class="mode-btn" onclick="toggleMode()" id="mode-btn" title="Toggle light/dark mode">🌙</button>
+  <a href="../" class="back-btn">← Quest Board</a>
+</header>
+
+<div class="filters">
+  <div class="filter-row">
+    <div class="filter-label">Severity</div>
+    <button class="filt f-all on"  onclick="setSev('all',this)">All</button>
+    <button class="filt f-crit"    onclick="setSev('critical',this)">🔴 Critical</button>
+    <button class="filt f-high"    onclick="setSev('high',this)">🟠 High</button>
+    <button class="filt f-med"     onclick="setSev('medium',this)">🟡 Medium</button>
+    <button class="filt f-low"     onclick="setSev('low',this)">🟢 Low</button>
+  </div>
+  <div class="filter-row">
+    <div class="filter-label">Cause</div>
+    <button class="filt f-cause-all on"                        onclick="setCause('all',this)">All</button>
+    <button class="filt cause-filt cause-medical"              onclick="setCause('medical',this)">🏥 Medical</button>
+    <button class="filt cause-filt cause-conservation"        onclick="setCause('conservation',this)">🌿 Conservation</button>
+    <button class="filt cause-filt cause-animals"             onclick="setCause('animals',this)">🐾 Animals</button>
+    <button class="filt cause-filt cause-faith"               onclick="setCause('faith',this)">⛪ Faith</button>
+    <button class="filt cause-filt cause-education"           onclick="setCause('education',this)">🎓 Education</button>
+    <button class="filt cause-filt cause-veterans"            onclick="setCause('veterans',this)">💪 Veterans</button>
+    <button class="filt cause-filt cause-community"           onclick="setCause('community',this)">💜 Community</button>
+  </div>
+  <div class="filter-row">
+    <div class="filter-label">Age</div>
+    <button class="filt f-age-all on"     onclick="setAge('all',this)">All</button>
+    <button class="filt f-age-fresh"      onclick="setAge('fresh',this)">🐣 Fresh <span style="font-size:10px;opacity:.7">&lt;2w</span></button>
+    <button class="filt f-age-aging"      onclick="setAge('aging',this)">⏳ Aging <span style="font-size:10px;opacity:.7">2–8w · 1.5×</span></button>
+    <button class="filt f-age-old"        onclick="setAge('old',this)">🕰️ Old <span style="font-size:10px;opacity:.7">2–6mo · 2×</span></button>
+    <button class="filt f-age-ancient"    onclick="setAge('ancient',this)">💀 Ancient <span style="font-size:10px;opacity:.7">6mo+ · 3×</span></button>
+  </div>
+  <div class="filter-row">
+    <div class="filter-label">Status</div>
+    <button class="filt f-st-all on"        onclick="setStatus('all',this)">All</button>
+    <button class="filt f-st-todo"          onclick="setStatus('todo',this)">🎯 To Do</button>
+    <button class="filt f-st-inprogress"    onclick="setStatus('inprogress',this)">🔄 In Progress</button>
+    <button class="filt f-st-backlog"       onclick="setStatus('backlog',this)">📋 Backlog</button>
+  </div>
+</div>
+
+<div class="inspire-banner" id="inspire-banner">
+  <span class="inspire-ico" id="inspire-ico"></span>
+  <span id="inspire-text"></span>
+</div>
+
+<div class="main">
+  <div id="active-list"></div>
+  <div id="done-section" style="display:none">
+    <button class="done-toggle" onclick="toggleDone()">
+      <span id="done-arrow">▶</span>
+      <span id="done-lbl">Squashed (0)</span>
+    </button>
+    <div id="done-list" style="display:none"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="toast-row">
+    <div class="toast-ico" id="t-ico"></div>
+    <div class="toast-body">
+      <div class="toast-title" id="t-title"></div>
+      <div class="toast-msg" id="t-msg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SEV_ORDER = ['critical','high','medium','low'];
+const SEV_LABEL = { critical:'🔴 Critical', high:'🟠 High', medium:'🟡 Medium', low:'🟢 Low' };
+const SEV_BUG   = { critical:'🪰', high:'🦟', medium:'🪲', low:'🐜' };
+
+const STATUS_KEY_MAP = { 'to do':'todo', 'inprogress':'inprogress', 'in progress':'inprogress', 'backlog':'backlog' };
+const STATUS_LABEL  = { todo:'🎯 To Do', inprogress:'🔄 In Progress', backlog:'📋 Backlog' };
+const STATUS_SECTIONS = [
+  { key:'todo',       label:'🎯 Ready to Squash' },
+  { key:'inprogress', label:'🔄 In Progress'      },
+  { key:'backlog',    label:'📋 Refinement Queue' },
+];
+
+const CAUSES = {
+  medical:      { emoji:'🏥', label:'Medical' },
+  conservation: { emoji:'🌿', label:'Conservation' },
+  animals:      { emoji:'🐾', label:'Animals' },
+  faith:        { emoji:'⛪', label:'Faith' },
+  education:    { emoji:'🎓', label:'Education' },
+  veterans:     { emoji:'💪', label:'Veterans' },
+  community:    { emoji:'💜', label:'Community' },
+};
+
+const CAUSE_CONFETTI = {
+  medical:      ['#C97B8A','#F9A8D4','#E8A0B0','#FDE8F0','#D4778C'],
+  conservation: ['#5A9B6A','#86EFAC','#4ADE80','#AEDCBA','#2A6B3A'],
+  animals:      ['#D4891A','#FCD34D','#F0C898','#FDBA74','#A05010'],
+  faith:        ['#C83030','#F09090','#FFF0F0','#E05050','#8B2020'],
+  education:    ['#4A85C9','#93C5FD','#60A5FA','#BFDBFE','#2A5A8B'],
+  veterans:     ['#5A8A4A','#86EFAC','#4ADE80','#AACCA5','#2A5A25'],
+  community:    ['#9B6AB0','#D8B4FE','#C084FC','#EDE9FE','#6A3A8B'],
+  generic:      ['#7B5CC9','#C4B5FD','#D4C5B8','#9B8070','#6B4F38'],
+};
+
+const CAUSE_HELP = {
+  medical:      'Help heal lives',
+  conservation: 'Help protect our wild places',
+  animals:      'Help rescue animals',
+  faith:        'Help spread hope',
+  education:    'Help fund education',
+  veterans:     'Help those who served',
+  community:    'Help communities thrive',
+};
+
+const INSPIRE = [
+  { ico: '🌍', text: 'Every bug you fix helps a real nonprofit do more good in the world. Make a difference today.' },
+  { ico: '💜', text: 'Your code is someone\'s mission-critical fundraising tool. Fix it with heart.' },
+  { ico: '✨', text: 'Behind every ticket is a cause someone gave their life to. Make it count.' },
+  { ico: '🚀', text: 'Small fixes, big impact — 20,000+ nonprofits are counting on you.' },
+  { ico: '🌱', text: 'The best code you\'ll ever write is code that helps people help people.' },
+];
+
+const AGE_BUCKETS = {
+  fresh:   { days: 0,   maxDays: 14,  mult: 1.0, label: 'Fresh' },
+  aging:   { days: 14,  maxDays: 56,  mult: 1.5, label: 'Aging' },
+  old:     { days: 56,  maxDays: 180, mult: 2.0, label: 'Old' },
+  ancient: { days: 180, maxDays: null,mult: 3.0, label: 'Ancient' },
+};
+
+function statusKey(b) {
+  const raw = (b.status || '').toLowerCase().trim();
+  return STATUS_KEY_MAP[raw] || 'other';
+}
+
+function ageBucket(b) {
+  if (!b.created) return null;
+  const days = Math.floor((Date.now() - new Date(b.created)) / 86400000);
+  if (days < 14)  return 'fresh';
+  if (days < 56)  return 'aging';
+  if (days < 180) return 'old';
+  return 'ancient';
+}
+
+function ageDays(b) {
+  if (!b.created) return null;
+  return Math.floor((Date.now() - new Date(b.created)) / 86400000);
+}
+
+function xpBoosted(b) {
+  const bucket = ageBucket(b);
+  const mult = bucket ? AGE_BUCKETS[bucket].mult : 1.0;
+  return Math.round((b.xp || 0) * mult);
+}
+
+let bugs = [];
+const F = {sev:'all', cause:'all', age:'all', status:'all'};
+const FILTER_SELS = {
+  sev:    '.filter-row:first-of-type .filt',
+  cause:  '.cause-filt, .f-cause-all',
+  age:    '[class*="f-age-"]',
+  status: '[class*="f-st-"]',
+};
+let doneOpen = false;
+let xpToday = 0;
+let squashedToday = new Set();
+
+function loadLocal() {
+  try {
+    const s = JSON.parse(localStorage.getItem('bh') || '{}');
+    if (s.date === new Date().toDateString()) {
+      xpToday = s.xp || 0;
+      squashedToday = new Set(s.ids || []);
+    }
+    const mode = localStorage.getItem('bh-mode') || 'light';
+    applyMode(mode, false);
+  } catch(e) {}
+}
+
+function saveLocal() {
+  localStorage.setItem('bh', JSON.stringify({
+    date: new Date().toDateString(),
+    xp: xpToday,
+    ids: [...squashedToday],
+  }));
+}
+
+function applyMode(mode, save = true) {
+  document.body.dataset.mode = mode === 'dark' ? 'dark' : '';
+  document.getElementById('mode-btn').textContent = mode === 'dark' ? '☀️' : '🌙';
+  if (save) localStorage.setItem('bh-mode', mode);
+}
+
+function toggleMode() {
+  const isDark = document.body.dataset.mode === 'dark';
+  applyMode(isDark ? 'light' : 'dark');
+}
+
+async function load() {
+  loadLocal();
+  const lastIdx = parseInt(localStorage.getItem('bh-inspire-last') ?? '-1');
+  let inspireIdx;
+  do { inspireIdx = Math.floor(Math.random() * INSPIRE.length); } while (inspireIdx === lastIdx && INSPIRE.length > 1);
+  localStorage.setItem('bh-inspire-last', inspireIdx);
+  const msg = INSPIRE[inspireIdx];
+  document.getElementById('inspire-ico').textContent = msg.ico;
+  document.getElementById('inspire-text').textContent = msg.text;
+  try {
+    const r = await fetch('./bugs.json?t=' + Date.now());
+    if (r.ok) {
+      const raw = await r.json();
+      bugs = raw.map(b => ({ ...b, done: b.done || squashedToday.has(b.id) }));
+    }
+  } catch(e) {}
+  render();
+}
+
+function sevKey(b) { return (b.severity || '').toLowerCase(); }
+
+function matchesFilters(b) {
+  const sevOk    = F.sev    === 'all' || sevKey(b) === F.sev;
+  const causeOk  = F.cause  === 'all' || b.cause === F.cause;
+  const ageOk    = F.age    === 'all' || ageBucket(b) === F.age;
+  const statusOk = F.status === 'all' || statusKey(b) === F.status;
+  return sevOk && causeOk && ageOk && statusOk;
+}
+
+function render() {
+  const active  = bugs.filter(b => !b.done);
+  const done    = bugs.filter(b => b.done);
+  const visible = active.filter(matchesFilters);
+  const orgsHelped = new Set(done.filter(b => b.hasOrg && b.orgId).map(b => b.orgId)).size;
+
+  document.getElementById('s-rem').textContent  = active.length;
+  document.getElementById('s-xp').textContent   = xpToday;
+  document.getElementById('s-orgs').textContent = orgsHelped;
+
+  const list = document.getElementById('active-list');
+
+  if (!bugs.length) {
+    list.innerHTML = emptyHtml('🌱', 'No bugs loaded yet',
+      'Say <strong>"pull bugs"</strong> in Claude Code to fetch open DATA bugs from Jira.');
+  } else if (!active.length) {
+    list.innerHTML = emptyHtml('🏆', 'Board Clear!',
+      'You squashed every bug. The nonprofits you help thank you.');
+  } else if (!visible.length) {
+    list.innerHTML = emptyHtml('✨', 'Nothing here!',
+      'No bugs match the active filters. Try broadening your search.');
+  } else if (F.status === 'all') {
+    const byStatus = {};
+    STATUS_SECTIONS.forEach(s => { byStatus[s.key] = []; });
+    visible.forEach(b => {
+      const sk = statusKey(b);
+      if (byStatus[sk]) byStatus[sk].push(b);
+      else (byStatus.other = byStatus.other || []).push(b);
+    });
+    STATUS_SECTIONS.forEach(s => {
+      s.bugs = (byStatus[s.key] || []).slice().sort((a,b) => SEV_ORDER.indexOf(sevKey(a)) - SEV_ORDER.indexOf(sevKey(b)));
+    });
+    list.innerHTML = STATUS_SECTIONS.filter(s => s.bugs && s.bugs.length).map(s =>
+      `<div class="sec-lbl">${s.label} <span class="sec-cnt">${s.bugs.length}</span></div>` +
+      `<div class="card-grid">${s.bugs.map(b => cardHtml(b)).join('')}</div>`
+    ).join('');
+  } else {
+    const groups = SEV_ORDER.map(s => ({
+      sev: s, bugs: visible.filter(b => sevKey(b) === s),
+    })).filter(g => g.bugs.length);
+
+    list.innerHTML = groups.map(g =>
+      (F.sev === 'all'
+        ? `<div class="sec-lbl">${SEV_LABEL[g.sev]} <span class="sec-cnt">${g.bugs.length}</span></div>`
+        : '') +
+      `<div class="card-grid">${g.bugs.map(b => cardHtml(b)).join('')}</div>`
+    ).join('');
+  }
+
+  const doneSection = document.getElementById('done-section');
+  if (done.length) {
+    doneSection.style.display = '';
+    document.getElementById('done-lbl').textContent = `Squashed (${done.length})`;
+    document.getElementById('done-list').innerHTML = `<div class="card-grid">${done.map(b => cardHtml(b, true)).join('')}</div>`;
+  } else {
+    doneSection.style.display = 'none';
+  }
+}
+
+function causeCls(b) {
+  return b.cause ? `cause-${b.cause}` : '';
+}
+
+function causeTag(b) {
+  if (!b.cause || !CAUSES[b.cause]) return '';
+  const c = CAUSES[b.cause];
+  return `<span class="cause-tag cause-${b.cause}">${c.emoji} ${c.label}</span>`;
+}
+
+function cardHtml(b, isDone = false) {
+  const sk      = sevKey(b);
+  const stk     = statusKey(b);
+  const cc      = causeCls(b);
+  const hasOrg  = b.hasOrg && b.org;
+  const bucket  = ageBucket(b);
+  const boosted = xpBoosted(b);
+  const mult    = bucket ? AGE_BUCKETS[bucket].mult : 1.0;
+  const days    = ageDays(b);
+  const ageLabel = days === null ? '' :
+    days < 14  ? `${days}d old` :
+    days < 60  ? `${Math.floor(days/7)}w old` :
+                 `${Math.floor(days/30)}mo old`;
+  const multBadge = mult > 1
+    ? `<span class="xp-mult${mult >= 3 ? ' x3' : ''}">${mult}× bounty</span>`
+    : '';
+  const helpPhrase = b.cause && CAUSE_HELP[b.cause] ? CAUSE_HELP[b.cause] : 'A little help for all nonprofits';
+  const statusBadge = STATUS_LABEL[stk]
+    ? `<span class="status-tag status-${stk}">${STATUS_LABEL[stk]}</span>`
+    : `<span class="status-tag status-other">${esc(b.status || '')}</span>`;
+  const actionHtml = isDone ? '' :
+    stk === 'todo'       ? `<button class="squash-btn" onclick="squash('${b.id}')">Squash</button>` :
+    stk === 'inprogress' ? `<span class="status-action">🔄 In Progress</span>` :
+                           `<span class="status-action">📋 Refine</span>`;
+  const backlogCls = stk === 'backlog' ? 'is-backlog' : '';
+  return `<div class="bcard sev-${sk} ${cc ? cc + ' has-cause' : ''} ${isDone ? 'done' : ''} ${backlogCls}" id="bc-${b.id}">
+    <span class="xp-tag">⚡ ${boosted} XP</span>
+    <div class="bcard-head">
+      <div class="badges">
+        <span class="sev-tag sev-${sk}">${SEV_LABEL[sk] || b.severity}</span>
+        ${statusBadge}
+        ${causeTag(b)}
+      </div>
+      <div class="bcard-meta">
+        <div class="help-phrase ${cc || 'no-cause'}">${helpPhrase}</div>
+        <div class="bkey">${esc(b.id)}${ageLabel ? ` · <span style="opacity:.65">${ageLabel}</span>` : ''}</div>
+        <div class="btitle">${esc(b.title)}</div>
+        ${b.desc ? `<div class="bdesc">${esc(b.desc)}</div>` : ''}
+      </div>
+    </div>
+    <div class="org-callout ${cc || 'no-cause'}">
+      <div class="org-ico">${hasOrg ? (b.cause && CAUSES[b.cause] ? CAUSES[b.cause].emoji : '🌍') : '🌐'}</div>
+      <div class="org-body">
+        <div class="org-name">${hasOrg ? esc(b.org) : 'Bloomerang Community'}</div>
+        <div class="org-mission">${esc(b.mission || '')}</div>
+      </div>
+    </div>
+    <div class="bcard-acts">
+      <span class="card-bug-ico">${SEV_BUG[sk] || '🐞'}</span>
+      ${actionHtml}
+      ${multBadge}
+      ${b.link ? `<a class="jira-link" href="${b.link}" target="_blank">View in Jira →</a>` : ''}
+    </div>
+  </div>`;
+}
+
+function emptyHtml(ico, title, sub) {
+  return `<div class="empty">
+    <div class="empty-ico">${ico}</div>
+    <div class="empty-title">${title}</div>
+    <div class="empty-sub">${sub}</div>
+  </div>`;
+}
+
+function squash(id) {
+  const b = bugs.find(x => x.id === id);
+  if (!b || b.done) return;
+  b.done = true;
+  squashedToday.add(id);
+  xpToday += xpBoosted(b);
+  saveLocal();
+
+  const hasOrg = b.hasOrg && b.org;
+  const colors = (b.cause && CAUSE_CONFETTI[b.cause]) || CAUSE_CONFETTI.generic;
+  const msg = b.confetti || (hasOrg
+    ? `You helped ${b.org} keep doing what they do best.`
+    : 'One less bug for 20,000+ nonprofits. Nice work.');
+
+  fireConfetti(colors);
+  showToast(
+    hasOrg && b.cause ? CAUSES[b.cause].emoji : '💜',
+    hasOrg ? `Squashed for ${b.org}!` : 'Bug squashed!',
+    msg
+  );
+  render();
+}
+
+function setFilter(key, val, btn){
+  F[key]=val;
+  document.querySelectorAll(FILTER_SELS[key]).forEach(el=>el.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+function setSev(f,btn){setFilter('sev',f,btn);}
+function setCause(f,btn){setFilter('cause',f,btn);}
+function setAge(f,btn){setFilter('age',f,btn);}
+function setStatus(f,btn){setFilter('status',f,btn);}
+
+function toggleDone() {
+  doneOpen = !doneOpen;
+  document.getElementById('done-list').style.display = doneOpen ? '' : 'none';
+  document.getElementById('done-arrow').textContent = doneOpen ? '▼' : '▶';
+}
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let toastT;
+function showToast(ico, title, msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('t-ico').textContent = ico;
+  document.getElementById('t-title').textContent = title;
+  document.getElementById('t-msg').textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 5500);
+}
+
+function fireConfetti(colors) {
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({ length: 90 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -10 - Math.random() * 60,
+    w: 6 + Math.random() * 8,
+    h: 4 + Math.random() * 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vx: (Math.random() - .5) * 5,
+    vy: 2.5 + Math.random() * 4,
+    rot: Math.random() * 360,
+    vrot: (Math.random() - .5) * 9,
+    g: .08 + Math.random() * .06,
+  }));
+  let raf;
+  (function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of pieces) {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vrot; p.vy += p.g;
+      if (p.y < canvas.height + 20) alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    }
+    if (alive) raf = requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  })();
+}
+
+load();
+</script>
+</body>
+</html>

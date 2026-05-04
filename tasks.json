@@ -1,0 +1,563 @@
+[
+  {
+    "id": "quiz-fe-2026-04-29",
+    "type": "learning",
+    "quizType": "fe-code",
+    "proj": "🖥️ Frontend",
+    "xp": 35,
+    "done": false,
+    "challenge": "Write a custom hook called useToggle that holds a boolean value and returns [value, toggleFn]. Calling toggleFn should flip the value.",
+    "placeholder": "import { useState } from 'react';\n\nfunction useToggle(initialValue = false) {\n  // your code here\n}",
+    "lesson": "Custom hooks in React are just regular JavaScript functions that start with 'use'. They let you reuse stateful logic without duplicating code across components.\n\nA custom hook can call other hooks like useState. Whatever it returns is what the caller gets. Return an array (like useState itself does) so the caller can destructure it into any names they want.",
+    "lessonCode": "// useState is the building block\nconst [count, setCount] = useState(0);\nsetCount(prev => prev + 1); // updater form — always reads latest value\n\n// A custom hook wraps stateful logic in a reusable function\nfunction useToggle(initial = false) {\n  const [value, setValue] = useState(initial);\n  const toggle = () => setValue(v => !v); // flip it\n  return [value, toggle]; // return as ARRAY, like useState does\n}\n\n// Caller can name each piece anything they want:\nconst [isOpen, toggleOpen] = useToggle();\nconst [isActive, toggleActive] = useToggle(true);",
+    "checkPatterns": ["useState", "useToggle", "return ["],
+    "forbiddenPatterns": [
+      {
+        "pattern": "return {",
+        "hint": "You returned an object `{}` — useToggle should return an array `[value, toggleFn]` so callers can destructure it like useState does."
+      }
+    ],
+    "correctAnswer": "import { useState } from 'react';\n\nfunction useToggle(initialValue = false) {\n  const [value, setValue] = useState(initialValue);\n  const toggle = () => setValue(v => !v);\n  return [value, toggle];\n}",
+    "explanation": "useState holds the boolean. The toggle function uses the updater form (v => !v) so it always works off the latest value, not a stale closure. Returning [value, toggle] as an array (not an object!) lets callers destructure it like const [isOpen, toggleOpen] = useToggle()."
+  },
+  {
+    "id": "quiz-be-2026-04-29",
+    "type": "learning",
+    "quizType": "be-code",
+    "topic": "PHP arrays",
+    "proj": "⚙️ Backend",
+    "xp": 40,
+    "done": false,
+    "lesson": "PHP has two kinds of arrays.\n\nAn indexed array is like a JS array — items in order, accessed by number starting at 0. An associative array is like a JS object — items accessed by a string key using =>.\n\nYou can append to any array with $arr[] = value (no index needed — PHP adds it to the end).\n\nTo loop through an array, use foreach. For an associative array you can grab both the key and value in the same loop.",
+    "lessonCode": "// Indexed array\n$colors = ['red', 'green', 'blue'];\necho $colors[0];   // 'red'\n$colors[] = 'yellow';  // append — like .push() in JS\n\n// Associative array (like a JS object)\n$donor = [\n    'name'   => 'Diana',\n    'email'  => 'diana@example.com',\n    'amount' => 100\n];\necho $donor['name'];  // 'Diana'\n\n// Loop — indexed\nforeach ($colors as $color) {\n    echo $color;\n}\n\n// Loop — associative (key + value)\nforeach ($donor as $key => $value) {\n    echo \"$key: $value\";\n}",
+    "challenge": "Write a PHP function called summarizeDonor that takes an associative array with keys 'name', 'email', and 'amount', and returns this formatted string:\n\n\"Diana donated $100 (diana@example.com)\"\n\nUse the actual values from the array, not hardcoded strings.",
+    "placeholder": "<?php\n\nfunction summarizeDonor($donor) {\n    // your code here\n}",
+    "checkPatterns": ["summarizeDonor", "$donor[", "return ", "donated"],
+    "forbiddenPatterns": [
+      {
+        "pattern": "${$",
+        "hint": "`${$donor...}` is a PHP variable variable — not what you want. Inside a double-quoted string use `{$donor['key']}`, or build the string with dot concatenation."
+      },
+      {
+        "pattern": "doated",
+        "hint": "Typo: \"doated\" should be \"donated\"."
+      }
+    ],
+    "correctAnswer": "<?php\n\nfunction summarizeDonor($donor) {\n    return $donor['name'] . ' donated $' . $donor['amount'] . ' (' . $donor['email'] . ')';\n}",
+    "explanation": "You access associative array values with $donor['key']. String concatenation in PHP uses . (dot) instead of + like in JS. The function just reads three keys and builds the string with dots between each piece."
+  },
+  {
+    "id": "quiz-ai-2026-04-29",
+    "type": "learning",
+    "quizType": "ai-learn",
+    "proj": "🤖 Claude Tools",
+    "title": "Tell Claude what you expected, not just what broke",
+    "xp": 20,
+    "done": false,
+    "insight": "When you're debugging, pasting code and saying 'why is this broken?' makes Claude guess at what 'broken' means. Instead, tell it what you expected vs what actually happened.\n\nExample — instead of:\n\"this fetch isn't working\"\n\nTry:\n\"this should return the org ID from the API response, but I'm getting undefined. Here's the function and here's what the response actually looks like.\"\n\nNow Claude has a target. It stops listing things that could theoretically be wrong and goes straight to the actual issue. Works for any bug — React state, API calls, a function returning the wrong value.",
+    "source": "Practical prompting pattern for debugging with Claude Code."
+  },
+  {
+    "id": "quiz-fe-2026-04-30",
+    "type": "learning",
+    "quizType": "fe-code",
+    "proj": "🖥️ Frontend",
+    "xp": 35,
+    "done": false,
+    "challenge": "Write a React component called TitleUpdater that accepts a title prop and uses useEffect to update document.title whenever the title prop changes.",
+    "placeholder": "import { useEffect } from 'react';\n\nfunction TitleUpdater({ title }) {\n  // your code here\n\n  return null;\n}",
+    "lesson": "useEffect lets you run code after React renders — it's for side effects like updating the page title, fetching data, or setting up a timer.\n\nThe second argument is a dependency array. Put [value] there and the effect only re-runs when value changes. An empty array [] means it only runs once on mount.\n\nLeave out the array entirely and it runs after every render — usually not what you want.",
+    "lessonCode": "import { useState, useEffect } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n\n  // Runs every time count changes\n  useEffect(() => {\n    document.title = `Count: ${count}`;\n  }, [count]); // <-- dependency array\n\n  // Runs once on mount only\n  useEffect(() => {\n    console.log('Component mounted');\n  }, []);\n\n  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n}",
+    "checkPatterns": ["useEffect", "document.title", "[title]"],
+    "forbiddenPatterns": [
+      {
+        "pattern": "}, [])",
+        "hint": "Your dependency array is empty — the effect only runs once on mount, not when title changes. Use [title] instead."
+      }
+    ],
+    "correctAnswer": "import { useEffect } from 'react';\n\nfunction TitleUpdater({ title }) {\n  useEffect(() => {\n    document.title = title;\n  }, [title]);\n\n  return null;\n}",
+    "explanation": "useEffect takes two arguments: a function to run, and a dependency array. [title] tells React to re-run the effect whenever title changes. Without it (or with []), the page title would only update once and go stale."
+  },
+  {
+    "id": "quiz-be-2026-04-30",
+    "type": "learning",
+    "quizType": "be-code",
+    "topic": "PHP loops",
+    "proj": "⚙️ Backend",
+    "xp": 40,
+    "done": false,
+    "lesson": "PHP has three main loop types.\n\nforeach is the most common — it's how you loop through arrays. It's like .forEach() in JS.\n\nfor is like the JS for loop — you control the counter manually. Use it when you need the index.\n\nwhile runs as long as a condition is true. Use it when you don't know how many times you'll loop in advance.",
+    "lessonCode": "// foreach — like .forEach() in JS\n$fruits = ['apple', 'banana', 'cherry'];\nforeach ($fruits as $fruit) {\n    echo $fruit;\n}\n\n// foreach with index\nforeach ($fruits as $index => $fruit) {\n    echo \"$index: $fruit\";\n}\n\n// for — manual counter\nfor ($i = 0; $i < 3; $i++) {\n    echo $fruits[$i];\n}\n\n// while — runs while condition is true\n$count = 0;\nwhile ($count < 3) {\n    echo $count;\n    $count++;\n}",
+    "challenge": "Write a PHP function called sumDonations that takes an indexed array of donation amounts and returns the total.\n\nExample: sumDonations([10, 25, 5]) should return 40.",
+    "placeholder": "<?php\n\nfunction sumDonations($amounts) {\n    // your code here\n}",
+    "checkPatterns": ["sumDonations", "foreach", "$total", "return "],
+    "forbiddenPatterns": [
+      {
+        "pattern": "array_sum",
+        "hint": "Try writing the loop yourself instead of using array_sum — the point is practicing foreach."
+      }
+    ],
+    "correctAnswer": "<?php\n\nfunction sumDonations($amounts) {\n    $total = 0;\n    foreach ($amounts as $amount) {\n        $total += $amount;\n    }\n    return $total;\n}",
+    "explanation": "foreach loops over each value in the array. You build a running total with $total += $amount. Then return it at the end. This pattern — loop + accumulate + return — shows up constantly in PHP."
+  },
+  {
+    "id": "quiz-ai-2026-04-30",
+    "type": "learning",
+    "quizType": "ai-learn",
+    "proj": "🤖 Claude Tools",
+    "title": "Show Claude a finished example before asking it to migrate something",
+    "xp": 20,
+    "done": false,
+    "insight": "When you're doing a migration — like qfetch → apiProvider — don't just paste the file you want changed and ask Claude to fix it. First show it a file that's already been migrated correctly.\n\n\"Here's a file we already migrated: [paste done file]. Now migrate this one the same way: [paste new file].\"\n\nClaude stops guessing what pattern your team uses and just matches the example. It picks up your team's exact import style, how you name things, how you handle errors — all of it. No back-and-forth corrections needed.\n\nWorks for any repetitive task where there's already a 'right answer' somewhere in the codebase.",
+    "source": "Practical prompting pattern for repetitive migration work."
+  },
+  {
+    "id": "quiz-growth-2026-04-30",
+    "type": "learning",
+    "quizType": "ai-career",
+    "proj": "🚀 AI & Growth",
+    "title": "Use Claude to build context on unfamiliar code before you touch it",
+    "xp": 20,
+    "done": false,
+    "insight": "Before editing any file you haven't worked in before, ask Claude to orient you first:\n\n\"Explain this file to me like I've never seen this codebase. What does it do, what does it depend on, and what are the riskiest parts to change?\"\n\nYou build a mental model in 30 seconds instead of 20 minutes of reading. You know what to watch out for before you write a single line.\n\nThis is what senior engineers do naturally — they read the surrounding code and think about blast radius before touching anything. AI just makes it faster. The more you do it, the better your instincts get about how codebases are structured.",
+    "source": "Using AI to accelerate code comprehension and reduce risk."
+  },
+  {
+    "id": "quiz-fe-2026-05-01",
+    "type": "learning",
+    "quizType": "fe-code",
+    "proj": "🖥️ Frontend",
+    "xp": 35,
+    "done": false,
+    "challenge": "Write a React component called FocusInput. It should render a text input and a button labeled 'Focus me'. When the button is clicked, the input should receive focus. Use useRef.",
+    "placeholder": "import { useRef } from 'react';\n\nfunction FocusInput() {\n  // your code here\n\n  return (\n    <div>\n      {/* your JSX here */}\n    </div>\n  );\n}",
+    "lesson": "useRef gives you a way to hold a reference to a DOM element — like grabbing it with document.getElementById, but the React way.\n\nYou create a ref with useRef(), attach it to an element with the ref prop, then read or call methods on it via .current.\n\nUnlike useState, changing .current does NOT cause a re-render. It's a direct line to the element, outside of React's normal flow.",
+    "lessonCode": "import { useRef } from 'react';\n\nfunction Example() {\n  const inputRef = useRef(null); // start null, gets set when element mounts\n\n  function handleClick() {\n    inputRef.current.focus(); // call DOM method directly\n  }\n\n  return (\n    <div>\n      <input ref={inputRef} type=\"text\" />\n      <button onClick={handleClick}>Focus the input</button>\n    </div>\n  );\n}\n\n// Other things you can do with refs:\n// inputRef.current.value     — read the input value\n// inputRef.current.scrollIntoView() — scroll to it\n// inputRef.current.click()   — programmatically click it",
+    "checkPatterns": ["useRef", "ref={", ".focus()"],
+    "forbiddenPatterns": [
+      {
+        "pattern": "document.getElementById",
+        "hint": "You grabbed the element with document.getElementById — try using a ref instead. Attach ref={yourRef} to the input and call yourRef.current.focus()."
+      },
+      {
+        "pattern": "useState",
+        "hint": "useRef is the right tool here, not useState — refs don't trigger re-renders, and you just need to call .focus() on the element."
+      }
+    ],
+    "correctAnswer": "import { useRef } from 'react';\n\nfunction FocusInput() {\n  const inputRef = useRef(null);\n\n  return (\n    <div>\n      <input ref={inputRef} type=\"text\" />\n      <button onClick={() => inputRef.current.focus()}>Focus me</button>\n    </div>\n  );\n}",
+    "explanation": "useRef(null) creates a ref that starts empty. Attaching ref={inputRef} to the input tells React to store the actual DOM element in inputRef.current once it mounts. Then calling inputRef.current.focus() is like calling .focus() on any regular DOM element — React doesn't need to know about it at all."
+  },
+  {
+    "id": "quiz-be-2026-05-01",
+    "type": "learning",
+    "quizType": "be-code",
+    "topic": "PHP conditionals",
+    "proj": "⚙️ Backend",
+    "xp": 40,
+    "done": false,
+    "lesson": "PHP conditionals work almost exactly like JavaScript.\n\nif / elseif / else checks conditions top-to-bottom and runs the first one that's true. PHP uses elseif (one word) instead of JS's else if.\n\nThe ternary operator is a one-liner for simple if/else — great when you're assigning a value based on a condition.\n\nComparison operators are the same as JS: ===, !==, >, <, >=, <=.",
+    "lessonCode": "// if / elseif / else\n$amount = 250;\n\nif ($amount >= 1000) {\n    $tier = 'Gold';\n} elseif ($amount >= 100) {\n    $tier = 'Silver';  // this runs — 250 >= 100\n} elseif ($amount >= 1) {\n    $tier = 'Bronze';\n} else {\n    $tier = 'None';\n}\n\necho $tier; // 'Silver'\n\n// Ternary — like JS ternary (condition ? valueIfTrue : valueIfFalse)\n$label = $amount > 0 ? 'Has donated' : 'No donations';\necho $label; // 'Has donated'\n\n// === checks value AND type (safer than ==)\n$val = '100';\necho $val == 100;   // true  (loose — string gets coerced)\necho $val === 100;  // false (strict — string !== int)",
+    "challenge": "Write a PHP function called getDonorTier that takes a donation amount and returns:\n- 'Gold' if $1000 or more\n- 'Silver' if $100 or more\n- 'Bronze' if $1 or more\n- 'None' if less than $1\n\nExamples: getDonorTier(1500) → 'Gold', getDonorTier(50) → 'Bronze', getDonorTier(0) → 'None'",
+    "placeholder": "<?php\n\nfunction getDonorTier($amount) {\n    // your code here\n}",
+    "checkPatterns": ["getDonorTier", "if", "return ", "Gold"],
+    "forbiddenPatterns": [
+      {
+        "pattern": "switch",
+        "hint": "A switch works for exact values, but here you're checking ranges (>= 1000, >= 100). Use if/elseif instead."
+      }
+    ],
+    "correctAnswer": "<?php\n\nfunction getDonorTier($amount) {\n    if ($amount >= 1000) {\n        return 'Gold';\n    } elseif ($amount >= 100) {\n        return 'Silver';\n    } elseif ($amount >= 1) {\n        return 'Bronze';\n    } else {\n        return 'None';\n    }\n}",
+    "explanation": "Order matters in if/elseif chains — PHP stops at the first condition that's true. That's why Gold goes first: if you checked Bronze first, a $1500 donor would get 'Bronze' because $1500 >= 1 is true. Check the highest threshold first and work down."
+  },
+  {
+    "id": "quiz-ai-2026-05-01",
+    "type": "learning",
+    "quizType": "ai-learn",
+    "proj": "🤖 Claude Tools",
+    "title": "Ask Claude to catch edge cases before you open a PR",
+    "xp": 20,
+    "done": false,
+    "insight": "Before you open a PR, paste your diff and ask:\n\n\"Does this look like it could break anything? What edge cases am I not handling?\"\n\nClaude will flag things like: what happens if this value is null, what if the array is empty, what if the API call fails, did you handle the loading state. Stuff that's easy to miss when you've been staring at the code.\n\nIt's not about catching bugs Claude can prove — it's about getting a second set of eyes on your assumptions before a reviewer does. Takes 30 seconds and saves a round-trip review comment.",
+    "source": "Practical prompting pattern for pre-PR review with Claude Code."
+  },
+  {
+    "id": "quiz-growth-2026-05-01",
+    "type": "learning",
+    "quizType": "ai-career",
+    "proj": "🚀 AI & Growth",
+    "title": "Use Claude to understand a review comment you don't recognize",
+    "xp": 20,
+    "done": false,
+    "insight": "When you get a PR review comment that uses a term or pattern you don't know — don't guess and don't just Google the term in isolation.\n\nPaste the comment + the code it's pointing at and ask Claude:\n\"The reviewer said this. Explain what they're asking for and why it matters here.\"\n\nYou get the explanation in context, with your actual code, not a textbook answer. You learn what the concept is AND what to actually change.\n\nThis is how you turn review feedback into real learning instead of just fixing the line and moving on.",
+    "source": "Using AI to learn from code review feedback."
+  },
+  {
+    "id": "quiz-fe-2026-05-02",
+    "type": "learning",
+    "quizType": "fe-code",
+    "proj": "🖥️ Frontend",
+    "xp": 35,
+    "done": false,
+    "challenge": "Write a React component called UserForm that tracks a user object with 'name' and 'email' fields in state. Render two inputs. When either input changes, update just that field — without losing the other one.",
+    "placeholder": "import { useState } from 'react';\n\nfunction UserForm() {\n  const [user, setUser] = useState({ name: '', email: '' });\n\n  // your code here\n\n  return (\n    <div>\n      {/* your inputs here */}\n    </div>\n  );\n}",
+    "lesson": "When you store an object in state, updating one field the wrong way wipes out the rest.\n\nIf you do setUser({ name: 'Diana' }), the email field is now gone — you replaced the whole object. You need to spread the old state first, then override just what changed.\n\nsetUser(prev => ({ ...prev, name: 'Diana' })) keeps everything and only updates name.\n\nThis is the same concept as Object.assign or the spread operator in plain JS — you're merging, not replacing.",
+    "lessonCode": "const [user, setUser] = useState({ name: '', email: '' });\n\n// WRONG — wipes out email when you update name\nsetUser({ name: 'Diana' }); // user is now { name: 'Diana' } — email is gone!\n\n// RIGHT — spread old values first, then override what changed\nsetUser(prev => ({ ...prev, name: 'Diana' }));\n// user is now { name: 'Diana', email: '' } — email preserved\n\n// In an input's onChange handler:\nfunction handleChange(e) {\n  const { name, value } = e.target; // grab name and value from the input\n  setUser(prev => ({ ...prev, [name]: value })); // computed key — updates whichever field\n}",
+    "checkPatterns": ["useState", "setUser", "...prev", "onChange"],
+    "forbiddenPatterns": [
+      {
+        "pattern": "setUser({ name",
+        "hint": "Heads up — setUser({ name: ... }) replaces the whole object and loses the email field. Spread the previous state first: setUser(prev => ({ ...prev, name: ... }))."
+      },
+      {
+        "pattern": "setUser({ email",
+        "hint": "Heads up — setUser({ email: ... }) replaces the whole object and loses the name field. Spread the previous state first: setUser(prev => ({ ...prev, email: ... }))."
+      }
+    ],
+    "correctAnswer": "import { useState } from 'react';\n\nfunction UserForm() {\n  const [user, setUser] = useState({ name: '', email: '' });\n\n  function handleChange(e) {\n    const { name, value } = e.target;\n    setUser(prev => ({ ...prev, [name]: value }));\n  }\n\n  return (\n    <div>\n      <input name=\"name\" value={user.name} onChange={handleChange} />\n      <input name=\"email\" value={user.email} onChange={handleChange} />\n    </div>\n  );\n}",
+    "explanation": "The trick is [name]: value — a computed property key. It reads the input's name attribute ('name' or 'email') and uses it as the key to update. Combined with ...prev, one handler updates any field without losing the others. This pattern scales to any number of fields."
+  },
+  {
+    "id": "quiz-be-2026-05-02",
+    "type": "learning",
+    "quizType": "be-code",
+    "topic": "PHP built-in functions",
+    "proj": "⚙️ Backend",
+    "xp": 40,
+    "done": false,
+    "lesson": "PHP comes with a lot of built-in functions for common tasks. You don't need to write loops for everything.\n\ncount() is like .length in JS — it returns the number of items in an array.\nimplode() joins array items into a string — like .join() in JS.\nexplode() splits a string into an array — like .split() in JS.\nin_array() checks if a value exists in an array — like .includes() in JS.\narray_map() transforms each item and returns a new array — like .map() in JS.",
+    "lessonCode": "$names = ['Alice', 'Bob', 'Carol'];\n\n// count — like .length\necho count($names); // 3\n\n// implode — like .join()\necho implode(', ', $names); // 'Alice, Bob, Carol'\n\n// explode — like .split()\n$csv = 'Alice,Bob,Carol';\n$parts = explode(',', $csv); // ['Alice', 'Bob', 'Carol']\n\n// in_array — like .includes()\necho in_array('Bob', $names); // true\n\n// array_map — like .map()\n$upper = array_map('strtoupper', $names);\n// ['ALICE', 'BOB', 'CAROL']\n\n// array_filter — like .filter() — keeps items where callback returns true\n$long = array_filter($names, fn($n) => strlen($n) > 3);\n// ['Alice', 'Carol']",
+    "challenge": "Write a PHP function called formatList that takes an indexed array of strings and returns them joined as a single comma-space separated string.\n\nExample: formatList(['Alice', 'Bob', 'Carol']) should return 'Alice, Bob, Carol'.",
+    "placeholder": "<?php\n\nfunction formatList($items) {\n    // your code here\n}",
+    "checkPatterns": ["formatList", "implode", "return "],
+    "forbiddenPatterns": [
+      {
+        "pattern": "foreach",
+        "hint": "You can do this in one line — PHP's implode() joins an array into a string, just like .join() in JS."
+      }
+    ],
+    "correctAnswer": "<?php\n\nfunction formatList($items) {\n    return implode(', ', $items);\n}",
+    "explanation": "implode(separator, array) is the PHP equivalent of array.join(separator) in JS. The first argument is what goes between each item, the second is the array. One line, no loop needed."
+  },
+  {
+    "id": "quiz-ai-2026-05-02",
+    "type": "learning",
+    "quizType": "ai-learn",
+    "proj": "🤖 Claude Tools",
+    "title": "Use Claude to write your PR description from your diff",
+    "xp": 20,
+    "done": false,
+    "insight": "When you're opening a PR, don't stare at a blank description box. Run `git diff main` and paste the output to Claude with:\n\n\"Write a PR description for this. Keep it short — what changed and why, in plain language.\"\n\nYou get something reviewers can read in 10 seconds. Claude knows the diff better than anyone at that moment — it can spot what actually changed, not just what the commit message says.\n\nYou still review and edit it. But starting from Claude's draft is way faster than starting from nothing, and you'll often find it catches context you forgot to mention.",
+    "source": "Practical prompting pattern for PR descriptions with Claude Code."
+  },
+  {
+    "id": "quiz-growth-2026-05-02",
+    "type": "learning",
+    "quizType": "ai-career",
+    "proj": "🚀 AI & Growth",
+    "title": "When you're learning PHP, ask Claude to translate it to JS first",
+    "xp": 20,
+    "done": false,
+    "insight": "You already know JS really well. When a PHP concept feels foreign, ask Claude:\n\n\"Explain [concept] in PHP like I'm a JavaScript developer. Show me the PHP version next to the JS equivalent.\"\n\nYou map new knowledge onto what you already know instead of starting from scratch. Claude will show you things like:\n- Associative arrays → JS objects\n- foreach → .forEach()\n- Dot concatenation → template literals\n- $this → this\n\nOnce you see the pattern side by side, the PHP version stops feeling like a different language. It's the same ideas, different syntax.",
+    "source": "Using AI to leverage existing JS knowledge when learning PHP."
+  },
+  {
+    "id": "quiz-fe-2026-05-03",
+    "type": "learning",
+    "quizType": "fe-code",
+    "proj": "🖥️ Frontend",
+    "xp": 35,
+    "done": false,
+    "challenge": "Write a component called SearchBox that accepts an onSearch prop (a function). Use useCallback to memoize a handleChange function that calls onSearch with the input's current value. The memoized function should only be recreated when onSearch changes.",
+    "placeholder": "import { useCallback } from 'react';\n\nfunction SearchBox({ onSearch }) {\n  // your code here\n\n  return <input onChange={/* your handler */} />;\n}",
+    "lesson": "useCallback memoizes a function — it returns the same function reference between renders unless its dependencies change.\n\nWhy does that matter? In React, every render creates new function instances. If you pass a function as a prop to a child component, the child sees a 'new' function every render and may re-render unnecessarily.\n\nuseCallback fixes this: wrap your function in it, list its dependencies, and React reuses the same reference until something in the dependency list changes.\n\nThink of it like caching a function the same way useMemo caches a value.",
+    "lessonCode": "import { useCallback, useState } from 'react';\n\nfunction Parent() {\n  const [count, setCount] = useState(0);\n\n  // WITHOUT useCallback — new function every render\n  const handleClick = () => console.log('clicked');\n\n  // WITH useCallback — same function reference every render\n  // only recreated if dependencies change (empty array = never)\n  const handleClickMemo = useCallback(() => {\n    console.log('clicked');\n  }, []); // dependency array — same as useEffect\n\n  // With a dependency — recreated when count changes\n  const handleLog = useCallback(() => {\n    console.log('count is', count);\n  }, [count]);\n\n  return <button onClick={handleClickMemo}>Click</button>;\n}",
+    "checkPatterns": ["useCallback", "onSearch", "[onSearch]"],
+    "forbiddenPatterns": [
+      {
+        "pattern": "}, [])",
+        "hint": "Your dependency array is empty — but the function uses onSearch, which could change. Put [onSearch] in the dependency array."
+      }
+    ],
+    "correctAnswer": "import { useCallback } from 'react';\n\nfunction SearchBox({ onSearch }) {\n  const handleChange = useCallback((e) => {\n    onSearch(e.target.value);\n  }, [onSearch]);\n\n  return <input onChange={handleChange} />;\n}",
+    "explanation": "useCallback takes a function and a dependency array — same shape as useEffect. [onSearch] means: only recreate handleChange when the onSearch prop itself changes. If the parent passes the same function reference, React reuses the old handleChange. This matters when SearchBox is wrapped in React.memo or when handleChange is passed down further."
+  },
+  {
+    "id": "quiz-be-2026-05-03",
+    "type": "learning",
+    "quizType": "be-code",
+    "topic": "PHP string functions",
+    "proj": "⚙️ Backend",
+    "xp": 40,
+    "done": false,
+    "lesson": "PHP has built-in functions for the most common string operations. Most have direct JS equivalents.\n\nstrtolower() / strtoupper() → like .toLowerCase() / .toUpperCase() in JS\ntrim() → like .trim() in JS — removes whitespace from both ends\nstr_replace() → like .replace() in JS — swaps one substring for another\nstrlen() → like .length in JS — returns the character count\nstrpos() → like .indexOf() in JS — finds where a substring starts (-1 means not found in JS, but in PHP false means not found, so use !== false to check)\nsubstr() → like .slice() in JS — cuts out a portion of the string",
+    "lessonCode": "$email = '  Diana@Example.COM  ';\n\n// trim — remove surrounding whitespace\n$trimmed = trim($email); // 'Diana@Example.COM'\n\n// strtolower — lowercase the whole thing\n$lower = strtolower($trimmed); // 'diana@example.com'\n\n// strlen — character count\necho strlen($lower); // 17\n\n// str_replace — swap characters\n$fixed = str_replace('@example.com', '@bloomerang.com', $lower);\n// 'diana@bloomerang.com'\n\n// strpos — find where substring starts (returns false if not found)\n$pos = strpos($lower, '@'); // 5\nif (strpos($lower, '@') !== false) {\n    echo 'has an @ sign';\n}\n\n// substr — cut out a portion\n$domain = substr($lower, strpos($lower, '@') + 1); // 'example.com'",
+    "challenge": "Write a PHP function called cleanEmail that takes an email string and returns it with whitespace trimmed from both ends and all letters lowercased.\n\nExample: cleanEmail('  Diana@Example.COM  ') should return 'diana@example.com'.",
+    "placeholder": "<?php\n\nfunction cleanEmail($email) {\n    // your code here\n}",
+    "checkPatterns": ["cleanEmail", "trim", "strtolower", "return "],
+    "forbiddenPatterns": [
+      {
+        "pattern": "toLowerCase",
+        "hint": "That's JavaScript — in PHP the function is strtolower(), not .toLowerCase()."
+      }
+    ],
+    "correctAnswer": "<?php\n\nfunction cleanEmail($email) {\n    return strtolower(trim($email));\n}",
+    "explanation": "Two functions, one line. trim() removes the whitespace first, then strtolower() lowercases the result. In PHP you nest function calls — the inner one runs first, just like in JS. The order matters here: trim first, then lowercase, though both orders would actually work in this case."
+  },
+  {
+    "id": "quiz-ai-2026-05-03",
+    "type": "learning",
+    "quizType": "ai-learn",
+    "proj": "🤖 Claude Tools",
+    "title": "Give Claude a format constraint, not just a task",
+    "xp": 20,
+    "done": false,
+    "insight": "When Claude gives you something too long or in the wrong shape, don't re-ask from scratch. Tell it the exact format you need:\n\n- \"Give me this as 3 bullet points, max one sentence each.\"\n- \"Just the function — no imports, no comments, no explanation.\"\n- \"Summarize this in two sentences. First sentence: what it does. Second sentence: what I should watch out for.\"\n\nThe more specific your format constraint, the less time you spend trimming the output. Claude will match whatever structure you describe.\n\nWorks for code too: \"Rewrite this with the same logic but using early returns instead of nested ifs.\" Constraints make the answer immediately usable.",
+    "source": "Practical prompting pattern for controlling Claude's output format."
+  },
+  {
+    "id": "quiz-growth-2026-05-03",
+    "type": "learning",
+    "quizType": "ai-career",
+    "proj": "🚀 AI & Growth",
+    "title": "Use Claude to prep before you review someone else's PR",
+    "xp": 20,
+    "done": false,
+    "insight": "Before you review a PR, paste the diff and ask:\n\n\"Summarize what this change does and what I should look for when reviewing it.\"\n\nClaude gives you the context you'd normally have to build by reading every file. You can skip straight to the important parts — the tricky logic, the things that could go wrong, the edge cases worth questioning.\n\nThis is useful even when you know the code. It shows you the change from the outside — which is exactly the perspective a reviewer needs. You might have assumptions baked in from working in that file; Claude doesn't.",
+    "source": "Using AI to improve PR review quality and speed."
+  },
+  {
+    "id": "quiz-fe-2026-05-04",
+    "type": "learning",
+    "quizType": "fe-code",
+    "proj": "🖥️ Frontend",
+    "xp": 35,
+    "done": false,
+    "challenge": "Write a component called SortedList that takes an items prop (an array of strings). Use useMemo to memoize a sorted copy of the array so it only re-sorts when items changes. Render each item in a <li>.",
+    "placeholder": "import { useMemo } from 'react';\n\nfunction SortedList({ items }) {\n  // your code here\n\n  return (\n    <ul>\n      {/* render sorted items here */}\n    </ul>\n  );\n}",
+    "lesson": "useMemo caches a computed value and only recalculates it when its dependencies change.\n\nuseCallback does this for functions. useMemo does this for values.\n\nIf you have an expensive calculation — sorting a big list, filtering thousands of items, building a lookup map — you don't want to redo it on every render. Wrap it in useMemo and it only re-runs when the data it depends on actually changes.\n\nDon't reach for useMemo by default. Use it when you notice a specific performance problem, or when the calculation is clearly expensive.",
+    "lessonCode": "import { useMemo, useState } from 'react';\n\nfunction SortedList({ items }) {\n  // Without useMemo — sorts on every render, even if items didn't change\n  const sorted = [...items].sort();\n\n  // With useMemo — only sorts when items changes\n  const sortedMemo = useMemo(() => {\n    return [...items].sort(); // spread first so you don't mutate the original\n  }, [items]); // dependency array — same pattern as useEffect and useCallback\n\n  return <ul>{sortedMemo.map(item => <li key={item}>{item}</li>)}</ul>;\n}\n\n// useMemo is also useful for building derived data:\nconst total = useMemo(() => {\n  return donations.reduce((sum, d) => sum + d.amount, 0);\n}, [donations]);",
+    "checkPatterns": ["useMemo", "[items]", ".sort()", "return ("],
+    "forbiddenPatterns": [
+      {
+        "pattern": "items.sort()",
+        "hint": ".sort() mutates the original array in place — spread it first: [...items].sort(). Otherwise you're modifying the prop directly."
+      }
+    ],
+    "correctAnswer": "import { useMemo } from 'react';\n\nfunction SortedList({ items }) {\n  const sorted = useMemo(() => {\n    return [...items].sort();\n  }, [items]);\n\n  return (\n    <ul>\n      {sorted.map(item => <li key={item}>{item}</li>)}\n    </ul>\n  );\n}",
+    "explanation": "Two things to notice: [...items].sort() instead of items.sort() — you never mutate a prop directly, so spread first. And [items] in the dependency array — useMemo re-runs when items changes, same logic as useEffect. The result is that sorting only happens when the list actually changes, not on every keystroke or state update."
+  },
+  {
+    "id": "quiz-be-2026-05-04",
+    "type": "learning",
+    "quizType": "be-code",
+    "topic": "PHP null, isset, and empty",
+    "proj": "⚙️ Backend",
+    "xp": 40,
+    "done": false,
+    "lesson": "PHP has three ways to check if something 'exists' or 'has a value', and they behave differently.\n\nisset($x) → true if $x exists AND is not null. Useful for checking if a key exists in an array or if a variable was set.\n\nempty($x) → true if the value is falsy: null, 0, '', '0', false, or []. More lenient than isset.\n\nis_null($x) → true only if the value is exactly null.\n\nThe most common use case: isset($_POST['key']) before reading form data, so you don't get an 'undefined index' warning.",
+    "lessonCode": "$a = null;\n$b = 0;\n$c = '';\n$d = 'hello';\n\n// isset — is it defined AND not null?\nvar_dump(isset($a)); // false — $a is null\nvar_dump(isset($b)); // true  — $b is 0, not null\nvar_dump(isset($e)); // false — $e was never defined\n\n// empty — is it falsy?\nvar_dump(empty($a)); // true  — null is falsy\nvar_dump(empty($b)); // true  — 0 is falsy\nvar_dump(empty($c)); // true  — '' is falsy\nvar_dump(empty($d)); // false — 'hello' is truthy\n\n// is_null — is it exactly null?\nvar_dump(is_null($a)); // true\nvar_dump(is_null($b)); // false — 0 is not null\n\n// Common pattern: safe array access\n$data = ['name' => 'Diana'];\n$name  = isset($data['name'])  ? $data['name']  : 'Unknown'; // 'Diana'\n$email = isset($data['email']) ? $data['email'] : 'No email'; // 'No email'",
+    "challenge": "Write a PHP function called getDisplayName that takes an associative array. If the 'name' key exists and is not empty, return it. Otherwise return 'Anonymous'.\n\nExamples:\ngetDisplayName(['name' => 'Diana']) → 'Diana'\ngetDisplayName(['name' => '']) → 'Anonymous'\ngetDisplayName([]) → 'Anonymous'",
+    "placeholder": "<?php\n\nfunction getDisplayName($data) {\n    // your code here\n}",
+    "checkPatterns": ["getDisplayName", "return ", "Anonymous"],
+    "forbiddenPatterns": [
+      {
+        "pattern": "isset($data['name']) && $data['name'] !== ''",
+        "hint": "That works, but you can simplify: !empty($data['name']) handles both checks at once — it's false if the key doesn't exist OR if the value is an empty string."
+      }
+    ],
+    "correctAnswer": "<?php\n\nfunction getDisplayName($data) {\n    return !empty($data['name']) ? $data['name'] : 'Anonymous';\n}",
+    "explanation": "!empty($data['name']) returns true only if the key exists AND the value is not falsy (not null, not '', not 0). It handles both cases — missing key and empty string — in one check. Ternary keeps it one line."
+  },
+  {
+    "id": "quiz-ai-2026-05-04",
+    "type": "learning",
+    "quizType": "ai-learn",
+    "proj": "🤖 Claude Tools",
+    "title": "Ask Claude what a PR does before you start reading it",
+    "xp": 20,
+    "done": false,
+    "insight": "When you're assigned to review a PR or need to understand someone else's code, paste the diff and ask:\n\n\"What does this change do, in plain language? What's the before and what's the after?\"\n\nYou get a 3-sentence summary instead of 20 minutes of file-jumping. Then you read the actual code knowing what you're looking for.\n\nThe diff goes from noise to signal immediately. You know which files matter, what the author was trying to accomplish, and where to focus your attention. Way faster than reading file-by-file and trying to piece it together yourself.",
+    "source": "Practical prompting pattern for understanding PRs and diffs quickly."
+  },
+  {
+    "id": "quiz-growth-2026-05-04",
+    "type": "learning",
+    "quizType": "ai-career",
+    "proj": "🚀 AI & Growth",
+    "title": "Use Claude to write your standup update from your commits",
+    "xp": 20,
+    "done": false,
+    "insight": "At the end of the day, run `git log --oneline -10` to get your recent commits. Paste them to Claude and ask:\n\n\"Turn these into a standup update. One sentence for what I did, one for what I'm doing next, one if anything is blocked.\"\n\nYou stop staring at a blank Slack message. You also sound more precise about your own work — the commits tell the real story, not your memory of what felt hard.\n\nEdit it before you post. Claude gets the facts right, but you know the context: what was actually harder than it looked, what's really blocking you, what you're skipping over.",
+    "source": "Using AI to communicate engineering work clearly."
+  },
+  {
+    "id": "DATA-2751",
+    "key": "DATA-2751",
+    "type": "main",
+    "title": "Send filter data to Pendo on legacy report filter apply",
+    "src": "jira",
+    "desc": "When a user applies filters on a legacy report, send data to Pendo/Segment about which filters were applied. You picked this up — it's now yours. In Progress, no PR yet.",
+    "proj": "Pickup · FE",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-2751",
+    "xp": 75,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": false,
+    "waiting": false,
+    "reason": ""
+  },
+  {
+    "id": "DATA-2616",
+    "key": "DATA-2616",
+    "type": "side",
+    "title": "Migrate signupApi.js from qfetch to apiProvider",
+    "src": "jira",
+    "desc": "PR is up and in QA. Nothing to do until testing passes.",
+    "proj": "In Testing",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-2616",
+    "xp": 50,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": false,
+    "waiting": true,
+    "reason": ""
+  },
+  {
+    "id": "DATA-2621",
+    "key": "DATA-2621",
+    "type": "side",
+    "title": "Migrate insightApi.js from qfetch to apiProvider",
+    "src": "jira",
+    "desc": "PR is up and in QA. Nothing to do until testing passes.",
+    "proj": "In Testing",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-2621",
+    "xp": 50,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": false,
+    "waiting": true,
+    "reason": ""
+  },
+  {
+    "id": "DATA-2622",
+    "key": "DATA-2622",
+    "type": "side",
+    "title": "Migrate formsApi.js from qfetch to apiProvider",
+    "src": "jira",
+    "desc": "PR is up and in QA. Nothing to do until testing passes.",
+    "proj": "In Testing",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-2622",
+    "xp": 50,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": false,
+    "waiting": true,
+    "reason": ""
+  },
+  {
+    "id": "DATA-2623",
+    "key": "DATA-2623",
+    "type": "side",
+    "title": "Migrate settingsApi.js from qfetch to apiProvider",
+    "src": "jira",
+    "desc": "PR is up and in QA. Nothing to do until testing passes.",
+    "proj": "In Testing",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-2623",
+    "xp": 50,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": false,
+    "waiting": true,
+    "reason": ""
+  },
+  {
+    "id": "DATA-2624",
+    "key": "DATA-2624",
+    "type": "side",
+    "title": "Migrate permissionsApi.js from qfetch to apiProvider",
+    "src": "jira",
+    "desc": "PR is up and in QA. Nothing to do until testing passes.",
+    "proj": "In Testing",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-2624",
+    "xp": 50,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": false,
+    "waiting": true,
+    "reason": ""
+  },
+  {
+    "id": "DATA-2625",
+    "key": "DATA-2625",
+    "type": "side",
+    "title": "Migrate OptInPage.js from qfetch to apiProvider",
+    "src": "jira",
+    "desc": "PR is up and in QA. Nothing to do until testing passes.",
+    "proj": "In Testing",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-2625",
+    "xp": 50,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": false,
+    "waiting": true,
+    "reason": ""
+  },
+  {
+    "id": "DATA-2643",
+    "key": "DATA-2643",
+    "type": "side",
+    "title": "Add Playwright API contract tests for Fast Form Search & Fast Org Search",
+    "src": "jira",
+    "desc": "Add automated contract tests for two internal search endpoints in the Automation/ directory — no production code changes. Unassigned, To Do. Note: Grant had a previous attempt (PR was declined). He left a comment asking if you want to reopen it or start fresh — your call.",
+    "proj": "Pickup · FE",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-2643",
+    "xp": 50,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": true,
+    "reason": "",
+    "boardRank": 24
+  },
+  {
+    "id": "DATA-2852",
+    "key": "DATA-2852",
+    "type": "side",
+    "title": "Send a new \"Filter Applied\" event to Pendo/Segment on new reports",
+    "src": "jira",
+    "desc": "When a user hits Apply on a filter in a new/redesigned report, fire a dedicated \"Filter Applied\" analytics event to Pendo/Segment with details about what filters were used. FE JS work. Unassigned, Fix-with-Claude.",
+    "proj": "Pickup · FE",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-2852",
+    "xp": 50,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": true,
+    "reason": "",
+    "boardRank": 28
+  },
+  {
+    "id": "DATA-1690",
+    "key": "DATA-1690",
+    "type": "side",
+    "title": "Don't send QuotaExceededError to Sentry",
+    "src": "jira",
+    "desc": "FE bug fix — localStorage QuotaExceededError is being sent to Sentry but shouldn't be. Only happens when admins ghost into multiple orgs, not a real user problem. Unassigned, Fix-with-Claude.",
+    "proj": "Pickup · FE",
+    "link": "https://bloomerang.atlassian.net/browse/DATA-1690",
+    "xp": 50,
+    "done": false,
+    "dead": null,
+    "escalated": false,
+    "available": true,
+    "reason": "",
+    "boardRank": 42
+  }
+]

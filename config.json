@@ -1,0 +1,43 @@
+{
+  "my_name": "Diana Ponce",
+  "github_username": "diana2341",
+  "slack_username": "@Diana Ponce",
+  "slack_user_id": "U0782KZHQEL",
+
+  "role": "frontend engineer",
+  "expertise": [
+    "frontend development",
+    "beginner PHP backend (bugs and simple tasks with Claude's help)",
+    "QA testing (UI and functional)",
+    "code review (frontend PRs)"
+  ],
+
+  "jira_projects": ["DATA"],
+  "jira_pickup_projects": ["DATA"],
+  "jira_base_url": "https://bloomerang.atlassian.net",
+  "jira_board": "SELECT *s",
+  "jira_board_workflow": "Work right to left on the board. Priority order: QA > Code Review > In Progress > To Do > Backlog. Tickets assigned to you in any non-Done status are your work to do. Unassigned tickets in To Do/Backlog ordered by rank are candidates to pick up.",
+  "jira_pickup_limit": 5,
+
+  "slack_channels": [
+    "team-select-stars"
+  ],
+  "slack_channel_ids": {
+    "team-select-stars": "G06Q7U715FB"
+  },
+  "slack_channel_patterns": ["team-", "proj-", "incident-", "all-", "temp-", "help-"],
+  "slack_mention_search": true,
+
+  "priority_rules": "Escalated tickets = top priority and should be type main. QA/review-stage tickets outrank in-progress, which outrank to-do pickups. Max 3 main quests. Boss encounters for large multi-ticket epics only. Available (unassigned) tickets are always side quests.",
+
+  "ai_companion_channels": [
+    "team-ai-engineering",
+    "share-code-as-craft",
+    "team-product-engineering"
+  ],
+  "ai_companion_channel_ids": {
+    "team-ai-engineering": "C08NSDTRX9N",
+    "share-code-as-craft": "C022GHTVB62",
+    "team-product-engineering": "C0205C30RJL"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "taught": [],
+  "concepts": [
+    {
+      "id": "learn-claude-code",
+      "title": "Claude Code: deeper than you think",
+      "summary": "Claude Code isn't just a chat window — it has full codebase context, can run shell commands, edit files, and spawn subagents. You're already using its surface; the deeper features multiply the time savings.",
+      "link": "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "challenge": "Try this in 5 min: type /help in Claude Code to see all built-in slash commands, then try /compact on a long session to see context compression in action.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "learn-mcp",
+      "title": "MCP: how Claude connects to your tools",
+      "summary": "Model Context Protocol (MCP) is the standard that lets Claude talk to Jira, Slack, Google Calendar, and any other tool — each integration is an MCP server. Adding a new one gives Claude new abilities without writing any glue code.",
+      "link": "https://docs.anthropic.com/en/docs/claude-code/mcp",
+      "challenge": "Try this in 5 min: run `! claude mcp list` in the Claude Code prompt to see every connected server and the tools each one exposes.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "learn-agents",
+      "title": "Subagents: Claude spawning Claude",
+      "summary": "Claude Code can launch specialized subagents to handle independent work in parallel — like one agent scanning Jira while another reads Slack simultaneously. The Return from PTO workflow uses this under the hood to run all those queries at once.",
+      "link": "https://docs.anthropic.com/en/docs/claude-code/sub-agents",
+      "challenge": "Try this in 10 min: ask Claude Code to 'use an agent to explore how the onboarding flow starts in the Secure codebase' and watch it delegate the search to a subagent.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "learn-memory",
+      "title": "Memory: Claude that remembers you",
+      "summary": "Claude Code's memory system persists facts across sessions — your preferences, project context, feedback on what to avoid. Your quest board already uses this; any project can have its own memory folder.",
+      "link": "https://docs.anthropic.com/en/docs/claude-code/memory",
+      "challenge": "Try this in 5 min: ask Claude 'show me what's in your memory about me' to see everything it currently knows across sessions.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "learn-claude-md",
+      "title": "CLAUDE.md: standing orders for every session",
+      "summary": "CLAUDE.md is a markdown file Claude reads at the start of every conversation — it's how your quest board trigger phrases and workflows are always available without re-explaining them. Any codebase can have one.",
+      "link": "https://docs.anthropic.com/en/docs/claude-code/memory",
+      "challenge": "Try this in 15 min: open the Secure codebase in Claude Code and ask it to suggest what should go in a CLAUDE.md for that project based on what it sees.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "learn-skills",
+      "title": "Skills: reusable slash commands you define",
+      "summary": "Skills are custom prompts you invoke with a slash command — like /pr-description or /summarize-ticket. They live in .claude/commands/ and can accept arguments, making repetitive prompts one keystroke.",
+      "link": "https://docs.anthropic.com/en/docs/claude-code/slash-commands",
+      "challenge": "Try this in 15 min: create a skill at .claude/commands/pr-desc.md that takes the current git diff and generates a PR description in your team's format.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "learn-hooks",
+      "title": "Hooks: automate on Claude events",
+      "summary": "Claude Code hooks run shell scripts when Claude does specific things — after editing a file, before a tool call, on session end. It's automation layered on top of AI, and it works with any shell command.",
+      "link": "https://docs.anthropic.com/en/docs/claude-code/hooks",
+      "challenge": "Try this in 20 min: add a PostToolUse hook that logs every file Claude edits to a local file, so you have an audit trail of what changed in a session.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "learn-extended-thinking",
+      "title": "Extended thinking: Claude shows its work",
+      "summary": "Extended thinking lets Claude reason deeply before answering — useful for gnarly bugs, architecture decisions, or complex migrations where you want it to consider tradeoffs carefully rather than pattern-matching to the first answer.",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking",
+      "challenge": "Try this in 10 min: open claude.ai, enable extended thinking, and paste in a debugging problem you're currently stuck on. Compare the depth vs. a normal response.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "learn-tool-use",
+      "title": "Tool use: Claude calling your functions",
+      "summary": "Tool use (function calling) in the Anthropic API lets Claude invoke typed functions in your code — like search_database() or send_notification(). It's the foundation of every MCP server and agent integration.",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "challenge": "Try this in 25 min: write a tiny Python or Node script that gives Claude one tool — like get_ticket(id) — and ask it to summarize a Jira ticket using only that tool.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "learn-prompt-caching",
+      "title": "Prompt caching: 90% cheaper repeated calls",
+      "summary": "Prompt caching lets the API reuse computation for stable context — a long system prompt, a large codebase, a big document. For AI features at Bloomerang, this can cut latency by 80% and cost by 90% on repeated calls.",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+      "challenge": "Try this in 20 min: find a Claude API call in the Secure codebase, add a cache_control breakpoint to the system prompt, and time the difference on repeated calls.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "learn-vision",
+      "title": "Vision: paste a screenshot, get an answer",
+      "summary": "Claude can read images, screenshots, and PDFs directly — no copy-pasting required. Useful for error screenshots, UI mockups, database diagrams, or PDF specs you'd otherwise have to transcribe.",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/vision",
+      "challenge": "Try this in 5 min: take a screenshot of a confusing Jira ticket or error screen and paste it directly into claude.ai and ask what's going on.",
+      "difficulty": "snack"
+    },
+    {
+      "id": "learn-streaming",
+      "title": "Streaming: responses that feel instant",
+      "summary": "Streaming sends Claude's tokens as they're generated rather than waiting for the full response. For any user-facing AI feature, this is the difference between 'frozen for 8 seconds' and 'feels fast'. It's a one-line change in the SDK.",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/streaming",
+      "challenge": "Try this in 20 min: find a Claude API call in the codebase that waits for the full response and convert it to streaming. Note the perceived latency difference.",
+      "difficulty": "meal"
+    },
+    {
+      "id": "learn-models",
+      "title": "Picking the right Claude model for the job",
+      "summary": "Haiku 4.5 is fast and cheap for simple classification; Sonnet 4.6 balances speed and capability for most tasks; Opus 4.7 goes deepest on complex reasoning. Using the wrong model is like using a sledgehammer to hang a picture.",
+      "link": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+      "challenge": "Try this in 10 min: find a Claude API call in the Secure codebase and ask yourself — does this task actually need the full model, or would Haiku handle it at 1/10th the cost?",
+      "difficulty": "snack"
+    },
+    {
+      "id": "learn-batch-api",
+      "title": "Batch API: process thousands of records overnight",
+      "summary": "The Message Batches API handles up to 10,000 Claude requests async, processed within 24 hours at 50% cost. For bulk migration audits, data retention classification, or any job where you have many records to analyze — this is purpose-built.",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/message-batches",
+      "challenge": "Try this in 30 min: write a script that batches 10 Jira ticket descriptions through Claude to auto-tag them by type (bug / feature / migration / ops). Then imagine running it on 1,000.",
+      "difficulty": "feast"
+    },
+    {
+      "id": "learn-computer-use",
+      "title": "Computer Use: Claude drives a browser",
+      "summary": "Claude's computer use capability lets it take screenshots, click, and type — automating any browser task that resists a normal API. It's early-stage but already useful for test automation and UI-heavy workflows.",
+      "link": "https://docs.anthropic.com/en/docs/build-with-claude/computer-use",
+      "challenge": "Try this in 15 min: read the computer use quickstart and identify one repetitive browser task in your weekly workflow that it could theoretically handle.",
+      "difficulty": "feast"
+    }
+  ]
+}

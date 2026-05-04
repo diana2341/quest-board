@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quest Board ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+[data-theme="default"] {
+  --rose:#FF8FAB;--rose-lt:#FFD6E3;--rose-dk:#D64F72;
+  --lilac:#C084FC;--lilac-lt:#EDE9FE;--lilac-dk:#9333EA;
+  --mint:#6EE7B7;--mint-lt:#D1FAE5;--mint-dk:#059669;
+  --sky:#7DD3FC;--sky-lt:#E0F2FE;--sky-dk:#0369A1;
+  --peach:#FDB07F;--peach-lt:#FDE8D0;
+  --bg:#FDF8FF;--bg2:#FFFFFF;--bg3:#F7F3FF;
+  --ink:#3D2C5A;--ink2:#6B5A8A;--ink3:#9B8AB0;
+  --border:#EDE5F8;--border2:#D8C8F0;
+  --shadow:rgba(160,120,220,0.12);
+  --r-sm:10px;--r-md:16px;--r-lg:22px;
+}
+
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);background-image:radial-gradient(ellipse 700px 400px at 10% 0%,rgba(255,143,171,0.09) 0%,transparent 70%),radial-gradient(ellipse 500px 400px at 90% 100%,rgba(192,132,252,0.09) 0%,transparent 70%);font-family:'Nunito',sans-serif;color:var(--ink);min-height:100vh;}
+
+.deco{position:fixed;pointer-events:none;z-index:0;font-size:22px;animation:floatD 8s ease-in-out infinite;opacity:0.16;}
+.deco:nth-child(1){top:6%;left:2%;animation-delay:0s;font-size:30px;}
+.deco:nth-child(2){top:22%;right:3%;animation-delay:1.4s;font-size:18px;}
+.deco:nth-child(3){top:52%;left:1.5%;animation-delay:3s;font-size:26px;}
+.deco:nth-child(4){top:72%;right:2.5%;animation-delay:2s;font-size:20px;}
+.deco:nth-child(5){top:88%;left:5%;animation-delay:4s;font-size:16px;}
+.deco:nth-child(6){top:38%;right:1.5%;animation-delay:0.7s;font-size:28px;}
+@keyframes floatD{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+
+.app{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:24px 18px 60px;}
+
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;}
+.logo-area{display:flex;align-items:center;gap:12px;}
+.logo-icon{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,var(--rose),var(--lilac));display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(192,132,252,0.28);}
+.logo-title{font-family:'Fredoka One',sans-serif;font-size:26px;color:var(--ink);line-height:1;}
+.logo-sub{font-size:13px;color:var(--ink3);font-weight:700;margin-top:2px;line-height:1.45;}
+
+.header-right{display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+.stats-strip{display:flex;gap:8px;align-items:stretch;}
+
+/* ── PILL FIX: uniform height, no-wrap, flex-shrink:0 ── */
+.pill{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:0 14px;
+  height:42px;
+  font-size:13px;
+  font-weight:800;
+  color:var(--ink2);
+  background:var(--bg2);
+  transition:transform .15s;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.pill:hover{transform:scale(1.04);}
+.pill.fire{border-color:var(--rose-lt);background:var(--rose-lt);color:var(--rose-dk);}
+.pill.xp{border-color:var(--lilac-lt);background:var(--lilac-lt);color:var(--lilac-dk);}
+.pill.done-today{border-color:var(--mint-lt);background:var(--mint-lt);color:var(--mint-dk);}
+.pill-ico{font-size:16px;flex-shrink:0;line-height:1;}
+
+.char-pill{display:flex;align-items:center;gap:10px;background:var(--bg2);border:2px solid var(--border2);border-radius:40px;padding:6px 16px 6px 6px;box-shadow:0 2px 12px var(--shadow);}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--lilac),var(--rose));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.char-name-d{font-size:13px;font-weight:800;color:var(--ink);line-height:1;}
+.char-lv{font-size:11px;color:var(--ink3);font-weight:700;}
+.xp-mini{display:flex;align-items:center;gap:6px;margin-top:3px;}
+.xp-track{width:80px;height:5px;background:var(--lilac-lt);border-radius:10px;overflow:hidden;}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--lilac),var(--rose));border-radius:10px;transition:width .5s cubic-bezier(.34,1.56,.64,1);}
+.xp-txt{font-size:10px;color:var(--ink3);font-weight:700;white-space:nowrap;}
+
+.nav{display:flex;gap:6px;margin-bottom:20px;align-items:center;}
+.tab-btn{font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;padding:8px 20px;border-radius:40px;border:2px solid transparent;background:transparent;color:var(--ink3);cursor:pointer;transition:all .18s;}
+.tab-btn:hover{background:var(--bg3);color:var(--ink2);}
+.tab-btn.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.theme-btn{margin-left:auto;font-size:18px;background:none;border:2px solid var(--border);border-radius:10px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.theme-btn:hover{background:var(--bg3);border-color:var(--border2);}
+.music-btn{font-size:18px;background:none;border:2px solid var(--border);border-radius:10px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;flex-shrink:0;}
+.music-btn:hover{background:var(--bg3);border-color:var(--border2);}
+.music-btn.on{border-color:var(--mint);background:var(--mint-lt);}
+#break-timer-badge{font-size:16px;background:var(--bg3);border:2px solid var(--border);border-radius:10px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:default;transition:border-color .3s,width .22s ease,padding .22s ease;flex-shrink:0;overflow:hidden;white-space:nowrap;}
+#break-timer-badge:hover{width:auto;padding:0 10px;}
+#btc{font-size:11px;font-family:'Nunito',sans-serif;font-weight:800;color:var(--ink2);max-width:0;overflow:hidden;opacity:0;margin-left:0;transition:max-width .2s ease,opacity .15s,margin-left .2s;}
+#break-timer-badge:hover #btc{max-width:70px;opacity:1;margin-left:4px;}
+#break-timer-badge.break-soon{border-color:var(--amber,#f59e0b);}
+#break-timer-badge.break-soon #btc{color:var(--amber,#f59e0b);}
+#break-toast{position:fixed;bottom:28px;right:28px;z-index:9999;width:292px;background:var(--bg2);border:2px solid var(--border2);border-radius:var(--r-lg);padding:18px 20px 16px;box-shadow:0 8px 32px var(--shadow);transform:translateX(130%);transition:transform .38s cubic-bezier(.34,1.56,.64,1);pointer-events:none;}
+#break-toast.visible{transform:translateX(0);pointer-events:auto;}
+.bt-header{display:flex;align-items:center;gap:9px;margin-bottom:7px;}
+.bt-icon{font-size:24px;line-height:1;}
+.bt-label{font-family:'Fredoka One',sans-serif;font-size:17px;color:var(--ink);}
+.bt-msg{font-size:13px;color:var(--ink2);font-weight:600;line-height:1.5;margin-bottom:14px;}
+.bt-actions{display:flex;gap:8px;}
+.bt-btn{flex:1;padding:8px 10px;border-radius:10px;border:2px solid var(--border2);font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s;}
+.bt-snooze{background:var(--bg3);color:var(--ink2);}
+.bt-snooze:hover{background:var(--border);}
+.bt-confirm{background:var(--mint-lt);color:var(--mint-dk,var(--ink));border-color:var(--mint);}
+.bt-confirm:hover{background:var(--mint);color:var(--ink);}
+
+.grid{display:grid;grid-template-columns:1fr 300px;gap:18px;}
+@media(max-width:780px){.grid{grid-template-columns:1fr;}}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.sec-label{display:flex;align-items:center;gap:8px;font-family:'Fredoka One',sans-serif;font-size:17px;color:var(--ink);}
+.sec-badge{font-size:11px;font-weight:800;padding:2px 9px;border-radius:20px;background:var(--bg3);color:var(--ink2);border:2px solid var(--border);}
+.sec-btn{font-size:12px;font-weight:800;padding:5px 14px;border-radius:20px;border:2px solid var(--border2);background:var(--bg2);color:var(--lilac-dk);cursor:pointer;transition:all .18s;}
+.sec-btn:hover{background:var(--lilac-lt);border-color:var(--lilac);}
+
+.qcard{background:var(--bg2);border:2px solid var(--border);border-radius:var(--r-lg);padding:14px 16px 12px;margin-bottom:10px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;}
+.qcard:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 6px 22px var(--shadow);}
+.qcard.main-q{border-left:4px solid var(--rose);}
+.qcard.side-q{border-left:4px solid var(--mint);}
+.qcard.avail-q{border-left:4px solid var(--mint);background:linear-gradient(135deg,var(--mint-lt),var(--bg2));}
+.qcard.card-color-rose{border-left:4px solid var(--rose);}
+.qcard.card-color-mint{border-left:4px solid var(--mint);}
+.qcard.card-color-sky{border-left:4px solid var(--sky);}
+.qcard.card-color-lilac{border-left:4px solid var(--lilac);}
+.qcard.card-color-peach{border-left:4px solid var(--peach);}
+.qcard.done{opacity:.5;}
+.qcard.done .qt{text-decoration:line-through;color:var(--ink3);}
+.card-sparkle{position:absolute;top:10px;right:14px;font-size:18px;opacity:.22;pointer-events:none;}
+
+.q-top{display:flex;align-items:flex-start;gap:10px;}
+.check{width:26px;height:26px;border-radius:50%;flex-shrink:0;cursor:pointer;border:2.5px solid var(--border2);background:var(--bg);display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .18s;font-size:14px;}
+.check:hover{border-color:var(--rose);background:var(--rose-lt);}
+.check.ticked{background:var(--mint);border-color:var(--mint-dk);color:#fff;}
+
+.qbody{flex:1;min-width:0;}
+.qt-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;}
+.qt{font-size:15px;font-weight:800;color:var(--ink);line-height:1.3;}
+.q-key{font-size:10px;font-weight:800;color:var(--ink3);font-family:monospace;background:var(--bg3);padding:1px 6px;border-radius:6px;flex-shrink:0;}
+
+.tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;letter-spacing:.03em;flex-shrink:0;}
+.tj{background:var(--sky-lt);color:var(--sky-dk);border:1.5px solid #BAE6FD;}
+.ts{background:#F3E8FF;color:var(--lilac-dk);border:1.5px solid #DDD6FE;}
+.tg{background:var(--mint-lt);color:var(--mint-dk);border:1.5px solid #A7F3D0;}
+.tm{background:var(--peach-lt);color:#B45309;border:1.5px solid #FCD9B6;}
+.tu{background:var(--rose-lt);color:var(--rose-dk);border:1.5px solid var(--rose);}
+.te{background:#FEF3C7;color:#92400E;border:1.5px solid #FDE68A;}
+.ta{background:#F0FDF4;color:#166534;border:1.5px solid #BBF7D0;}
+
+.qdesc{font-size:13px;color:var(--ink3);margin-bottom:8px;line-height:1.45;}
+.avail-note{font-size:11px;color:#166534;font-weight:700;font-style:italic;margin-bottom:6px;}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.chip{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink3);background:var(--bg3);border-radius:20px;padding:3px 10px;}
+.chip.cx{background:var(--lilac-lt);color:var(--lilac-dk);}
+.chip.cd{background:var(--rose-lt);color:var(--rose-dk);}
+.chip.cs{background:var(--peach-lt);color:#B45309;}
+
+.qai{margin-top:10px;padding:10px 12px;background:var(--bg3);border-radius:var(--r-sm);border:1.5px solid var(--border2);font-size:12px;color:var(--ink2);line-height:1.5;display:none;}
+.qai.open{display:block;}
+.qai-lbl{font-weight:800;color:var(--lilac-dk);font-size:11px;margin-bottom:2px;}
+
+.qlink{font-size:11px;color:var(--sky-dk);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:3px;margin-top:4px;}
+.qlink:hover{text-decoration:underline;}
+
+.qacts{display:flex;gap:6px;margin-top:10px;}
+.qa{font-size:12px;font-weight:800;padding:4px 12px;border-radius:20px;border:2px solid var(--border);background:var(--bg);color:var(--ink2);cursor:pointer;transition:all .15s;}
+.qa:hover{background:var(--bg3);border-color:var(--border2);}
+.qa.ac{border-color:var(--lilac);color:var(--lilac-dk);}
+.qa.ac:hover{background:var(--lilac-lt);}
+.qa.wr{border-color:var(--rose-lt);color:var(--rose-dk);}
+.qa.wr:hover{background:var(--rose-lt);}
+
+.bcard{background:linear-gradient(135deg,var(--rose-lt),var(--lilac-lt));border:2px solid var(--rose-lt);border-radius:var(--r-lg);padding:18px;margin-bottom:10px;transition:all .18s;}
+.bcard:hover{border-color:var(--rose);transform:translateY(-2px);box-shadow:0 6px 24px rgba(255,143,171,.2);}
+.bhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.bemo{font-size:34px;}
+.blabel{font-size:10px;font-weight:800;color:var(--rose-dk);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;}
+.btitle{font-family:'Fredoka One',sans-serif;font-size:17px;color:var(--ink);}
+.hp-row{display:flex;justify-content:space-between;margin-bottom:5px;}
+.hp-lbl{font-size:12px;font-weight:800;color:var(--ink2);}
+.hp-val{font-size:12px;font-weight:700;color:var(--rose-dk);}
+.hp-bar{height:10px;background:var(--rose-lt);border-radius:10px;overflow:hidden;}
+.hp-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--peach));border-radius:10px;transition:width .4s ease;}
+.bai{margin-top:10px;padding:8px 12px;background:rgba(255,255,255,.8);border-radius:var(--r-sm);border:1.5px solid var(--rose-lt);font-size:12px;color:var(--ink2);display:none;}
+.bai.open{display:block;}
+
+.dvd{display:flex;align-items:center;gap:10px;margin:16px 0 14px;color:var(--ink3);font-size:18px;}
+.dvd::before,.dvd::after{content:'';flex:1;height:1.5px;background:var(--border);border-radius:2px;}
+
+.panel{background:var(--bg2);border:2px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px;}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-family:'Fredoka One',sans-serif;font-size:15px;color:var(--ink);border-bottom:2px solid var(--border);background:var(--bg3);}
+.pbody{padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+
+.inp{background:var(--bg3);border:2px solid var(--border);border-radius:var(--r-sm);padding:9px 12px;color:var(--ink);font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;width:100%;transition:border-color .18s;outline:none;}
+.inp::placeholder{color:var(--ink3);font-weight:500;}
+.inp:focus{border-color:var(--lilac);}
+textarea.inp{resize:vertical;min-height:72px;}
+.sel{background:var(--bg3);border:2px solid var(--border);border-radius:var(--r-sm);padding:8px 10px;color:var(--ink);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;width:100%;cursor:pointer;outline:none;}
+.sel:focus{border-color:var(--lilac);}
+
+.btn-main{width:100%;padding:11px 0;border-radius:var(--r-md);border:none;cursor:pointer;font-family:'Fredoka One',sans-serif;font-size:16px;background:linear-gradient(135deg,var(--lilac),var(--rose));color:#fff;transition:all .18s;box-shadow:0 4px 14px rgba(192,132,252,.32);}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(192,132,252,.42);}
+.btn-sec{width:100%;padding:9px 0;border-radius:var(--r-md);border:2px solid var(--border2);background:var(--bg);cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:var(--ink2);transition:all .18s;}
+.btn-sec:hover{background:var(--bg3);border-color:var(--lilac);color:var(--lilac-dk);}
+
+.ibtn{display:flex;align-items:center;gap:10px;width:100%;background:var(--bg3);border:2px solid var(--border);border-radius:var(--r-md);padding:10px 12px;cursor:pointer;transition:all .18s;text-align:left;}
+.ibtn:hover{border-color:var(--border2);background:#fff;box-shadow:0 2px 10px var(--shadow);transform:translateY(-1px);}
+.iico{font-size:18px;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.iico.j{background:var(--sky-lt);}
+.iico.s{background:#F3E8FF;}
+.iico.g{background:var(--mint-lt);}
+.iname{font-size:13px;font-weight:800;color:var(--ink);}
+.ihint{font-size:11px;color:var(--ink3);font-weight:600;}
+.ibadge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;background:var(--mint-lt);color:var(--mint-dk);white-space:nowrap;border:1.5px solid #A7F3D0;}
+.ibtn.loading .ibadge{animation:pulse .9s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.ai-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3);font-weight:700;}
+.ai-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);flex-shrink:0;}
+.ai-dot.thinking{background:var(--lilac);animation:pulse .9s ease-in-out infinite;}
+.save-lnk{font-size:12px;font-weight:800;color:var(--lilac-dk);cursor:pointer;background:none;border:none;padding:0;}
+.save-lnk:hover{text-decoration:underline;}
+.rank-hint{font-size:11px;color:var(--ink3);font-weight:600;line-height:1.45;}
+
+.ai-banner{background:linear-gradient(90deg,var(--lilac-lt),var(--rose-lt));border:2px solid var(--border2);border-radius:var(--r-md);padding:12px 16px;font-size:13px;font-weight:700;color:var(--lilac-dk);margin-bottom:14px;display:none;animation:pulse 1.2s ease-in-out infinite;text-align:center;}
+.ai-banner.show{display:block;}
+
+.empty{text-align:center;padding:20px 12px;color:var(--ink3);font-size:14px;font-weight:600;}
+.e-ico{font-size:30px;display:block;margin-bottom:6px;}
+
+.toast{position:fixed;bottom:24px;right:24px;z-index:999;background:var(--bg2);border:2px solid var(--border2);border-radius:var(--r-md);padding:14px 18px;max-width:300px;box-shadow:0 8px 30px rgba(160,120,220,.2);transform:translateY(120px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);}
+.toast.show{transform:translateY(0);opacity:1;}
+.t-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.t-title{font-family:'Fredoka One',sans-serif;font-size:15px;color:var(--ink);}
+.t-body{font-size:13px;color:var(--ink3);font-weight:600;line-height:1.4;}
+
+@keyframes xpUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-70px) scale(1.4)}}
+.xpf{position:fixed;z-index:9999;pointer-events:none;font-family:'Fredoka One',sans-serif;font-size:20px;color:var(--lilac-dk);animation:xpUp 1.4s cubic-bezier(.25,.46,.45,.94) forwards;}
+
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.acard{background:var(--bg2);border:2px solid var(--border);border-radius:var(--r-lg);padding:18px 16px;transition:all .18s;text-align:center;}
+.acard.on{border-color:var(--lilac);background:linear-gradient(135deg,var(--lilac-lt),var(--rose-lt));}
+.acard.on:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(192,132,252,.2);}
+.a-ico{font-size:36px;margin-bottom:10px;}
+.a-name{font-family:'Fredoka One',sans-serif;font-size:15px;color:var(--ink);margin-bottom:4px;}
+.a-desc{font-size:12px;color:var(--ink3);font-weight:600;line-height:1.4;margin-bottom:8px;}
+.a-st{font-size:11px;font-weight:800;}
+.a-st.yes{color:var(--mint-dk);}
+.a-st.no{color:var(--ink3);}
+
+/* Escalated badge */
+.te-esc{background:#FEF3C7;color:#92400E;border:1.5px solid #FDE68A;}
+
+/* Done Today chips */
+.done-section{margin-top:4px;}
+.done-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;background:none;border:none;font-family:'Fredoka One',sans-serif;font-size:15px;color:var(--mint-dk);padding:0;margin-bottom:8px;}
+.done-toggle:hover{color:var(--mint);}
+.done-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.done-chip{display:flex;align-items:center;gap:6px;background:var(--mint-lt);border:1.5px solid #A7F3D0;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:800;color:var(--mint-dk);}
+.done-chip-xp{font-size:10px;color:var(--mint-dk);opacity:.75;}
+
+/* Confetti */
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+.confetti-piece{position:fixed;top:0;pointer-events:none;z-index:9998;width:10px;height:10px;border-radius:2px;animation:confettiFall 3s ease-in forwards;}
+
+/* Meetings */
+.qcard.meet-q{border-left:4px solid var(--sky);background:linear-gradient(135deg,var(--sky-lt),var(--bg2));}
+.meet-time{font-family:'Fredoka One',sans-serif;font-size:13px;color:var(--sky-dk);background:var(--sky-lt);border:1.5px solid #BAE6FD;border-radius:8px;padding:2px 10px;display:inline-flex;align-items:center;gap:4px;}
+.iico.c{background:var(--sky-lt);}
+
+/* ── Triage section ── */
+.qcard.triage-q{border-left:4px solid var(--lilac);background:linear-gradient(135deg,var(--lilac-lt),var(--bg2));}
+.qcard.triage-waiting{opacity:0.62;border-left-color:var(--sky)!important;background:linear-gradient(135deg,var(--sky-lt),var(--bg2))!important;}
+.triage-subhead{display:flex;align-items:center;gap:8px;padding:10px 0 8px;color:var(--ink3);font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;}
+.tsh-line{flex:1;height:1px;background:var(--border2);}
+.tsh-toggle{background:none;border:1.5px solid var(--border2);cursor:pointer;color:var(--ink3);font-size:11px;padding:2px 10px;border-radius:20px;font-family:'Nunito',sans-serif;font-weight:700;transition:all .15s;}
+.tsh-toggle:hover{background:var(--bg3);color:var(--ink2);}
+.triage-waiting-wrap{overflow:hidden;transition:max-height .32s ease,opacity .22s;opacity:1;}
+.triage-waiting-wrap.collapsed{max-height:0!important;opacity:0;pointer-events:none;}
+.qa.wait-btn{border-color:var(--sky);color:var(--sky-dk);}
+.qa.wait-btn:hover{background:var(--sky-lt);}
+.qa.unwatch-btn{border-color:var(--border2);color:var(--ink3);}
+.qa.unwatch-btn:hover{background:var(--bg3);}
+.qa.gnome-btn{border-color:var(--lilac);color:var(--lilac-dk);background:linear-gradient(135deg,var(--lilac-lt),var(--bg3));}
+.qa.gnome-btn:hover{background:var(--lilac-lt);border-color:var(--lilac-dk);}
+
+/* ── Gnome panel ── */
+.gnome-panel{position:fixed;top:0;right:-420px;width:400px;height:100vh;background:#FEFCF7;border-left:2px solid #DDD6FE;box-shadow:-4px 0 30px rgba(124,58,237,0.12);z-index:1000;display:flex;flex-direction:column;transition:right .3s cubic-bezier(.34,1.56,.64,1);font-family:'Nunito',sans-serif;}
+.gnome-panel.open{right:0;}
+.gnome-pill{position:fixed;top:50%;right:0;transform:translateY(-50%);background:linear-gradient(135deg,#7C3AED,#A78BFA);color:#fff;width:42px;padding:12px 8px;border-radius:12px 0 0 12px;cursor:pointer;z-index:1001;display:none;text-align:center;font-size:18px;line-height:1.3;box-shadow:-3px 0 16px rgba(124,58,237,0.25);transition:all .2s;border:none;}
+.gnome-pill:hover{right:2px;box-shadow:-4px 0 20px rgba(124,58,237,0.35);}
+.gnome-pill.show{display:block;}
+.gnome-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(135deg,#7C3AED,#A78BFA);color:#fff;flex-shrink:0;}
+.gnome-title{font-family:'Fredoka One',sans-serif;font-size:18px;display:flex;align-items:center;gap:8px;}
+.gnome-hbtns{display:flex;gap:6px;}
+.gnome-hbtn{background:rgba(255,255,255,.2);border:none;border-radius:8px;color:#fff;width:30px;height:30px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background .15s;}
+.gnome-hbtn:hover{background:rgba(255,255,255,.35);}
+.gnome-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;}
+.gnome-ctx{background:#F3E8FF;border:1.5px solid #DDD6FE;border-radius:10px;padding:10px 12px;font-size:13px;color:#6D28D9;font-weight:700;line-height:1.4;}
+.gnome-ctx-lbl{font-size:10px;color:#9CA3AF;font-weight:800;letter-spacing:.05em;margin-bottom:3px;}
+.gnome-spinner{text-align:center;padding:30px 16px;}
+.gnome-spin-ico{font-size:40px;animation:gnomeBob 2s ease-in-out infinite;display:block;margin-bottom:12px;}
+@keyframes gnomeBob{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-6px)}}
+.gnome-spin-txt{font-size:13px;color:#7C3AED;font-weight:700;font-style:italic;}
+.gnome-spin-sub{font-size:11px;color:#9CA3AF;font-weight:600;margin-top:4px;}
+.gnome-sec-lbl{font-size:10px;font-weight:800;color:#9CA3AF;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
+.gnome-conf{display:flex;align-items:center;gap:10px;background:#F9FAFB;border:1.5px solid #E5E7EB;border-radius:10px;padding:10px 12px;}
+.gnome-conf-bar{flex:1;height:8px;background:#E5E7EB;border-radius:10px;overflow:hidden;}
+.gnome-conf-fill{height:100%;border-radius:10px;transition:width .6s cubic-bezier(.34,1.56,.64,1);}
+.gnome-conf-fill.high{background:linear-gradient(90deg,#10B981,#34D399);}
+.gnome-conf-fill.mid{background:linear-gradient(90deg,#F59E0B,#FBBF24);}
+.gnome-conf-fill.low{background:linear-gradient(90deg,#EF4444,#F87171);}
+.gnome-conf-pct{font-family:'Fredoka One',sans-serif;font-size:16px;white-space:nowrap;}
+.gnome-conf-pct.high{color:#059669;}
+.gnome-conf-pct.mid{color:#D97706;}
+.gnome-conf-pct.low{color:#DC2626;}
+.gnome-conf-sub{font-size:11px;color:#6B7280;font-weight:700;margin-top:4px;}
+.gnome-draft{width:100%;min-height:120px;background:#fff;border:2px solid #DDD6FE;border-radius:10px;padding:10px 12px;font-family:'Nunito',sans-serif;font-size:13px;color:#3D2C5A;font-weight:600;line-height:1.5;resize:vertical;outline:none;box-sizing:border-box;}
+.gnome-draft:focus{border-color:#7C3AED;}
+.gnome-acts{display:flex;gap:8px;flex-wrap:wrap;}
+.gnome-act{flex:1;min-width:80px;padding:9px 12px;border-radius:20px;border:2px solid;cursor:pointer;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;transition:all .15s;text-align:center;}
+.gnome-act.post{background:linear-gradient(135deg,#7C3AED,#A78BFA);border-color:transparent;color:#fff;}
+.gnome-act.post:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(124,58,237,.3);}
+.gnome-act.copy{background:#F3E8FF;border-color:#DDD6FE;color:#7C3AED;}
+.gnome-act.copy:hover{background:#EDE9FE;border-color:#A78BFA;}
+.gnome-act.dismiss{background:transparent;border-color:#E5E7EB;color:#9CA3AF;}
+.gnome-act.dismiss:hover{background:#F3F4F6;border-color:#D1D5DB;}
+.gnome-steps{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.gnome-step{display:flex;align-items:flex-start;gap:8px;background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:10px;padding:10px 12px;font-size:13px;color:#92400E;font-weight:600;line-height:1.4;}
+.gnome-step-num{background:#F59E0B;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px;}
+.gnome-reasoning{background:#F9FAFB;border:1.5px solid #E5E7EB;border-radius:10px;padding:10px 12px;font-size:11px;color:#6B7280;line-height:1.5;margin-top:6px;display:none;}
+.gnome-toggle{font-size:11px;font-weight:800;color:#9CA3AF;background:none;border:none;cursor:pointer;padding:0;}
+.gnome-toggle:hover{color:#6B7280;}
+.gnome-lowconf-wrap{margin-top:4px;}
+.gnome-lowconf-toggle{font-size:11px;font-weight:800;color:#A78BFA;background:none;border:none;cursor:pointer;padding:4px 0;}
+.gnome-lowconf-toggle:hover{color:#7C3AED;}
+.gnome-lowconf-inner{display:none;margin-top:8px;}
+.gnome-error{background:#FEF2F2;border:1.5px solid #FCA5A5;border-radius:10px;padding:10px 12px;font-size:12px;color:#991B1B;font-weight:700;line-height:1.5;}
+.gnome-hist-wrap{margin-bottom:4px;}
+.gnome-hist-btn{font-size:11px;font-weight:800;color:#A78BFA;background:none;border:none;cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:5px;}
+.gnome-hist-btn:hover{color:#7C3AED;}
+.gnome-hist{margin-top:6px;display:flex;flex-direction:column;gap:6px;}
+.gnome-hist-exchange{background:#F5F3FF;border:1.5px solid #EDE9FE;border-radius:10px;padding:8px 10px;font-size:11px;line-height:1.5;}
+.gnome-hist-user{color:#6D28D9;font-weight:700;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gnome-hist-result{color:#6B7280;font-weight:600;}
+.gnome-hist-result span{font-weight:800;}
+.gnome-followup{border-top:1.5px solid #EDE9FE;margin-top:8px;padding-top:12px;}
+.gnome-followup-input{width:100%;min-height:72px;background:#fff;border:2px solid #DDD6FE;border-radius:10px;padding:10px 12px;font-family:'Nunito',sans-serif;font-size:12px;color:#3D2C5A;font-weight:600;line-height:1.5;resize:vertical;outline:none;box-sizing:border-box;}
+.gnome-followup-input:focus{border-color:#7C3AED;}
+.gnome-recalc-btn{margin-top:7px;width:100%;padding:9px;border-radius:20px;border:none;background:linear-gradient(135deg,#7C3AED,#A78BFA);color:#fff;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s;}
+.gnome-recalc-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(124,58,237,.3);}
+.gnome-recalc-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+/* ── Level Book ── */
+.lb-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+.lb-overlay.open{opacity:1;pointer-events:all;}
+.lb-box{background:var(--bg2);border:2px solid var(--border2);border-radius:var(--r-lg);padding:22px;width:380px;max-width:93vw;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.25);transform:translateY(8px);transition:transform .2s;}
+.lb-overlay.open .lb-box{transform:translateY(0);}
+.lb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.lb-title{font-family:'Fredoka One',sans-serif;font-size:20px;color:var(--ink);}
+.lb-close{background:none;border:none;font-size:18px;cursor:pointer;color:var(--ink3);padding:2px 6px;border-radius:8px;}
+.lb-close:hover{background:var(--bg3);}
+.lb-summary{background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--r-md);padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.lb-total{font-family:'Fredoka One',sans-serif;font-size:22px;color:var(--lilac-dk);}
+.lb-lbl{font-size:11px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.lb-next{font-family:'Fredoka One',sans-serif;font-size:16px;color:var(--ink2);}
+.lb-ranks{display:flex;flex-direction:column;gap:6px;}
+.lb-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);border:1.5px solid var(--border);background:var(--bg3);transition:all .15s;}
+.lb-row.lb-current{border-color:var(--lilac);background:var(--lilac-lt);box-shadow:0 2px 10px var(--shadow);}
+.lb-row.lb-done{opacity:.5;}
+.lb-row-info{flex:1;min-width:0;}
+.lb-row-name{font-family:'Fredoka One',sans-serif;font-size:14px;color:var(--ink);line-height:1.2;}
+.lb-row-xp{font-size:11px;font-weight:700;color:var(--ink3);margin-top:2px;}
+.lb-row-bar{height:5px;background:var(--border2);border-radius:10px;overflow:hidden;margin-top:6px;}
+.lb-row-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--lilac),var(--rose));}
+.lb-badge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+.lb-badge.done{background:var(--mint-lt);color:var(--mint-dk);}
+.lb-badge.cur{background:var(--lilac-lt);color:var(--lilac-dk);border:1.5px solid var(--lilac);}
+.lb-badge.locked{background:var(--bg);color:var(--ink3);border:1.5px solid var(--border);}
+#s-rank{cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;}
+#s-rank:hover{color:var(--lilac-dk);}
+
+/* ── PTO Modal ── */
+.pto-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+.pto-overlay.open{opacity:1;pointer-events:all;}
+.pto-box{background:var(--bg2);border:2px solid var(--border2);border-radius:var(--r-lg);padding:22px;width:360px;max-width:93vw;box-shadow:0 20px 60px rgba(0,0,0,0.22);transform:translateY(8px);transition:transform .2s;}
+.pto-overlay.open .pto-box{transform:translateY(0);}
+.pto-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.pto-title{font-family:'Fredoka One',sans-serif;font-size:19px;color:var(--ink);display:flex;align-items:center;gap:8px;}
+.pto-close{background:none;border:none;font-size:18px;cursor:pointer;color:var(--ink3);padding:2px 6px;border-radius:8px;}
+.pto-close:hover{background:var(--bg3);}
+.pto-hint{font-size:12px;color:var(--ink3);font-weight:600;margin-bottom:14px;line-height:1.5;}
+.pto-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;}
+.pto-lbl{font-size:11px;font-weight:800;color:var(--ink3);letter-spacing:.04em;display:block;margin-bottom:4px;}
+.pto-input{background:var(--bg);border:2px solid var(--border2);border-radius:10px;padding:7px 10px;font-family:'Nunito',sans-serif;font-size:13px;color:var(--ink);outline:none;width:130px;}
+.pto-input:focus{border-color:var(--mint-dk);}
+.pto-add-btn{padding:8px 16px;border-radius:20px;border:none;background:linear-gradient(135deg,var(--mint),var(--mint-dk));color:#fff;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;}
+.pto-chips{display:flex;flex-direction:column;gap:6px;margin-top:4px;}
+.pto-chip{display:flex;align-items:center;justify-content:space-between;background:var(--mint-lt);border:1.5px solid #A7F3D0;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--mint-dk);}
+.pto-chip-del{background:none;border:none;cursor:pointer;color:#9CA3AF;font-size:12px;padding:0 0 0 8px;}
+.pto-chip-del:hover{color:#EF4444;}
+.pto-empty{font-size:12px;color:var(--ink3);font-weight:600;}
+/* PTO active indicators */
+.pill.fire.pto-frozen .pill-ico::after{content:' 🌴';font-size:11px;}
+.pto-btn{color:var(--ink3)!important;}
+.pto-btn.pto-on{color:var(--mint-dk)!important;border-color:var(--mint-dk)!important;background:var(--mint-lt)!important;}
+
+/* ── Vacation Mode ── */
+.vacation-screen{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:40px 24px;text-align:center;gap:16px;}
+.vacation-hero{font-size:72px;animation:vacFloat 3s ease-in-out infinite;line-height:1;}
+@keyframes vacFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.vacation-title{font-family:'Fredoka One',sans-serif;font-size:28px;color:var(--ink);}
+.vacation-sub{font-size:15px;color:var(--ink3);font-weight:600;line-height:1.6;max-width:340px;}
+.vacation-streak{display:inline-flex;align-items:center;gap:8px;background:var(--bg3);border:2px solid var(--border2);border-radius:20px;padding:6px 16px;font-size:13px;font-weight:700;color:var(--ink2);}
+.vacation-until{font-size:12px;color:var(--ink3);font-weight:700;margin-top:-8px;}
+.vacation-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.vacation-peek{padding:10px 22px;border-radius:20px;border:2px solid var(--border2);background:var(--bg3);font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:var(--ink3);cursor:pointer;transition:all .15s;}
+.vacation-peek:hover{border-color:var(--border2);background:var(--bg2);color:var(--ink);}
+.vacation-edit{padding:10px 22px;border-radius:20px;border:none;background:linear-gradient(135deg,var(--mint),var(--mint-dk));font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:#fff;cursor:pointer;transition:all .15s;}
+.vacation-edit:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.15);}
+
+/* ── Handover Banner ── */
+.handover-banner{display:none;align-items:center;gap:10px;background:linear-gradient(135deg,var(--mint-lt),var(--bg2));border:1.5px solid #A7F3D0;border-radius:var(--r-sm);padding:10px 16px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--mint-dk);}
+.handover-banner-txt{flex:1;line-height:1.4;}
+.handover-banner-btn{flex-shrink:0;padding:7px 16px;border-radius:20px;border:none;background:linear-gradient(135deg,var(--mint),var(--mint-dk));color:#fff;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:all .15s;}
+.handover-banner-btn:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.15);}
+
+/* ── Handover Overlay ── */
+.handover-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:2700;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.handover-overlay.open{opacity:1;pointer-events:all;}
+.handover-box{background:var(--bg2);border:2px solid var(--border2);border-radius:var(--r-lg);width:720px;max-width:96vw;height:86vh;display:flex;flex-direction:column;box-shadow:0 28px 80px rgba(0,0,0,0.28);transform:translateY(14px);transition:transform .25s;}
+.handover-overlay.open .handover-box{transform:translateY(0);}
+.handover-head{padding:18px 24px 14px;border-bottom:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;gap:12px;}
+.handover-head-ico{font-size:26px;line-height:1;}
+.handover-head-txt{flex:1;}
+.handover-title{font-family:'Fredoka One',sans-serif;font-size:20px;color:var(--ink);}
+.handover-subtitle{font-size:12px;font-weight:700;color:var(--ink3);margin-top:2px;}
+.handover-close{background:none;border:none;font-size:18px;cursor:pointer;color:var(--ink3);padding:2px 8px;border-radius:8px;margin-left:auto;}
+.handover-close:hover{background:var(--bg3);}
+.handover-toolbar{padding:10px 24px;border-bottom:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.handover-tool-hint{font-size:11px;font-weight:700;color:var(--ink3);flex:1;}
+.handover-btn{padding:6px 16px;border-radius:20px;border:1.5px solid var(--border2);background:var(--bg3);font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer;transition:all .15s;white-space:nowrap;}
+.handover-btn:hover{background:var(--bg2);border-color:var(--border2);color:var(--ink);}
+.handover-btn.primary{background:linear-gradient(135deg,var(--mint),var(--mint-dk));border:none;color:#fff;}
+.handover-btn.primary:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.15);}
+.handover-editor{flex:1;margin:0;padding:16px 24px;font-family:'Courier New',monospace;font-size:13px;line-height:1.6;color:var(--ink);background:var(--bg);border:none;border-radius:0 0 var(--r-lg) var(--r-lg);resize:none;outline:none;overflow-y:auto;}
+.handover-editor::placeholder{color:var(--ink3);}
+.handover-copied{color:var(--mint-dk)!important;border-color:var(--mint)!important;}
+
+/* ── Return Briefing Overlay ── */
+.briefing-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:2600;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.briefing-overlay.open{opacity:1;pointer-events:all;}
+.briefing-box{background:var(--bg2);border:2px solid var(--border2);border-radius:var(--r-lg);width:620px;max-width:96vw;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 28px 80px rgba(0,0,0,0.28);transform:translateY(14px);transition:transform .25s;}
+.briefing-overlay.open .briefing-box{transform:translateY(0);}
+.briefing-head{padding:20px 24px 14px;border-bottom:2px solid var(--border);flex-shrink:0;display:flex;align-items:flex-start;gap:14px;}
+.briefing-hero-ico{font-size:40px;line-height:1;flex-shrink:0;}
+.briefing-head-txt{flex:1;}
+.briefing-welcome{font-family:'Fredoka One',sans-serif;font-size:22px;color:var(--ink);line-height:1.2;}
+.briefing-dates{font-size:12px;font-weight:700;color:var(--ink3);margin-top:5px;}
+.briefing-body{overflow-y:auto;padding:18px 24px 10px;flex:1;}
+.briefing-section{margin-bottom:20px;}
+.briefing-sec-title{font-family:'Fredoka One',sans-serif;font-size:14px;color:var(--ink2);display:flex;align-items:center;gap:7px;margin-bottom:9px;padding-bottom:6px;border-bottom:1.5px solid var(--border);}
+.briefing-items{list-style:none;display:flex;flex-direction:column;gap:5px;}
+.briefing-item{font-size:13px;font-weight:600;color:var(--ink);line-height:1.55;padding:8px 12px;background:var(--bg3);border-radius:10px;border-left:3px solid var(--lilac);}
+.briefing-item.urgent{border-left-color:var(--rose);}
+.briefing-foot{padding:14px 24px;border-top:2px solid var(--border);flex-shrink:0;display:flex;justify-content:flex-end;}
+.briefing-dismiss{padding:10px 26px;border-radius:20px;border:none;background:linear-gradient(135deg,var(--rose),var(--lilac));color:#fff;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all .15s;}
+.briefing-dismiss:hover{transform:translateY(-1px);box-shadow:0 4px 16px var(--shadow);}
+
+/* ── Theme Picker ── */
+.tp-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+.tp-overlay.open{opacity:1;pointer-events:all;}
+.tp-box{background:var(--bg2);border:2px solid var(--border2);border-radius:var(--r-lg);padding:22px;width:320px;max-width:93vw;box-shadow:0 20px 60px rgba(0,0,0,0.22);transform:translateY(8px);transition:transform .2s;}
+.tp-overlay.open .tp-box{transform:translateY(0);}
+.tp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.tp-title{font-family:'Fredoka One',sans-serif;font-size:20px;color:var(--ink);}
+.tp-close{background:none;border:none;font-size:18px;cursor:pointer;color:var(--ink3);padding:2px 6px;border-radius:8px;}
+.tp-close:hover{background:var(--bg3);}
+.tp-list{display:flex;flex-direction:column;gap:8px;}
+.tp-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--border);border-radius:var(--r-md);cursor:pointer;transition:all .18s;background:var(--bg3);}
+.tp-card:hover{border-color:var(--border2);background:var(--bg2);transform:translateY(-1px);box-shadow:0 4px 14px var(--shadow);}
+.tp-card.active{border-color:var(--lilac);background:var(--lilac-lt);}
+.tp-swatches{display:flex;gap:3px;flex-shrink:0;}
+.tp-swatch{width:13px;height:13px;border-radius:50%;}
+.tp-deco{font-size:20px;flex-shrink:0;}
+.tp-info{flex:1;}
+.tp-name{font-family:'Fredoka One',sans-serif;font-size:15px;color:var(--ink);}
+.tp-check{font-size:16px;color:var(--lilac-dk);flex-shrink:0;}
+/* ── AI Companion tab ───────────────────────────────────────── */
+.companion-wrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;}
+.pet-panel{flex:0 0 240px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 16px;background:var(--bg3);border:2px solid var(--border);border-radius:var(--r-lg);}
+.pet-stage-name{font-family:'Fredoka One',sans-serif;font-size:12px;color:var(--lilac-dk);letter-spacing:.06em;text-transform:uppercase;}
+.pet-avatar{font-size:68px;line-height:1;cursor:default;transition:transform .2s;}
+.pet-avatar:hover{transform:scale(1.1) rotate(-3deg);}
+.pet-name{font-family:'Fredoka One',sans-serif;font-size:18px;color:var(--ink);}
+.pet-bar-label{font-size:11px;color:var(--ink3);align-self:flex-start;margin-bottom:-4px;}
+.pet-bar{width:100%;height:9px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--border);}
+.pet-hunger-fill{height:100%;background:linear-gradient(90deg,var(--mint),var(--lilac));border-radius:99px;transition:width .4s;}
+.pet-stage-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--lilac-dk));border-radius:99px;transition:width .4s;}
+.pet-msg{font-size:12px;color:var(--ink3);text-align:center;min-height:32px;line-height:1.5;padding:0 4px;}
+.digest-panel{flex:1;min-width:0;}
+.digest-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap;}
+.digest-title{font-family:'Fredoka One',sans-serif;font-size:20px;color:var(--ink);}
+.digest-refresh{font-size:11px;color:var(--ink3);}
+.dig-card{background:var(--bg3);border:2px solid var(--border);border-radius:var(--r-md);padding:13px 15px;margin-bottom:10px;transition:border-color .15s,opacity .2s;}
+.dig-card.fed{border-color:var(--mint);opacity:.65;}
+.dig-pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;}
+.dig-pill-snack{background:#e8fdf5;color:var(--mint);}
+.dig-pill-meal{background:var(--lilac-lt);color:var(--lilac-dk);}
+.dig-pill-feast{background:#fdeef3;color:var(--rose);}
+.dig-card-title{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:4px;}
+.dig-card-summary{font-size:13px;color:var(--ink3);margin-bottom:8px;line-height:1.5;}
+.dig-challenge{font-size:13px;color:var(--ink);background:var(--bg2);border-left:3px solid var(--lilac);padding:6px 10px;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-bottom:10px;}
+.dig-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.dig-btn{font-size:12px;padding:5px 11px;border-radius:var(--r-sm);border:1.5px solid var(--border);background:var(--bg2);color:var(--ink);cursor:pointer;transition:all .15s;font-family:'Nunito',sans-serif;}
+.dig-btn:hover:not(:disabled){border-color:var(--lilac);background:var(--lilac-lt);color:var(--lilac-dk);}
+.dig-btn:disabled{opacity:.5;cursor:default;}
+.dig-btn.done-btn{border-color:var(--mint);background:#e8fdf5;color:var(--mint);}
+.companion-empty{text-align:center;padding:48px 24px;color:var(--ink3);}
+.companion-empty .big-ico{font-size:52px;margin-bottom:12px;}
+.companion-empty p{font-size:14px;line-height:1.7;}
+.egg-tray{width:100%;margin-top:4px;border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;align-items:center;}
+.egg-tray-label{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;align-self:flex-start;}
+.egg-tray-items{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.egg-item{font-size:32px;cursor:pointer;transition:transform .15s;user-select:none;}
+.egg-item:hover{transform:scale(1.2) rotate(-5deg);}
+.pet-retire-btn{font-size:11px;padding:5px 14px;border-radius:99px;border:1.5px solid var(--rose);background:transparent;color:var(--rose);cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;}
+.pet-retire-btn:hover{background:#fdeef3;}
+.collection-section{width:100%;margin-top:4px;border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;align-items:center;}
+.collection-label{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;align-self:flex-start;}
+.collection-grid{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.collection-item{text-align:center;font-size:24px;padding:6px 8px;border-radius:var(--r-sm);background:var(--bg2);border:1px solid var(--border);}
+.collection-item-name{font-size:9px;color:var(--ink3);margin-top:2px;}
+/* ── Sage Career Coach tab ───────────────────────────────────────── */
+.sage-wrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;}
+.sage-panel{flex:0 0 240px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 16px;background:var(--bg3);border:2px solid var(--border);border-radius:var(--r-lg);}
+.sage-avatar{font-size:68px;line-height:1;cursor:default;transition:transform .2s;}
+.sage-avatar:hover{transform:scale(1.1) rotate(-3deg);}
+.sage-name{font-family:'Fredoka One',sans-serif;font-size:18px;color:var(--ink);}
+.sage-tagline{font-size:11px;color:var(--ink3);text-align:center;line-height:1.5;padding:0 4px;}
+.sage-track-label{font-size:10px;color:var(--ink3);align-self:flex-start;margin-bottom:-4px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;}
+.sage-bar{width:100%;height:9px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--border);}
+.sage-fill-swe{height:100%;background:linear-gradient(90deg,var(--sky),var(--lilac));border-radius:99px;transition:width .4s;}
+.sage-fill-data{height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));border-radius:99px;transition:width .4s;}
+.sage-track-pct{font-size:10px;color:var(--ink3);align-self:flex-end;margin-top:-4px;}
+.sage-digest-panel{flex:1;min-width:0;}
+.sage-digest-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap;}
+.sage-digest-title{font-family:'Fredoka One',sans-serif;font-size:20px;color:var(--ink);}
+.sage-digest-refresh{font-size:11px;color:var(--ink3);}
+.sage-empty{text-align:center;padding:48px 24px;color:var(--ink3);}
+.sage-empty .big-ico{font-size:52px;margin-bottom:12px;}
+.sage-empty p{font-size:14px;line-height:1.7;}
+.sage-pill-swe{background:var(--sky-lt);color:var(--sky-dk);}
+.sage-pill-data{background:var(--mint-lt);color:var(--mint-dk);}
+/* ── Daily Learning cards ─────────────────────────────────────────── */
+.lrn-card{background:var(--bg2);border:2px solid var(--border);border-radius:var(--r-md);padding:16px 18px;margin-bottom:12px;transition:border-color .2s;}
+.lrn-track{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:6px;}
+/* shared code block */
+.lrn-code{font-family:monospace;font-size:12px;background:#1e1e2e;color:#cdd6f4;border-radius:var(--r-sm);padding:11px 14px;margin:10px 0;white-space:pre;overflow-x:auto;line-height:1.7;}
+/* shared explain */
+.lrn-explain{font-size:12px;color:var(--ink2);background:var(--bg3);border-left:3px solid var(--lilac);padding:8px 11px;border-radius:0 var(--r-sm) var(--r-sm) 0;margin-top:10px;line-height:1.6;display:none;}
+.lrn-explain.show{display:block;}
+.lrn-result{font-size:12px;font-weight:800;margin-top:8px;display:none;}
+.lrn-result.show{display:block;}
+.lrn-result.win{color:var(--mint-dk);}
+.lrn-result.lose{color:var(--rose-dk);}
+
+/* FE code-mc */
+.lrn-card.correct{border-color:var(--mint-dk);}
+.lrn-card.wrong{border-color:var(--rose-dk);}
+.quiz-q{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.55;}
+.quiz-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:6px;}
+.quiz-choice{display:flex;align-items:flex-start;gap:9px;padding:8px 12px;border-radius:var(--r-sm);border:2px solid var(--border);background:var(--bg3);cursor:pointer;font-size:12px;font-family:monospace;color:var(--ink);text-align:left;transition:border-color .15s,background .15s;width:100%;}
+.quiz-choice:hover:not([disabled]){border-color:var(--lilac);background:var(--lilac-lt);color:var(--lilac-dk);font-family:monospace;}
+.quiz-choice[disabled]{cursor:default;}
+.quiz-choice.choice-correct{border-color:var(--mint-dk)!important;background:var(--mint-lt)!important;color:var(--mint-dk)!important;}
+.quiz-choice.choice-wrong{border-color:var(--rose-dk)!important;background:var(--rose-lt)!important;color:var(--rose-dk)!important;}
+.quiz-lbl{font-size:11px;font-weight:900;min-width:16px;flex-shrink:0;padding-top:1px;font-family:'Nunito',sans-serif;}
+
+/* AI insight */
+.ai-insight{font-size:14px;color:var(--ink);line-height:1.7;margin-bottom:12px;}
+.ai-source{font-size:11px;color:var(--ink3);margin-bottom:12px;font-style:italic;}
+.ai-read-btn{font-size:12px;padding:7px 16px;border-radius:var(--r-sm);border:2px solid var(--lilac);background:var(--lilac-lt);color:var(--lilac-dk);cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;transition:all .15s;}
+.ai-read-btn:hover:not([disabled]){background:var(--lilac);color:#fff;}
+.ai-read-btn[disabled]{opacity:.5;cursor:default;}
+.ai-read-done{font-size:12px;font-weight:800;color:var(--mint-dk);display:none;}
+.ai-read-done.show{display:block;}
+.ai-growth-btn{font-size:12px;padding:7px 16px;border-radius:var(--r-sm);border:2px solid var(--mint);background:var(--mint-lt);color:var(--mint-dk);cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;transition:all .15s;}
+.ai-growth-btn:hover:not([disabled]){background:var(--mint);color:#fff;}
+.ai-growth-btn[disabled]{opacity:.5;cursor:default;}
+
+/* BE code challenge */
+.be-lesson{font-size:13px;color:var(--ink2);line-height:1.65;margin-bottom:4px;}
+.be-challenge{font-size:13px;font-weight:700;color:var(--ink);margin:10px 0 6px;}
+.be-editor{width:100%;min-height:130px;font-family:monospace;font-size:12px;background:#1e1e2e;color:#cdd6f4;border:2px solid var(--border2);border-radius:var(--r-sm);padding:10px 12px;resize:vertical;line-height:1.7;outline:none;transition:border-color .15s;}
+.be-editor:focus{border-color:var(--lilac);}
+.be-editor[disabled]{opacity:.7;cursor:default;}
+.be-submit{margin-top:8px;font-size:12px;padding:7px 18px;border-radius:var(--r-sm);border:2px solid var(--lilac);background:var(--lilac-lt);color:var(--lilac-dk);cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;transition:all .15s;}
+.be-submit:hover:not([disabled]){background:var(--lilac);color:#fff;}
+.be-submit[disabled]{opacity:.5;cursor:default;}
+.be-answer-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-top:12px;margin-bottom:4px;}
+.be-correct-code{font-family:monospace;font-size:12px;background:#1a2b1a;color:#a8d8a8;border-radius:var(--r-sm);padding:10px 13px;white-space:pre;overflow-x:auto;line-height:1.7;display:none;}
+.be-correct-code.show{display:block;}
+.be-lives{font-size:13px;margin:6px 0 2px;letter-spacing:2px;}
+.be-lives span{font-size:11px;font-weight:700;color:var(--ink3);margin-left:6px;letter-spacing:0;}
+.be-feedback{margin:8px 0 4px;display:flex;flex-direction:column;gap:4px;}
+.be-hint{font-size:12px;background:#2d1a1a;color:#f4b8b8;border-left:3px solid #e06060;border-radius:0 var(--r-sm) var(--r-sm) 0;padding:6px 10px;line-height:1.5;font-family:monospace;}
+.quiz-timer{margin-top:12px;font-size:12px;color:var(--ink3);text-align:center;letter-spacing:.3px;}
+</style>
+</head>
+<body>
+<div class="deco">🐉</div>
+<div class="deco">🧚</div>
+<div class="deco">✨</div>
+<div class="deco">🌸</div>
+<div class="deco">⭐</div>
+<div class="deco">🦋</div>
+
+<div class="app">
+  <div id="yt-player" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;pointer-events:none"></div>
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-icon" data-theme-icon="logo">🐉</div>
+      <div>
+        <div class="logo-title">Quest Board</div>
+        <div class="logo-sub" id="logo-sub">Loading... ✨</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="stats-strip">
+        <div class="pill fire"><span class="pill-ico" data-theme-icon="pill-streak">🔥</span><span id="s-streak">1</span>-day streak</div>
+        <div class="pill done-today"><span class="pill-ico" data-theme-icon="pill-done">🌟</span><span id="s-done">0</span> done today</div>
+        <div class="pill xp"><span class="pill-ico" data-theme-icon="pill-xp">💜</span>+<span id="s-xp">0</span> XP today</div>
+      </div>
+      <div class="char-pill">
+        <div class="avatar" data-theme-icon="avatar">🧙‍♀️</div>
+        <div>
+          <div class="char-name-d" id="char-name">You</div>
+          <div class="char-lv" id="s-rank" onclick="openLevelBook()" title="View rank progression">Code Apprentice 🌱</div>
+          <div class="xp-mini">
+            <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:18%"></div></div>
+            <div class="xp-txt"><span id="s-xpcur">180</span>/<span id="s-xpmax">500</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="tab-btn on" onclick="switchTab('today',this)">🗺 Today's Quests</button>
+    <button class="tab-btn" onclick="switchTab('backlog',this)">📜 Backlog</button>
+    <button class="tab-btn" onclick="switchTab('achievements',this)">🏆 Achievements</button>
+    <button class="tab-btn" onclick="switchTab('companion',this)">🧠 AI Companion</button>
+    <button class="tab-btn" onclick="switchTab('sage',this)">🔮 Sage</button>
+    <button class="tab-btn pto-btn" id="pto-nav-btn" onclick="openPTOModal()" title="Set PTO / Out of Office dates">🌴 PTO</button>
+    <button class="music-btn" id="music-btn" onclick="musicToggle()" title="Play background music">🎵</button>
+    <span id="break-timer-badge" title="Next break countdown"><span id="bti">⏳</span><span id="btc"></span></span>
+    <button class="theme-btn" onclick="openThemePicker()" title="Change Theme">🎨</button>
+  </div>
+
+  <div class="vacation-screen" id="vacation-screen">
+    <div class="vacation-hero" id="vac-hero">🌴</div>
+    <div class="vacation-title" id="vac-title">Rest up, adventurer!</div>
+    <div class="vacation-sub" id="vac-sub">Your quests will be here when you return.</div>
+    <div class="vacation-until" id="vac-until"></div>
+    <div class="vacation-streak" id="vac-streak">🔥 Streak frozen</div>
+    <div class="vacation-btns">
+      <button class="vacation-peek" onclick="peekAtBoard()">🗝 Peek at the board</button>
+      <button class="vacation-edit" onclick="openPTOModal()">🌴 Edit PTO dates</button>
+    </div>
+  </div>
+
+  <div class="handover-banner" id="handover-banner">
+    <span style="font-size:20px">🗒️</span>
+    <div class="handover-banner-txt">
+      <div>PTO starts tomorrow! (<span id="handover-banner-dates"></span>)</div>
+      <div style="font-size:11px;font-weight:600;color:var(--ink3);margin-top:2px">Your in-flight work is ready to export as a handover doc.</div>
+    </div>
+    <button class="handover-banner-btn" onclick="openHandover()">Create Handover →</button>
+  </div>
+
+  <div id="t-today">
+    <div class="grid">
+      <div>
+        <div class="ai-banner" id="ai-banner">🧚 Your fairy oracle is consulting the stars...</div>
+
+        <div id="quests-sections"></div>
+
+        <div class="dvd" data-theme-icon="dvd-done">✓</div>
+
+        <div class="done-section" id="done-section" style="display:none">
+          <button class="done-toggle" onclick="toggleDoneSection()">
+            <span>✓ Cleared Today</span><span id="done-toggle-arrow">▼</span>
+          </button>
+          <div id="done-chips-wrap" class="done-chips"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="phead">✍️ New Quest</div>
+          <div class="pbody">
+            <input class="inp" id="n-title" placeholder="What needs doing? 🌟" type="text">
+            <textarea class="inp" id="n-desc" placeholder="Any details? (helps the oracle estimate effort ✨)"></textarea>
+            <select class="sel" id="n-type">
+              <option value="side">🌸 Side Quest</option>
+              <option value="main">🐉 Main Quest</option>
+              <option value="triage">🧙 Triage Support</option>
+              <option value="boss">☠️ Boss Encounter</option>
+              <option value="meeting">📅 Meeting</option>
+            </select>
+            <select class="sel" id="n-dead">
+              <option value="">No deadline 🌙</option>
+              <option value="today">Due today 🔥</option>
+              <option value="tomorrow">Due tomorrow ⏰</option>
+              <option value="week">This week 📅</option>
+              <option value="later">Later ✦</option>
+            </select>
+            <button class="btn-main" onclick="addTask()">Summon Quest ✨</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="phead">⚡ Magic Portals</div>
+          <div class="pbody">
+            <button class="ibtn" id="btn-jira" onclick="pullJira()">
+              <div class="iico j">🔷</div>
+              <div style="flex:1"><div class="iname">Jira</div><div class="ihint">bloomerang.atlassian.net</div></div>
+              <div class="ibadge" id="jira-b">Refresh</div>
+            </button>
+            <button class="ibtn" id="btn-slack" onclick="pullSlack()">
+              <div class="iico s">💬</div>
+              <div style="flex:1"><div class="iname">Slack</div><div class="ihint">#team-select-stars</div></div>
+              <div class="ibadge" id="slack-b">Refresh</div>
+            </button>
+            <button class="ibtn" id="btn-github" onclick="pullGH()">
+              <div class="iico g">🐙</div>
+              <div style="flex:1"><div class="iname">GitHub</div><div class="ihint">PRs to review</div></div>
+              <div class="ibadge" id="github-b">Pull</div>
+            </button>
+            <button class="ibtn" id="btn-gcal" onclick="pullGCal()">
+              <div class="iico c">📅</div>
+              <div style="flex:1"><div class="iname">Google Calendar</div><div class="ihint">Today's meetings</div></div>
+              <div class="ibadge" id="gcal-b">Pull</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="phead">📜 Priority Scroll <button class="save-lnk" onclick="saveScroll()">Save ✓</button></div>
+          <div class="pbody">
+            <div class="rank-hint">Paste your priority rules — the fairy oracle reads this to sort your quests 🧚</div>
+            <textarea class="inp" id="scroll" placeholder="e.g. Escalated tickets = top priority&#10;DATA project tickets first&#10;Anything with jira_escalated label = main quest&#10;QA tickets outrank in-progress"></textarea>
+            <button class="btn-sec" onclick="runAI()">✨ Re-sort with this scroll</button>
+            <div class="ai-row"><div class="ai-dot" id="ai-dot"></div><span id="ai-st">Oracle standing by 🌙</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="t-backlog" style="display:none">
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <input class="inp" style="flex:1;min-width:160px;max-width:260px" id="bl-q" placeholder="Search... 🔍" oninput="renderBacklog()">
+      <select class="sel" style="max-width:160px" id="bl-f" onchange="renderBacklog()">
+        <option value="all">All sources</option>
+        <option value="manual">✍️ Manual</option>
+        <option value="jira">🔷 Jira</option>
+        <option value="slack">💬 Slack</option>
+        <option value="github">🐙 GitHub</option>
+      </select>
+    </div>
+    <div id="bl-list"></div>
+  </div>
+
+  <div id="t-achievements" style="display:none">
+    <div class="ach-grid" id="ach-grid"></div>
+  </div>
+
+  <div id="t-sage" style="display:none">
+    <div class="sage-wrap">
+      <div class="sage-panel">
+        <div class="sage-avatar">🔮</div>
+        <div class="sage-name">Lore</div>
+        <div class="sage-tagline">Your career mentor.<br>One lesson at a time.</div>
+        <div class="sage-track-label">⚙️ SWE Track</div>
+        <div class="sage-bar"><div class="sage-fill-swe" id="sage-swe-fill" style="width:0%"></div></div>
+        <div class="sage-track-pct" id="sage-swe-pct">0 / 0 concepts</div>
+        <div class="sage-track-label">🗄️ Data Track</div>
+        <div class="sage-bar"><div class="sage-fill-data" id="sage-data-fill" style="width:0%"></div></div>
+        <div class="sage-track-pct" id="sage-data-pct">0 / 0 concepts</div>
+      </div>
+      <div class="sage-digest-panel">
+        <div class="sage-digest-header">
+          <div class="sage-digest-title">🔮 Career Curriculum</div>
+          <div class="sage-digest-refresh" id="sage-refresh-label">Say "Sage Boost" to get today's lesson</div>
+        </div>
+        <div id="sage-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="t-companion" style="display:none">
+    <div class="companion-wrap">
+      <div class="pet-panel">
+        <div class="pet-stage-name" id="pet-stage-name">Baby</div>
+        <div class="pet-avatar" id="pet-avatar">🥚</div>
+        <div class="pet-name" id="pet-name">Bitling</div>
+        <div class="pet-bar-label">Hunger: <span id="pet-hunger-val">100</span>%</div>
+        <div class="pet-bar"><div class="pet-hunger-fill" id="pet-hunger-fill" style="width:100%"></div></div>
+        <div class="pet-bar-label">Growth: <span id="pet-xp-val">0</span> / <span id="pet-xp-max">400</span> XP</div>
+        <div class="pet-bar"><div class="pet-stage-fill" id="pet-stage-fill" style="width:0%"></div></div>
+        <div id="pet-retire-wrap"></div>
+        <div class="pet-msg" id="pet-msg">Feed me AI knowledge! 🌟</div>
+        <div class="egg-tray" id="egg-tray" style="display:none">
+          <div class="egg-tray-label">Eggs</div>
+          <div class="egg-tray-items" id="egg-tray-items"></div>
+        </div>
+        <div class="collection-section" id="collection-section" style="display:none">
+          <div class="collection-label">Collection</div>
+          <div class="collection-grid" id="collection-grid"></div>
+        </div>
+      </div>
+      <div class="digest-panel">
+        <div class="digest-header">
+          <div class="digest-title">✨ AI Knowledge Digest</div>
+          <div class="digest-refresh" id="digest-refresh">Say "AI Boost!" to refresh</div>
+        </div>
+        <div id="dig-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="break-toast">
+  <div class="bt-header"><span class="bt-icon">🌿</span><span class="bt-label">Break Time</span></div>
+  <div class="bt-msg"></div>
+  <div class="bt-actions"></div>
+</div>
+
+<div class="lb-overlay" id="lb-overlay" onclick="if(event.target===this)closeLevelBook()">
+  <div class="lb-box">
+    <div class="lb-head">
+      <div class="lb-title">📖 Rank Progression</div>
+      <button class="lb-close" onclick="closeLevelBook()">✕</button>
+    </div>
+    <div id="lb-content"></div>
+  </div>
+</div>
+
+<div class="pto-overlay" id="pto-overlay" onclick="if(event.target===this)closePTOModal()">
+  <div class="pto-box">
+    <div class="pto-head">
+      <div class="pto-title">🌴 PTO / Out of Office</div>
+      <button class="pto-close" onclick="closePTOModal()">✕</button>
+    </div>
+    <div class="pto-hint">Streak won't break during PTO. Weekends are already excluded automatically.</div>
+    <div class="pto-row">
+      <div><label class="pto-lbl">Start</label><input type="date" class="pto-input" id="pto-start"></div>
+      <div><label class="pto-lbl">End</label><input type="date" class="pto-input" id="pto-end"></div>
+      <button class="pto-add-btn" onclick="addPTORange()">+ Add</button>
+    </div>
+    <div class="pto-chips" id="pto-chips"></div>
+  </div>
+</div>
+
+<div class="briefing-overlay" id="briefing-overlay">
+  <div class="briefing-box">
+    <div class="briefing-head">
+      <div class="briefing-hero-ico" id="briefing-hero">🏕️</div>
+      <div class="briefing-head-txt">
+        <div class="briefing-welcome" id="briefing-welcome">Welcome back!</div>
+        <div class="briefing-dates" id="briefing-dates"></div>
+      </div>
+    </div>
+    <div class="briefing-body" id="briefing-body"></div>
+    <div class="briefing-foot">
+      <button class="briefing-dismiss" onclick="dismissBriefing()">Let's go! 🗡️</button>
+    </div>
+  </div>
+</div>
+
+<div class="handover-overlay" id="handover-overlay" onclick="if(event.target===this)closeHandover()">
+  <div class="handover-box">
+    <div class="handover-head">
+      <div class="handover-head-ico">🗒️</div>
+      <div class="handover-head-txt">
+        <div class="handover-title">Handover Document</div>
+        <div class="handover-subtitle" id="handover-subtitle">Edit below, then export as Markdown</div>
+      </div>
+      <button class="handover-close" onclick="closeHandover()">✕</button>
+    </div>
+    <div class="handover-toolbar">
+      <span class="handover-tool-hint">✏️ Edit directly — everything in here gets exported</span>
+      <button class="handover-btn" id="handover-copy-btn" onclick="copyHandover()">📋 Copy</button>
+      <button class="handover-btn" onclick="regenerateHandover()">↺ Regenerate</button>
+      <button class="handover-btn primary" onclick="exportHandoverMd()">⬇️ Export .md</button>
+    </div>
+    <textarea class="handover-editor" id="handover-editor" placeholder="Generating your handover doc..."></textarea>
+  </div>
+</div>
+
+<div class="tp-overlay" id="tp-overlay" onclick="if(event.target===this)closeThemePicker()">
+  <div class="tp-box">
+    <div class="tp-head">
+      <div class="tp-title">🎨 Choose Theme</div>
+      <button class="tp-close" onclick="closeThemePicker()">✕</button>
+    </div>
+    <div class="tp-list" id="tp-list"></div>
+  </div>
+</div>
+
+<div class="gnome-panel" id="gnome-panel">
+  <div class="gnome-header">
+    <div class="gnome-title">🧙 Gnome Investigation</div>
+    <div class="gnome-hbtns">
+      <button class="gnome-hbtn" onclick="minimizeGnome()" title="Minimize">─</button>
+      <button class="gnome-hbtn" onclick="closeGnome()" title="Close">✕</button>
+    </div>
+  </div>
+  <div class="gnome-body" id="gnome-body"></div>
+</div>
+<button class="gnome-pill" id="gnome-pill" onclick="restoreGnome()">🧙<br><span style="font-size:9px;font-weight:800;letter-spacing:.02em">GNOME</span></button>
+
+<div class="toast" id="toast">
+  <div class="t-head"><span id="t-ico" style="font-size:20px"></span><div class="t-title" id="t-title"></div></div>
+  <div class="t-body" id="t-body"></div>
+</div>
+
+<script src="themes.js"></script>
+<script>
+// ── Rank system ──
+const RANKS=[
+  {min:0,     name:'Code Apprentice 🌱',  next:500},
+  {min:500,   name:'Quest Taker ⚔️',      next:1500},
+  {min:1500,  name:'Capable Engineer 🔧', next:3500},
+  {min:3500,  name:'Senior Enchantress 🔮',next:7000},
+  {min:7000,  name:'Principal Mage 🌙',   next:12000},
+  {min:12000, name:'Arcane Architect 🐉', next:20000},
+  {min:20000, name:'Legendary Sorceress ✨',next:null},
+];
+function getRank(totalXp){
+  let r=RANKS[0];
+  for(const rank of RANKS){if(totalXp>=rank.min)r=rank;}
+  return r;
+}
+
+const S={
+  tasks:[],
+  xp:180,xpMax:1000,level:3,
+  totalXp:180,
+  streak:1,doneToday:0,xpToday:0,doneAllTime:0,ptoRanges:[],
+  sageReadIds:[],sageTriedIds:[],
+  scroll:'',sources:new Set(),aiUses:0,
+  lastDate:'',
+  doneSectionOpen:true,
+  triageWaitingCollapsed:false,
+  ach:[
+    {id:'first',    ico:'⚔️', name:'First Spell!',      desc:'Complete your very first quest',             done:false},
+    {id:'boss',     ico:'🐉', name:'Dragon Slayer',      desc:'Defeat a Boss Encounter',                    done:false},
+    {id:'streak7',  ico:'🌟', name:'Week Warrior',       desc:'Keep a 7-day streak',                        done:false},
+    {id:'streak3',  ico:'🔥', name:'On Fire',            desc:'Keep a 3-day streak',                        done:false},
+    {id:'speed5',   ico:'⚡', name:'Speed Run',          desc:'Complete 5 quests in one day',               done:false},
+    {id:'oracle',   ico:'🔮', name:"Oracle's Chosen",    desc:'Use AI prioritize 10 times',                 done:false},
+    {id:'portals',  ico:'✨', name:'Portal Collector',   desc:'Pull from all 3 integrations',               done:false},
+    {id:'fairy',    ico:'🧚', name:'Fairy Friend',       desc:'Add your first ranking scroll rules',        done:false},
+    {id:'clear_board',ico:'🏆',name:'Board Clear!',      desc:'Complete all 3 main quests in one day',      done:false},
+    {id:'early_bird',ico:'🌅',name:'Early Bird',         desc:'Complete a quest before 9am',                done:false},
+    {id:'night_owl', ico:'🦉',name:'Night Owl',          desc:'Complete a quest after 9pm',                 done:false},
+    {id:'available_pickup',ico:'🎯',name:'Go-Getter',       desc:'Pick up an unassigned ticket',               done:false},
+    {id:'streak14',        ico:'🌙',name:'Fortnight Flame',  desc:'Keep a 14-day streak',                       done:false},
+    {id:'streak30',        ico:'☀️',name:'Unbreakable',       desc:'Keep a 30-day streak',                       done:false},
+    {id:'xp_1000',         ico:'💎',name:'Four Digits',       desc:'Earn 1,000 total XP',                        done:false},
+    {id:'xp_5000',         ico:'👑',name:'Five Thousand Strong',desc:'Earn 5,000 total XP',                      done:false},
+    {id:'sage_first',      ico:'🔮',name:'First Lesson',      desc:'Mark your first Sage lesson complete',        done:false},
+    {id:'sage_scholar',    ico:'📚',name:'Scholar of Lore',   desc:'Complete 5 distinct Sage lessons',            done:false},
+    {id:'triage5',         ico:'🧙',name:'Triage Hero',       desc:'Complete 5 triage support quests',            done:false},
+    {id:'pickup5',         ico:'🎪',name:'Serial Go-Getter',  desc:'Pick up 5 unassigned tickets',               done:false},
+    {id:'escalation',      ico:'🚨',name:'Escalation Slayer', desc:'Complete an escalated ticket',               done:false},
+    {id:'speed3',          ico:'💨',name:'Quick Caster',      desc:'Complete 3 quests in one day',               done:false},
+    {id:'speed10',         ico:'🌪️',name:'Blitz Mage',        desc:'Complete 10 quests in one day',              done:false},
+    {id:'done_25',         ico:'🎖️',name:'Battle Tested',     desc:'Complete 25 quests all time',                done:false},
+    {id:'done_100',        ico:'🏰',name:'Century Caster',    desc:'Complete 100 quests all time',               done:false},
+    {id:'meetings_cleared',ico:'📅',name:'Packed House',      desc:'Complete every meeting in a single day',     done:false},
+    {id:'byte_legend',     ico:'🐾',name:'Legendary Keeper',  desc:'Retire a pet to your collection',            done:false},
+  ]
+};
+
+function saveState(){
+  localStorage.setItem('qb-state',JSON.stringify({
+    xp:S.xp,xpMax:S.xpMax,level:S.level,
+    totalXp:S.totalXp,
+    streak:S.streak,
+    doneToday:S.doneToday,xpToday:S.xpToday,
+    ptoRanges:S.ptoRanges,
+    ach:S.ach,scroll:S.scroll,
+    lastDate:S.lastDate,
+    doneAllTime:S.doneAllTime,
+    doneSectionOpen:S.doneSectionOpen,
+    triageWaitingCollapsed:S.triageWaitingCollapsed,
+    sageReadIds:S.sageReadIds,sageTriedIds:S.sageTriedIds,
+  }));
+  const ts={};
+  S.tasks.forEach(t=>{ts[t.id]={done:t.done,type:t.type,hp:t.hp,ex:t.ex,waiting:t.waiting,lrnState:t.lrnState,lrnAttempts:t.lrnAttempts,lrnFeedback:t.lrnFeedback,completedAt:t.completedAt};});
+  localStorage.setItem('qb-task-states',JSON.stringify(ts));
+  const qa={};S.tasks.filter(t=>t.type==='learning').forEach(t=>{if(t.quizAnswer!==undefined)qa[t.id]=t.quizAnswer;});
+  localStorage.setItem('qb-quiz-answers',JSON.stringify(qa));
+}
+
+async function reloadFromFile(){
+  try{
+    const r=await fetch('./tasks.json?t='+Date.now());
+    if(!r.ok)throw new Error('not ok');
+    const jsonTasks=await r.json();
+    const taskStates=JSON.parse(localStorage.getItem('qb-task-states')||'{}');
+    const abandoned=new Set(JSON.parse(localStorage.getItem('qb-abandoned')||'[]'));
+    const quizAnswers=JSON.parse(localStorage.getItem('qb-quiz-answers')||'{}');
+    const newTasks=jsonTasks.filter(t=>!abandoned.has(t.id)).map(t=>({...t,...(taskStates[t.id]||{}),...(t.type==='learning'&&quizAnswers[t.id]!==undefined?{quizAnswer:quizAnswers[t.id]}:{})}));
+    const manualTasks=JSON.parse(localStorage.getItem('qb-manual-tasks')||'[]');
+    const existingIds=new Set(newTasks.map(t=>t.id));
+    manualTasks.forEach(t=>{if(!existingIds.has(t.id)&&!abandoned.has(t.id))newTasks.push({...t,...(taskStates[t.id]||{})});});
+    S.tasks=newTasks;
+  }catch(e){
+    const manualTasks=JSON.parse(localStorage.getItem('qb-manual-tasks')||'[]');
+    S.tasks=manualTasks;
+  }
+}
+
+async function loadSections(){
+  const defaults=[
+    {id:'main',label:'Main Quests',icon:'🐉',color:'rose',taskType:'main',enabled:true},
+    {id:'meeting',label:"Today's Meetings",icon:'📅',color:'sky',taskType:'meeting',enabled:true},
+    {id:'side',label:'Side Quests',icon:'🌸',color:'mint',taskType:'side',enabled:true},
+    {id:'boss',label:'Boss Encounters',icon:'☠️',color:'lilac',taskType:'boss',enabled:true},
+    {id:'triage',label:'Triage Support',icon:'🧙',color:'peach',taskType:'triage',enabled:false}
+  ];
+  try{const r=await fetch('./sections.json');if(r.ok)S.sections=(await r.json()).sections;else S.sections=defaults;}
+  catch(e){S.sections=defaults;}
+  buildSectionHTML();
+}
+
+function buildSectionHTML(){
+  const container=document.getElementById('quests-sections');
+  if(!container)return;
+  const enabled=(S.sections||[]).filter(s=>s.enabled);
+  let html='';
+  enabled.forEach((s,i)=>{
+    if(i>0){
+      const dvdIcon=(TH?.icons?.['dvd-'+s.id])||s.icon;
+      html+=`<div class="dvd" data-theme-icon="dvd-${s.id}">${dvdIcon}</div>`;
+    }
+    const secIcon=(TH?.icons?.['sec-'+s.id])||s.icon;
+    const repriBtn=i===0?`<button class="sec-btn" onclick="runAI()">✨ Re-prioritize</button>`:'';
+    html+=`<div class="sec-head"><div class="sec-label"><span data-theme-icon="sec-${s.id}">${secIcon}</span> ${s.label} <span class="sec-badge" id="cnt-${s.id}">0</span></div>${repriBtn}</div><div id="sec-${s.id}"></div>`;
+  });
+  if(enabled.some(s=>s.taskType==='side')){
+    const dvdIcon=(TH?.icons?.['dvd-pickup'])||'🎯';
+    const secIcon=(TH?.icons?.['sec-pickup'])||'🎯';
+    html+=`<div class="dvd" data-theme-icon="dvd-pickup">${dvdIcon}</div><div class="sec-head"><div class="sec-label"><span data-theme-icon="sec-pickup">${secIcon}</span> Pickup Quests · FE <span class="sec-badge" id="cnt-pickup-fe">0</span></div></div><div id="sec-pickup-fe"></div><div id="sec-pickup-be-wrap" style="display:none"><div class="sec-head" style="margin-top:16px"><div class="sec-label"><span>⚙️</span> Pickup Quests · BE <span class="sec-badge" id="cnt-pickup-be">0</span></div></div><div id="sec-pickup-be"></div></div>`;
+  }
+  container.innerHTML=html;
+  buildTypeDropdown();
+}
+
+function buildTypeDropdown(){
+  const sel=document.getElementById('n-type');
+  if(!sel||!S.sections)return;
+  const opts=(S.sections||[]).filter(s=>s.enabled&&s.taskType!=='meeting');
+  sel.innerHTML=opts.map(s=>`<option value="${s.taskType}">${s.icon} ${s.label}</option>`).join('');
+}
+
+function getCardClass(t){
+  if(t.available)return'avail-q';
+  if(S.sections){const s=S.sections.find(sec=>sec.taskType===t.type);if(s)return`card-color-${s.color}`;}
+  const d={main:'rose',meeting:'sky',side:'mint',boss:'lilac',triage:'peach'};
+  return`card-color-${d[t.type]||'mint'}`;
+}
+
+async function init(){
+  // ── Load config ──
+  try{const cr=await fetch('./config.json');if(cr.ok)CFG=await cr.json();}catch(e){}
+  const name=CFG.my_name||'You';
+  document.title='Quest Board ✨ — '+name+'\'s Board';
+  const charNameEl=document.getElementById('char-name');
+  if(charNameEl)charNameEl.textContent=name;
+
+  // ── Time-aware greeting ──
+  const now=new Date();
+  const hr=now.getHours();
+  const gText=hr<12?'Good morning, '+name+' ✨':hr<17?'Good afternoon, '+name+' ✨':'Good evening, '+name+' ✨';
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dateLine=days[now.getDay()]+', '+months[now.getMonth()]+' '+now.getDate();
+  document.getElementById('logo-sub').innerHTML=gText+'<br>'+dateLine;
+
+  const saved=JSON.parse(localStorage.getItem('qb-state')||'{}');
+  if(saved.xp!==undefined)S.xp=saved.xp;
+  if(saved.xpMax!==undefined)S.xpMax=saved.xpMax;
+  if(saved.level!==undefined)S.level=saved.level;
+  if(saved.totalXp!==undefined)S.totalXp=saved.totalXp;
+  else S.totalXp=S.xp; // migrate from old saves
+  if(saved.streak!==undefined)S.streak=saved.streak;
+  if(saved.ptoRanges)S.ptoRanges=saved.ptoRanges;
+  if(saved.doneToday!==undefined)S.doneToday=saved.doneToday;
+  if(saved.xpToday!==undefined)S.xpToday=saved.xpToday;
+  if(saved.ach){
+    // Merge saved ach with new ones (preserve done state, add new ones)
+    const savedMap={};saved.ach.forEach(a=>{savedMap[a.id]=a;});
+    S.ach=S.ach.map(a=>savedMap[a.id]?{...a,done:savedMap[a.id].done}:a);
+  }
+  if(saved.scroll){S.scroll=saved.scroll;document.getElementById('scroll').value=saved.scroll;}
+  if(saved.lastDate!==undefined)S.lastDate=saved.lastDate;
+  if(saved.doneSectionOpen!==undefined)S.doneSectionOpen=saved.doneSectionOpen;
+  if(saved.doneAllTime!==undefined)S.doneAllTime=saved.doneAllTime;
+  if(saved.sageReadIds)S.sageReadIds=saved.sageReadIds;
+  if(saved.sageTriedIds)S.sageTriedIds=saved.sageTriedIds;
+  if(saved.triageWaitingCollapsed!==undefined)S.triageWaitingCollapsed=saved.triageWaitingCollapsed;
+
+  // ── Daily reset logic (weekday-aware + PTO-aware) ──
+  const todayStr=new Date().toDateString();
+  if(S.lastDate && S.lastDate!==todayStr){
+    const today=new Date();
+    const prevCounting=_prevCountingDay(today);
+    const prevCountingStr=prevCounting.toDateString();
+    const lastMs=new Date(S.lastDate).getTime();
+    if(S.lastDate===prevCountingStr){
+      // Last session was on the most recent counting day
+      if(S.doneToday>0){S.streak++;}else{S.streak=0;}
+    } else if(lastMs<prevCounting.getTime()){
+      // Last session was before the most recent counting day — did we skip any?
+      if(_countingDaysBetween(S.lastDate,today)>0){S.streak=0;}
+      // else all days between were weekend/PTO — streak preserved
+    }
+    // else: last session was a non-counting day (weekend/PTO) — preserve streak
+    S.doneToday=0;S.xpToday=0;
+  }
+  S.lastDate=todayStr;
+
+  await reloadFromFile();
+  await loadSections();
+  loadPetState();
+  await loadCompanion();
+  await loadSage();
+  ra();renderAch();
+  _updatePTOState();
+  await _loadBriefing();
+
+  // ── Auto-poll tasks.json every 30 seconds ──
+  setInterval(async()=>{
+    const before=JSON.stringify(S.tasks.map(t=>({id:t.id,type:t.type,done:t.done})));
+    await reloadFromFile();
+    const after=JSON.stringify(S.tasks.map(t=>({id:t.id,type:t.type,done:t.done})));
+    if(before!==after){ra();toast('🔄','Board Updated','Claude Code synced your quests ✨');}
+  },30000);
+}
+
+function urgencySort(tasks){
+  const rank=t=>t.escalated?0:t.dead==='today'?1:t.dead==='tomorrow'?2:3;
+  return [...tasks].sort((a,b)=>rank(a)-rank(b));
+}
+
+function ra(){
+  const enabled=(S.sections||[]).filter(s=>s.enabled);
+  enabled.forEach(s=>{
+    if(s.id==='boss'){renderBoss();set('cnt-boss',S.tasks.filter(t=>t.type==='boss'&&!t.done).length);return;}
+    if(s.id==='triage'){renderTriage();set('cnt-triage',S.tasks.filter(t=>t.type==='triage'&&!t.done).length);return;}
+    if(s.id==='learning'){renderQuizSec();set('cnt-learning',S.tasks.filter(t=>t.type==='learning'&&!t.done).length);return;}
+    const tasks=urgencySort(s.taskType==='side'
+      ?S.tasks.filter(t=>t.type==='side'&&!t.available&&!t.done)
+      :S.tasks.filter(t=>t.type===s.taskType&&!t.done));
+    renderSec('sec-'+s.id,tasks);
+    set('cnt-'+s.id,tasks.length);
+  });
+  if(enabled.some(s=>s.taskType==='side')){
+    const fePickups=urgencySort(S.tasks.filter(t=>t.type==='side'&&t.available&&!t.done&&(t.proj||'').includes('FE')));
+    const bePickups=urgencySort(S.tasks.filter(t=>t.type==='side'&&t.available&&!t.done&&(t.proj||'').includes('BE')));
+    renderSec('sec-pickup-fe',fePickups);
+    renderSec('sec-pickup-be',bePickups);
+    set('cnt-pickup-fe',fePickups.length);
+    set('cnt-pickup-be',bePickups.length);
+    const beWrap=document.getElementById('sec-pickup-be-wrap');
+    if(beWrap)beWrap.style.display=bePickups.length?'':'none';
+  }
+  renderDoneToday();
+  set('s-done',S.doneToday);set('s-xp',S.xpToday);set('s-streak',S.streak);
+  const rank=getRank(S.totalXp);
+  document.getElementById('s-rank').textContent=rank.name;
+  const levelXp=S.totalXp-rank.min;
+  const levelMax=(rank.next||rank.min+1)-rank.min;
+  set('s-xpcur',levelXp);set('s-xpmax',rank.next||'MAX');
+  document.getElementById('xp-fill').style.width=rank.next?Math.min(100,Math.round(levelXp/levelMax*100))+'%':'100%';
+}
+
+function set(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
+
+function renderSec(id,tasks,cardFn){
+  const fn=cardFn||qCard;
+  const e=document.getElementById(id);
+  if(S.tasks.length===0&&id==='sec-main'){e.innerHTML=`<div class="empty"><span class="e-ico">${TH.icons['empty-main']}</span>No quests yet! Open Claude Code in this folder and say "pull my quests" ✨</div>`;return;}
+  if(S.tasks.length===0){e.innerHTML='';return;}
+  if(id==='sec-triage'&&!tasks.length){e.innerHTML=`<div class="empty"><span class="e-ico">${TH.icons['empty-triage']}</span>No triage requests — your gnome is resting ✨</div>`;return;}
+  e.innerHTML=tasks.length?tasks.map(fn).join(''):`<div class="empty"><span class="e-ico">${TH.icons['empty-default']}</span>Nothing here yet!</div>`;
+}
+
+function renderTriage(){
+  const e=document.getElementById('sec-triage');
+  const all=urgencySort(S.tasks.filter(t=>t.type==='triage'&&!t.done));
+  if(!all.length){
+    e.innerHTML=`<div class="empty"><span class="e-ico">${TH.icons['empty-triage']}</span>No triage requests — your gnome is resting ✨</div>`;
+    return;
+  }
+  const needs=all.filter(t=>!t.waiting);
+  const waiting=all.filter(t=>t.waiting);
+  const collapsed=S.triageWaitingCollapsed;
+  let html=needs.map(t=>triageCard(t)).join('');
+  if(waiting.length){
+    const btnTxt=collapsed?`▶ Show (${waiting.length})`:'▼ Hide';
+    html+=`<div class="triage-subhead"><span class="tsh-line"></span><span>⏳ Waiting on response</span><button class="tsh-toggle" onclick="toggleTriageCollapse()">${btnTxt}</button><span class="tsh-line"></span></div>`;
+    html+=`<div class="triage-waiting-wrap${collapsed?' collapsed':''}" style="max-height:${collapsed?'0px':'2000px'}">`;
+    html+=waiting.map(t=>triageCard(t)).join('');
+    html+='</div>';
+  }
+  if(!needs.length&&!waiting.length){
+    html=`<div class="empty"><span class="e-ico">${TH.icons['empty-triage']}</span>No triage requests — your gnome is resting ✨</div>`;
+  }
+  e.innerHTML=html;
+}
+
+function toggleTriageCollapse(){
+  S.triageWaitingCollapsed=!S.triageWaitingCollapsed;
+  saveState();
+  renderTriage();
+}
+
+async function setTriageWaiting(id,waiting){
+  const t=S.tasks.find(x=>x.id===id);
+  if(!t)return;
+  t.waiting=waiting;
+  saveState();
+  renderTriage();
+  // Persist to tasks.json
+  await fetch('/add-task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(t)}).catch(()=>{});
+}
+
+function renderDoneToday(){
+  const doneTasks=S.tasks.filter(t=>t.done);
+  const sec=document.getElementById('done-section');
+  if(!doneTasks.length){sec.style.display='none';return;}
+  sec.style.display='';
+  const wrap=document.getElementById('done-chips-wrap');
+  wrap.style.display=S.doneSectionOpen?'flex':'none';
+  document.getElementById('done-toggle-arrow').textContent=S.doneSectionOpen?'▼':'▶';
+  wrap.innerHTML=doneTasks.map(t=>`<div class="done-chip">✓ ${t.title||t.challenge||t.proj||'Learning'} <span class="done-chip-xp">+${t.xp} XP</span></div>`).join('');
+}
+
+function toggleDoneSection(){
+  S.doneSectionOpen=!S.doneSectionOpen;saveState();renderDoneToday();
+}
+
+function srcTag(s){
+  const m={jira:['tj','Jira'],slack:['ts','Slack'],github:['tg','GitHub'],manual:['tm','Manual'],gcal:['tj','Calendar']};
+  const[c,l]=m[s]||['tm','Manual'];
+  return`<span class="tag ${c}">${l}</span>`;
+}
+function deadChip(d){
+  if(!d)return'';
+  if(d==='today')return'<span class="chip cd">🔥 Due today</span>';
+  if(d==='tomorrow')return'<span class="chip cs">⏰ Tomorrow</span>';
+  if(d==='week')return'<span class="chip cs">📅 This week</span>';
+  return'';
+}
+
+function qCard(t){
+  const deco=TH.icons['card-'+t.src]||TH.icons['card-manual'];
+  const escTag=t.escalated?'<span class="tag te-esc">⚠️ Escalated</span>':'';
+  const keyLabel=t.key?`<span class="q-key">${t.key}</span>`:'';
+  const linkText=t.type==='meeting'?'Join Meeting':t.src==='slack'?'View in Slack':'View in Jira';
+  const jiraLink=t.link?`<a class="qlink" href="${t.link}" target="_blank">🔗 ${linkText}</a>`:'';
+  const availTag=t.available?'<span class="tag ta">📋 Available</span>':'';
+  const availNote=t.available?'<div class="avail-note">Not yet assigned — you could pick this up!</div>':'';
+  const timeRow=t.type==='meeting'&&t.key?`<div style="margin-bottom:6px"><span class="meet-time">${TH.icons['meet-time']} ${t.key}</span></div>`:'';
+  const cardClass=getCardClass(t);
+  return`<div class="qcard ${cardClass} ${t.done?'done':''}" id="qc${t.id}">
+    <div class="card-sparkle">${deco}</div>
+    <div class="q-top">
+      <div class="check ${t.done?'ticked':''}" onclick="complete('${t.id}',event)" id="ck${t.id}">${t.done?'✓':''}</div>
+      <div class="qbody">
+        ${timeRow}
+        <div class="qt-row">
+          ${t.type!=='meeting'?keyLabel:''}
+          <span class="qt">${t.title}</span>
+        </div>
+        <div class="qt-row" style="margin-bottom:6px">
+          ${srcTag(t.src)}
+          ${escTag}
+          ${availTag}
+          ${t.dead==='today'?'<span class="tag tu">URGENT</span>':''}
+          ${t.proj?`<span class="tag tm">${t.proj}</span>`:''}
+          ${t.boardRank?`<span class="tag" style="background:rgba(255,255,255,0.07);color:var(--ink3);font-size:10px">#${t.boardRank} in To Do</span>`:''}
+        </div>
+        ${availNote}
+        <div class="qdesc">${t.desc}</div>
+        <div class="qmeta">${deadChip(t.dead)}<span class="chip cx">💜 +${t.xp} XP</span></div>
+        ${jiraLink}
+        ${t.reason?`<div class="qai ${t.ex?'open':''}" id="ai${t.id}"><div class="qai-lbl">🧚 Fairy Oracle says:</div>${t.reason}</div>`:''}
+        <div class="qacts" onclick="event.stopPropagation()">
+          ${t.reason?`<button class="qa ac" onclick="toggleEx('${t.id}')">${t.ex?'Hide ✦':'Oracle insight ✨'}</button>`:''}
+          <button class="qa" onclick="promote('${t.id}')">${t.type!=='main'?'↑ Promote':'↓ Defer'}</button>
+          <button class="qa wr" onclick="rm('${t.id}')">Abandon</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBoss(){
+  const e=document.getElementById('sec-boss');
+  const bs=S.tasks.filter(t=>t.type==='boss'&&!t.done);
+  if(!bs.length){e.innerHTML=`<div class="empty"><span class="e-ico">${TH.icons['empty-default']}</span>No boss encounters!</div>`;return;}
+  e.innerHTML=bs.map(b=>`<div class="bcard" id="qc${b.id}">
+    <div class="bhead">
+      <div class="bemo">${TH.icons['boss-emo']}</div>
+      <div style="flex:1">
+        <div class="blabel">☠️ Boss Encounter · ${b.key||''}</div>
+        <div class="btitle">${b.title}</div>
+      </div>
+      <div style="font-family:'Fredoka One',sans-serif;font-size:13px;color:var(--lilac-dk)">💜 ${b.xp} XP</div>
+    </div>
+    <div><div class="hp-row"><span class="hp-lbl">HP Remaining</span><span class="hp-val">${b.hp}%</span></div>
+    <div class="hp-bar"><div class="hp-fill" style="width:${b.hp}%"></div></div></div>
+    <div class="qdesc" style="margin-top:8px">${b.desc}</div>
+    ${b.link?`<a class="qlink" href="${b.link}" target="_blank">🔗 View in Jira</a>`:''}
+    ${b.reason?`<div class="bai ${b.ex?'open':''}" id="ai${b.id}">🧚 ${b.reason}</div>`:''}
+    <div class="qacts" style="margin-top:10px" onclick="event.stopPropagation()">
+      ${b.reason?`<button class="qa ac" onclick="toggleEx('${b.id}')">Oracle insight ✨</button>`:''}
+      <button class="qa" onclick="dealDmg('${b.id}')">⚔️ Deal damage</button>
+      <button class="qa wr" onclick="rm('${b.id}')">Abandon</button>
+    </div>
+  </div>`).join('');
+}
+
+function renderBacklog(){
+  const q=document.getElementById('bl-q').value.toLowerCase();
+  const f=document.getElementById('bl-f').value;
+  let tasks=S.tasks.filter(t=>t.type!=='boss');
+  if(q)tasks=tasks.filter(t=>t.title.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q)||(t.key||'').toLowerCase().includes(q));
+  if(f!=='all')tasks=tasks.filter(t=>t.src===f);
+  document.getElementById('bl-list').innerHTML=tasks.length?tasks.map(qCard).join(''):`<div class="empty"><span class="e-ico">🌙</span>No quests match!</div>`;
+}
+
+function renderAch(){
+  document.getElementById('ach-grid').innerHTML=S.ach.map(a=>`
+    <div class="acard ${a.done?'on':''}">
+      <div class="a-ico">${a.ico}</div>
+      <div class="a-name">${a.name}</div>
+      <div class="a-desc">${a.desc}</div>
+      <div class="a-st ${a.done?'yes':'no'}">${a.done?'✓ Unlocked!':'🔒 Locked'}</div>
+    </div>`).join('');
+}
+
+function toggleEx(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;t.ex=!t.ex;saveState();ra();}
+
+function complete(id,e){
+  e.stopPropagation();
+  const t=S.tasks.find(x=>x.id===id);if(!t||t.done)return;
+  t.done=true;
+  gainXP(t.xp,e);
+  S.doneToday++;
+  const hr=new Date().getHours();
+  S.doneAllTime=(S.doneAllTime||0)+1;
+  if(S.doneToday===1)unlock('first');
+  if(S.doneToday>=3)unlock('speed3');
+  if(S.doneToday>=5)unlock('speed5');
+  if(S.doneToday>=10)unlock('speed10');
+  if(hr<9)unlock('early_bird');
+  if(hr>=21)unlock('night_owl');
+  if(t.available)unlock('available_pickup');
+  if(t.escalated)unlock('escalation');
+  if(t.type==='boss')unlock('boss');
+  const triageDone=S.tasks.filter(x=>x.done&&x.type==='triage').length;
+  if(triageDone>=5)unlock('triage5');
+  const pickupDone=S.tasks.filter(x=>x.done&&x.available).length;
+  if(pickupDone>=5)unlock('pickup5');
+  if(S.doneAllTime>=25)unlock('done_25');
+  if(S.doneAllTime>=100)unlock('done_100');
+  // Check streak achievements
+  if(S.streak>=3)unlock('streak3');
+  if(S.streak>=7)unlock('streak7');
+  if(S.streak>=14)unlock('streak14');
+  if(S.streak>=30)unlock('streak30');
+  // Check all meetings cleared
+  const meetingTasks=S.tasks.filter(x=>x.type==='meeting');
+  if(meetingTasks.length>0&&meetingTasks.every(x=>x.done))unlock('meetings_cleared');
+  // Check if all main quests are now done
+  const remainingMains=S.tasks.filter(x=>x.type==='main'&&!x.done).length;
+  const totalMains=S.tasks.filter(x=>x.type==='main').length;
+  if(remainingMains===0&&totalMains>0){
+    unlock('clear_board');
+    launchConfetti();
+    setTimeout(()=>toast('🎉','Board Cleared!','All main quests done for today!'),600);
+  }
+  saveState();ra();
+  fetch('/complete-task/'+encodeURIComponent(id),{method:'PATCH'}).catch(()=>{});
+}
+
+function launchConfetti(){
+  const colors=TH.confettiColors;
+  for(let i=0;i<40;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.left=Math.random()*100+'vw';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.width=(8+Math.random()*8)+'px';
+    el.style.height=(8+Math.random()*8)+'px';
+    el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    el.style.animationDuration=(2+Math.random()*2)+'s';
+    el.style.animationDelay=(Math.random()*0.8)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),4000);
+  }
+}
+
+function gainXP(xp,e){
+  S.xp+=xp;S.xpToday+=xp;S.totalXp+=xp;
+  if(S.totalXp>=1000)unlock('xp_1000');
+  if(S.totalXp>=5000)unlock('xp_5000');
+  const el=document.createElement('div');el.className='xpf';el.textContent='+'+xp+' XP '+TH.icons['xp-suffix'];
+  el.style.cssText=`left:${(e?.clientX||window.innerWidth/2)-20}px;top:${(e?.clientY||window.innerHeight/2)-20}px`;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1500);
+  // Level up (still tracks level separately for legacy, but rank is driven by totalXp)
+  if(S.xp>=S.xpMax){S.xp-=S.xpMax;S.level++;S.xpMax=Math.round(S.xpMax*1.5);
+    const rank=getRank(S.totalXp);
+    toast('⬆️','Rank Up!',`You are now: ${rank.name} 🧚`);
+  }
+  saveState();ra();
+}
+
+async function rm(id){
+  const t=S.tasks.find(x=>x.id===id);
+  S.tasks=S.tasks.filter(x=>x.id!==id);
+  const ab=new Set(JSON.parse(localStorage.getItem('qb-abandoned')||'[]'));
+  ab.add(id);
+  localStorage.setItem('qb-abandoned',JSON.stringify([...ab]));
+  if(t?.src==='manual'){
+    try{
+      await fetch('/remove-task/'+encodeURIComponent(id),{method:'DELETE'});
+    }catch(e){
+      // fallback: localStorage only
+      const m=JSON.parse(localStorage.getItem('qb-manual-tasks')||'[]').filter(x=>x.id!==id);localStorage.setItem('qb-manual-tasks',JSON.stringify(m));
+    }
+  }
+  saveState();ra();
+}
+
+function promote(id){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  if(t.type!=='main'){
+    if(S.tasks.filter(x=>x.type==='main'&&!x.done).length>=3){toast('🚫','Quest Board Full!','Defer one main quest first 🌙');return;}
+    t.type='main';toast('🐉','Promoted!',`"${t.title.slice(0,40)}..." is now a Main Quest!`);
+  } else {t.type='side';toast('🌸','Deferred',`Moved to Side Quests.`);}
+  saveState();ra();
+}
+
+function dealDmg(id){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  t.hp=Math.max(0,(t.hp||100)-10);S.xp+=20;S.xpToday+=20;S.totalXp+=20;
+  if(t.hp===0){t.done=true;unlock('boss');toast('🎉','Boss Defeated!',`You conquered "${t.title.slice(0,30)}..." — ${t.xp} XP earned! 🐉`);S.xp+=t.xp;S.xpToday+=t.xp;S.totalXp+=t.xp;}
+  saveState();ra();
+}
+
+async function addTask(){
+  const title=document.getElementById('n-title').value.trim();if(!title){document.getElementById('n-title').focus();return;}
+  const type=document.getElementById('n-type').value;
+  const desc=document.getElementById('n-desc').value.trim();
+  const dead=document.getElementById('n-dead').value;
+  const xpM={side:25,main:60,boss:300,meeting:10};
+  const newTask={id:'manual-'+Date.now(),title,desc:desc||'No details added.',type,src:'manual',dead,xp:xpM[type]||30,done:false,ex:false,key:'',proj:null,link:null,hp:type==='boss'?100:null,reason:'Manually added · run the Oracle for priority insights ✨',escalated:false,available:false};
+  const btn=document.querySelector('.btn-main');
+  btn.textContent='Summoning... ✨';btn.disabled=true;
+  try{
+    const r=await fetch('/add-task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(newTask)});
+    if(!r.ok)throw new Error('server error');
+    document.getElementById('n-title').value='';document.getElementById('n-desc').value='';
+    await reloadFromFile();
+    toast('✨','Quest Summoned!',`"${title}" saved to tasks.json!`);
+  }catch(e){
+    // Server not running — fall back to localStorage
+    S.tasks.push(newTask);
+    const m=JSON.parse(localStorage.getItem('qb-manual-tasks')||'[]');m.push(newTask);localStorage.setItem('qb-manual-tasks',JSON.stringify(m));
+    document.getElementById('n-title').value='';document.getElementById('n-desc').value='';
+    toast('⚠️','Saved locally',`Server not running — start server.py to persist to file.`);
+  }finally{
+    btn.textContent='Summon Quest ✨';btn.disabled=false;
+  }
+  saveState();ra();
+}
+
+function saveScroll(){S.scroll=document.getElementById('scroll').value;saveState();toast('📜','Scroll Saved!','Run Oracle to apply your rules 🧚');unlock('fairy');}
+
+function setBadge(id,txt,loading){document.getElementById('btn-'+id).classList.toggle('loading',loading);document.getElementById(id+'-b').textContent=txt;}
+
+async function pullSource(src,ico,msg,trackP=true){
+  setBadge(src,'Reloading... ✨',true);
+  await reloadFromFile();
+  setBadge(src,'Reloaded ✓',false);
+  toast(ico,'Reloaded!',msg);
+  if(trackP)checkP(src);ra();
+}
+function pullJira(){return pullSource('jira','🔷','Say "pull my quests" in Claude Code to fetch fresh Jira tickets 🧚');}
+function pullSlack(){return pullSource('slack','💬','Say "pull my quests" in Claude Code to scan Slack 🧚');}
+function pullGH(){return pullSource('github','🐙','Say "pull my quests" in Claude Code to check GitHub PRs 🧚');}
+function pullGCal(){return pullSource('gcal','📅','Say "pull my quests" in Claude Code to fetch today\'s calendar 🧚',false);}
+
+function checkP(s){S.sources.add(s);if(S.sources.size>=3)setTimeout(()=>unlock('portals'),1800);}
+
+function runAI(){
+  const nb=S.tasks.filter(t=>t.type!=='boss'&&!t.done);
+  if(!nb.length){toast('🌙','Nothing to sort!','Add some quests first!');return;}
+  toast('🔮','Oracle Summoned!','Say \'re-prioritize my quests\' to Claude Code — it\'ll update in ~30s ✨');
+  document.getElementById('ai-st').textContent='Oracle request sent 🌙';
+  S.aiUses++;if(S.aiUses>=10)unlock('oracle');
+  saveState();
+}
+
+function toast(ico,title,body){
+  set('t-title',title);set('t-body',body);document.getElementById('t-ico').textContent=ico;
+  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+function unlock(id){const a=S.ach.find(x=>x.id===id);if(!a||a.done)return;a.done=true;toast(a.ico,'Achievement Unlocked!',a.name+' — '+a.desc);saveState();renderAch();}
+
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('on'));btn.classList.add('on');
+  document.getElementById('t-today').style.display=tab==='today'?'':'none';
+  document.getElementById('t-backlog').style.display=tab==='backlog'?'':'none';
+  document.getElementById('t-achievements').style.display=tab==='achievements'?'':'none';
+  document.getElementById('t-companion').style.display=tab==='companion'?'':'none';
+  document.getElementById('t-sage').style.display=tab==='sage'?'':'none';
+  if(tab==='backlog')renderBacklog();
+  if(tab==='achievements')renderAch();
+  if(tab==='companion')renderCompanion();
+  if(tab==='sage')renderSage();
+}
+
+// ── Triage card ──────────────────────────────────────────────────────────────
+function triageCard(t){
+  const escTag=t.escalated?'<span class="tag te-esc">⚠️ Escalated</span>':'';
+  const keyLabel=t.key?`<span class="q-key">${t.key}</span>`:'';
+  const jiraLink=t.link?`<a class="qlink" href="${t.link}" target="_blank">🔗 View in Slack</a>`:'';
+  const waitingCls=t.waiting?' triage-waiting':'';
+  const waitBtn=t.waiting
+    ?`<button class="qa unwatch-btn" onclick="setTriageWaiting('${t.id}',false)">↩️ Back to queue</button>`
+    :`<button class="qa wait-btn" onclick="setTriageWaiting('${t.id}',true)">⏳ Waiting</button>`;
+  return`<div class="qcard triage-q${waitingCls} ${t.done?'done':''}" id="qc${t.id}">
+    <div class="card-sparkle">${TH.icons['card-triage']}</div>
+    <div class="q-top">
+      <div class="check ${t.done?'ticked':''}" onclick="complete('${t.id}',event)" id="ck${t.id}">${t.done?'✓':''}</div>
+      <div class="qbody">
+        <div class="qt-row">${keyLabel}<span class="qt">${t.title}</span></div>
+        <div class="qt-row" style="margin-bottom:6px">
+          <span class="tag ts">Slack</span>
+          ${escTag}
+          ${t.dead==='today'?'<span class="tag tu">URGENT</span>':''}
+        </div>
+        <div class="qdesc">${t.desc}</div>
+        <div class="qmeta">${deadChip(t.dead)}<span class="chip cx">💜 +${t.xp} XP</span></div>
+        ${jiraLink}
+        ${t.reason?`<div class="qai ${t.ex?'open':''}" id="ai${t.id}"><div class="qai-lbl">🧚 Oracle says:</div>${t.reason}</div>`:''}
+        <div class="qacts" onclick="event.stopPropagation()">
+          <button class="qa gnome-btn" onclick="dispatchGnome('${t.id}')">🧙 Dispatch Gnome</button>
+          ${waitBtn}
+          ${t.reason?`<button class="qa ac" onclick="toggleEx('${t.id}')">${t.ex?'Hide ✦':'Oracle insight ✨'}</button>`:''}
+          <button class="qa wr" onclick="rm('${t.id}')">Abandon</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── Gnome panel state & flavors ───────────────────────────────────────────────
+const GNOME_FLAVORS=[
+  'Consulting ancient scrolls...',
+  'Rummaging through the archives...',
+  'Interrogating the mushrooms...',
+  'Cross-referencing the tomes...',
+  'Brewing a knowledge potion...',
+  'Peering into the data crystal...',
+  'Questioning the forest spirits...',
+  'Deciphering export runes...',
+];
+const GS={open:false,minimized:false,activeId:null,flavorTimer:null,history:[],activeTask:null};
+
+function dispatchGnome(id){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  GS.activeId=id;
+  GS.activeTask=t;
+  GS.history=[];
+  // Build the same user message the server would construct, so we can store it for follow-ups
+  const _initMsg=`Triage request to investigate:\n\nTitle: ${t.title}\nDescription: ${t.desc}\nChannel key: ${t.key||''}\nSlack URL: ${t.link||'N/A'}\n\nAnalyze this support request and respond with JSON only.`;
+  GS.history=[{role:'user',content:_initMsg}];
+  _openGnomePanel();
+  _gnomeSpinner(t);
+  fetch('/gnome',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:t.id,title:t.title,desc:t.desc,link:t.link||'',key:t.key||'',src:t.src})})
+    .then(r=>r.json())
+    .then(res=>{GS.history.push({role:'assistant',content:JSON.stringify(res)});_gnomeResult(t,res);})
+    .catch(err=>_gnomeError(err));
+}
+
+function gnomeFollowup(){
+  const inp=document.getElementById('gnome-followup-input');
+  if(!inp)return;
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const t=GS.activeTask;if(!t)return;
+  GS.history.push({role:'user',content:`Additional context from engineer:\n\n${txt}\n\nPlease reconsider your analysis with this new information and respond with JSON only.`});
+  _openGnomePanel();
+  _gnomeSpinner(t,'Absorbing new evidence...');
+  fetch('/gnome',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:GS.history})})
+    .then(r=>r.json())
+    .then(res=>{GS.history.push({role:'assistant',content:JSON.stringify(res)});_gnomeResult(t,res);})
+    .catch(err=>_gnomeError(err));
+}
+
+function _openGnomePanel(){
+  document.getElementById('gnome-panel').classList.add('open');
+  document.getElementById('gnome-pill').classList.remove('show');
+}
+function minimizeGnome(){
+  document.getElementById('gnome-panel').classList.remove('open');
+  document.getElementById('gnome-pill').classList.add('show');
+}
+function restoreGnome(){_openGnomePanel();}
+function closeGnome(){
+  document.getElementById('gnome-panel').classList.remove('open');
+  document.getElementById('gnome-pill').classList.remove('show');
+  if(GS.flavorTimer){clearInterval(GS.flavorTimer);GS.flavorTimer=null;}
+  GS.open=false;GS.activeId=null;
+}
+
+function _gnomeSpinner(t,firstFlavor){
+  if(GS.flavorTimer){clearInterval(GS.flavorTimer);}
+  let fi=0;
+  const label=firstFlavor||GNOME_FLAVORS[0];
+  document.getElementById('gnome-body').innerHTML=`
+    <div class="gnome-ctx"><div class="gnome-ctx-lbl">${firstFlavor?'RECALIBRATING':'INVESTIGATING'}</div>${escHtml(t.title)}</div>
+    <div class="gnome-spinner">
+      <span class="gnome-spin-ico">🧙</span>
+      <div class="gnome-spin-txt" id="gflavor">${escHtml(label)}</div>
+      <div class="gnome-spin-sub">~10–20 seconds</div>
+    </div>`;
+  GS.flavorTimer=setInterval(()=>{
+    fi=(fi+1)%GNOME_FLAVORS.length;
+    const el=document.getElementById('gflavor');
+    if(el)el.textContent=GNOME_FLAVORS[fi];
+  },2500);
+}
+
+function _gnomePriorExchanges(){
+  // Returns HTML for all exchanges before the current one, or '' if this is the first.
+  // History layout: [user0, asst0, user1, asst1, ...]  current = last pair
+  // Prior exchanges = all pairs except the last
+  const h=GS.history;
+  const pairs=Math.floor(h.length/2);
+  if(pairs<2)return ''; // only one exchange so far — nothing prior to show
+  const priorCount=pairs-1;
+  let items='';
+  for(let i=0;i<priorCount;i++){
+    const uMsg=h[i*2].content;
+    const aRaw=h[i*2+1].content;
+    // User label: first exchange shows task title; follow-ups show paste preview
+    let uLabel;
+    if(i===0){
+      const m=uMsg.match(/Title:\s*(.+)/);
+      uLabel='🔍 '+(m?m[1].trim().slice(0,70):uMsg.slice(0,70));
+    } else {
+      const paste=uMsg.replace(/^Additional context from engineer:\n\n/,'').replace(/\n\nPlease reconsider[\s\S]*$/,'').trim();
+      uLabel='📋 You added: "'+paste.slice(0,80)+(paste.length>80?'…':'')+'"';
+    }
+    // Assistant label: confidence + draft snippet or first next step
+    let aLabel;
+    try{
+      const r=JSON.parse(aRaw);
+      const pct=Math.round((r.confidence||0)*100);
+      const snippet=r.draft?r.draft.slice(0,80):(r.nextSteps&&r.nextSteps[0]?r.nextSteps[0].slice(0,80):'');
+      aLabel=`<span>${pct}%</span> — ${escHtml(snippet+(snippet.length>=80?'…':''))}`;
+    }catch{aLabel=escHtml(aRaw.slice(0,80));}
+    items+=`<div class="gnome-hist-exchange">
+      <div class="gnome-hist-user">${escHtml(uLabel)}</div>
+      <div class="gnome-hist-result">🧙 ${aLabel}</div>
+    </div>`;
+  }
+  return `<div class="gnome-hist-wrap">
+    <button class="gnome-hist-btn" onclick="const d=this.nextElementSibling;const open=d.style.display!=='none'&&d.style.display!=='';d.style.display=open?'none':'flex';this.textContent=open?'📜 ${priorCount} prior exchange${priorCount>1?'s':''} ▼':'📜 ${priorCount} prior exchange${priorCount>1?'s':''} ▲'">📜 ${priorCount} prior exchange${priorCount>1?'s':''} ▼</button>
+    <div class="gnome-hist" style="display:none">${items}</div>
+  </div>`;
+}
+
+function _gnomeResult(t,res){
+  if(GS.flavorTimer){clearInterval(GS.flavorTimer);GS.flavorTimer=null;}
+  if(res.error&&!res.confidence){_gnomeError(res.error);return;}
+  const conf=res.confidence||0;
+  const pct=Math.round(conf*100);
+  const cls=pct>=95?'high':pct>=70?'mid':'low';
+  const lbl=pct>=95?'🟢 High confidence — draft ready':pct>=70?'🟡 Medium — review before posting':'🔴 Low — investigation needed first';
+  const draftHtml=res.draft?`<div>
+    <div class="gnome-sec-lbl">${pct>=95?'Draft Response':'Gnome\'s Best Guess'}</div>
+    <textarea class="gnome-draft" id="gdraft">${escHtml(res.draft)}</textarea>
+    <div class="gnome-acts" style="margin-top:8px">
+      <button class="gnome-act post" onclick="postGnomeDraft('${escHtml(t.link||'')}')">📤 Post to Slack</button>
+      <button class="gnome-act copy" onclick="copyGnomeDraft()">📋 Copy</button>
+      <button class="gnome-act dismiss" onclick="closeGnome()">Dismiss</button>
+    </div>
+  </div>`:'';
+  const stepsHtml=res.nextSteps&&res.nextSteps.length?`<div>
+    <div class="gnome-sec-lbl">Next Steps</div>
+    <ul class="gnome-steps">${res.nextSteps.map((s,i)=>`<li class="gnome-step"><span class="gnome-step-num">${i+1}</span>${escHtml(s)}</li>`).join('')}</ul>
+  </div>`:'';
+
+  let body=_gnomePriorExchanges()+`
+    <div class="gnome-ctx"><div class="gnome-ctx-lbl">RESULT FOR</div>${escHtml(t.title)}</div>
+    <div>
+      <div class="gnome-sec-lbl">Confidence</div>
+      <div class="gnome-conf">
+        <div class="gnome-conf-bar"><div class="gnome-conf-fill ${cls}" style="width:${pct}%"></div></div>
+        <div class="gnome-conf-pct ${cls}">${pct}%</div>
+      </div>
+      <div class="gnome-conf-sub">${lbl}</div>
+    </div>`;
+
+  if(pct>=95){
+    body+=draftHtml+stepsHtml;
+  } else {
+    body+=stepsHtml;
+    if(res.draft){
+      body+=`<div class="gnome-lowconf-wrap">
+        <button class="gnome-lowconf-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none';this.textContent=this.textContent.includes('Show')?'Hide best guess ▲':'Show best guess ▼'">Show best guess ▼</button>
+        <div class="gnome-lowconf-inner">
+          <textarea class="gnome-draft" id="gdraft" style="margin-top:8px">${escHtml(res.draft)}</textarea>
+          <div class="gnome-acts" style="margin-top:8px">
+            <button class="gnome-act post" onclick="postGnomeDraft('${escHtml(t.link||'')}')">📤 Post anyway</button>
+            <button class="gnome-act copy" onclick="copyGnomeDraft()">📋 Copy</button>
+            <button class="gnome-act dismiss" onclick="closeGnome()">Dismiss</button>
+          </div>
+        </div>
+      </div>`;
+    }
+  }
+
+  if(res.reasoning){
+    body+=`<div>
+      <button class="gnome-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">Why this score? ▼</button>
+      <div class="gnome-reasoning">${escHtml(res.reasoning)}</div>
+    </div>`;
+  }
+  body+=`<div class="gnome-followup">
+    <div class="gnome-sec-lbl">📋 Paste more context to recalibrate</div>
+    <textarea class="gnome-followup-input" id="gnome-followup-input" placeholder="Paste a log snippet, error output, DB query result, or any extra info…"></textarea>
+    <button class="gnome-recalc-btn" onclick="gnomeFollowup()">🔮 Recalibrate</button>
+  </div>`;
+  document.getElementById('gnome-body').innerHTML=body;
+}
+
+function _gnomeError(err){
+  if(GS.flavorTimer){clearInterval(GS.flavorTimer);GS.flavorTimer=null;}
+  document.getElementById('gnome-body').innerHTML=`
+    <div class="gnome-error">⚠️ ${escHtml(String(err.error||err))}</div>
+    <div style="font-size:12px;color:#6B7280;font-weight:600;line-height:1.6">
+      Make sure:<br>
+      • server.py is running<br>
+      • <code>claude --print</code> works in your terminal
+    </div>
+    <button class="gnome-act dismiss" style="margin-top:8px" onclick="closeGnome()">Close</button>`;
+}
+
+async function postGnomeDraft(threadUrl){
+  const draft=document.getElementById('gdraft')?.value;
+  if(!draft)return;
+  try{
+    const r=await fetch('/slack-post',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({threadUrl,message:draft})});
+    const res=await r.json();
+    if(res.ok){toast('🧙','Gnome Posted!','Response sent to the Slack thread ✨');closeGnome();}
+    else if(res.fallback==='clipboard'){copyGnomeDraft();toast('📋','Copied!','SLACK_BOT_TOKEN not set — paste into the thread 💬');}
+    else{toast('⚠️','Post Failed',res.error||'Could not post to Slack');}
+  }catch(e){copyGnomeDraft();toast('📋','Copied!','Server error — paste into the thread manually');}
+}
+
+function copyGnomeDraft(){
+  const draft=document.getElementById('gdraft')?.value;
+  if(!draft)return;
+  navigator.clipboard.writeText(draft).then(()=>toast('📋','Copied!','Paste into the Slack thread 💬')).catch(()=>toast('⚠️','Copy failed','Select the text manually'));
+}
+
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+
+// ── Level Book ───────────────────────────────────────────────────────────────
+function openLevelBook(){
+  const total=S.totalXp;
+  const cur=getRank(total);
+  const xpIco=TH.icons['pill-xp'];
+
+  const toNext=cur.next?cur.next-total:0;
+  const summaryHtml=`<div class="lb-summary">
+    <div><div class="lb-lbl">Total XP Earned</div><div class="lb-total">${xpIco} ${total.toLocaleString()}</div></div>
+    ${cur.next
+      ?`<div style="text-align:right"><div class="lb-lbl">To Next Rank</div><div class="lb-next">${toNext.toLocaleString()} XP</div></div>`
+      :`<div style="text-align:right"><div class="lb-lbl">Status</div><div class="lb-next" style="color:var(--mint-dk)">Max Rank ✨</div></div>`
+    }
+  </div>`;
+
+  const rowsHtml=RANKS.map(r=>{
+    const isCur=cur.min===r.min;
+    const isDone=r.next!==null&&total>=(r.next);
+    const isLocked=total<r.min;
+    const xpRange=r.next
+      ?`${r.min.toLocaleString()} – ${(r.next-1).toLocaleString()} XP`
+      :`${r.min.toLocaleString()}+ XP`;
+    const bar=isCur&&r.next
+      ?`<div class="lb-row-bar"><div class="lb-row-fill" style="width:${Math.round((total-r.min)/(r.next-r.min)*100)}%"></div></div>`
+      :'';
+    const badge=isCur
+      ?(r.next?`<div class="lb-badge cur">You are here</div>`:`<div class="lb-badge cur">MAX ✨</div>`)
+      :isDone?`<div class="lb-badge done">✓ Unlocked</div>`
+      :`<div class="lb-badge locked">🔒 ${r.min.toLocaleString()} XP</div>`;
+    return`<div class="lb-row ${isCur?'lb-current':isDone?'lb-done':''}">
+      <div class="lb-row-info">
+        <div class="lb-row-name">${r.name}</div>
+        <div class="lb-row-xp">${xpRange}</div>
+        ${bar}
+      </div>
+      ${badge}
+    </div>`;
+  }).join('');
+
+  document.getElementById('lb-content').innerHTML=summaryHtml+'<div class="lb-ranks">'+rowsHtml+'</div>';
+  document.getElementById('lb-overlay').classList.add('open');
+}
+function closeLevelBook(){document.getElementById('lb-overlay').classList.remove('open');}
+
+// ── Theme picker ──────────────────────────────────────────────────────────────
+// ── Streak helpers (weekday + PTO aware) ─────────────────────────────────────
+function _isWorkingDay(d){const day=d.getDay();return day!==0&&day!==6;}
+function _isPTODay(d){
+  if(!S.ptoRanges||!S.ptoRanges.length)return false;
+  const t=d.getTime();
+  return S.ptoRanges.some(r=>{
+    const s=new Date(r.start);s.setHours(0,0,0,0);
+    const e=new Date(r.end);e.setHours(23,59,59,999);
+    return t>=s.getTime()&&t<=e.getTime();
+  });
+}
+function _prevCountingDay(fromDate){
+  const d=new Date(fromDate);
+  d.setDate(d.getDate()-1);d.setHours(12,0,0,0);
+  while(!_isWorkingDay(d)||_isPTODay(d)){d.setDate(d.getDate()-1);}
+  return d;
+}
+function _countingDaysBetween(startStr,endDate){
+  let count=0;
+  const d=new Date(startStr);d.setDate(d.getDate()+1);d.setHours(12,0,0,0);
+  const end=new Date(endDate);end.setHours(0,0,0,0);
+  while(d<end){if(_isWorkingDay(d)&&!_isPTODay(d))count++;d.setDate(d.getDate()+1);}
+  return count;
+}
+
+// ── PTO modal ────────────────────────────────────────────────────────────────
+function openPTOModal(){
+  _renderPTOChips();
+  document.getElementById('pto-overlay').classList.add('open');
+}
+function closePTOModal(){document.getElementById('pto-overlay').classList.remove('open');}
+function _renderPTOChips(){
+  const el=document.getElementById('pto-chips');if(!el)return;
+  if(!S.ptoRanges.length){el.innerHTML='<div class="pto-empty">No PTO dates set.</div>';return;}
+  el.innerHTML=S.ptoRanges.map((r,i)=>`
+    <div class="pto-chip">
+      <span>🌴 ${r.startLabel} → ${r.endLabel}</span>
+      <button class="pto-chip-del" onclick="removePTORange(${i})">✕</button>
+    </div>`).join('');
+}
+function addPTORange(){
+  const sv=document.getElementById('pto-start').value;
+  const ev=document.getElementById('pto-end').value;
+  if(!sv||!ev)return;
+  // date inputs return YYYY-MM-DD; parse as local midnight
+  const [sy,sm,sd]=sv.split('-').map(Number);
+  const [ey,em,ed]=ev.split('-').map(Number);
+  const start=new Date(sy,sm-1,sd);
+  const end=new Date(ey,em-1,ed);
+  if(end<start)return;
+  const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  S.ptoRanges.push({start:start.toDateString(),end:end.toDateString(),startLabel:fmt(start),endLabel:fmt(end)});
+  saveState();_savePTOFile();_renderPTOChips();_updatePTOState();
+  document.getElementById('pto-start').value='';
+  document.getElementById('pto-end').value='';
+}
+function _savePTOFile(){
+  fetch('/save-pto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ranges:S.ptoRanges})}).catch(()=>{});
+}
+function removePTORange(i){
+  S.ptoRanges.splice(i,1);
+  saveState();_savePTOFile();_renderPTOChips();_updatePTOState();
+}
+
+// ── Return Briefing ───────────────────────────────────────────────────────────
+const BRIEFING_HERO={
+  'select-star':'🍄','enchanted-forest':'🌿','starry-night':'🌌','deep-ocean':'🌊',
+  'golden-hour':'🌅','iron-grove':'⚒️','jolly-board':'🏴‍☠️','under-the-mountain':'⛏️','jane-austen':'📖'
+};
+async function _loadBriefing(){
+  try{
+    const r=await fetch('./briefing.json',{cache:'no-store'});
+    if(!r.ok)return;
+    const b=await r.json();
+    _showBriefing(b);
+  }catch(e){}
+}
+function _showBriefing(b){
+  const themeId=localStorage.getItem('qb-theme')||'enchanted-forest';
+  document.getElementById('briefing-hero').textContent=BRIEFING_HERO[themeId]||'🏕️';
+  document.getElementById('briefing-welcome').textContent=b.title||'Welcome back, '+(CFG.my_name||'You')+'!';
+  if(b.oooStart&&b.oooEnd){
+    document.getElementById('briefing-dates').textContent='Out '+b.oooStart+' – '+b.oooEnd;
+  }
+  const body=document.getElementById('briefing-body');
+  body.innerHTML='';
+  (b.sections||[]).forEach(sec=>{
+    if(!sec.items||!sec.items.length)return;
+    const d=document.createElement('div');
+    d.className='briefing-section';
+    const isUrgent=sec.id==='urgent';
+    d.innerHTML=`<div class="briefing-sec-title">${sec.icon||''} ${escHtml(sec.title)}</div>`+
+      `<ul class="briefing-items">${sec.items.map(i=>`<li class="briefing-item${isUrgent?' urgent':''}">${escHtml(i)}</li>`).join('')}</ul>`;
+    body.appendChild(d);
+  });
+  document.getElementById('briefing-overlay').classList.add('open');
+}
+async function dismissBriefing(){
+  document.getElementById('briefing-overlay').classList.remove('open');
+  try{await fetch('/dismiss-briefing',{method:'DELETE'});}catch(e){}
+}
+
+// ── Vacation mode ─────────────────────────────────────────────────────────────
+const VACATION_MSGS={
+  'select-star':        {hero:'🍄', title:'Your mushrooms can grow without you.',    sub:'Step away from the board, adventurer. You\'ve earned it.'},
+  'enchanted-forest':   {hero:'🌿', title:'Rest among the ancient trees.',           sub:'The forest whispers: breathe, wander, restore. The dungeon will wait.'},
+  'starry-night':       {hero:'🌌', title:'The stars will keep watch.',              sub:'Drift off, navigator. The cosmos can wait until your return.'},
+  'deep-ocean':         {hero:'🌊', title:'Drift with the current for a while.',     sub:'Even the deepest explorer needs to surface. Come back refreshed.'},
+  'golden-hour':        {hero:'🌅', title:'The golden hour belongs to you.',         sub:'Rest in the light. The quest board will keep faithfully until you return.'},
+  'iron-grove':         {hero:'⚒️', title:'Even the mightiest forge goes cold.',     sub:'Tend to yourself. The steel, and the tickets, can wait.'},
+  'jolly-board':        {hero:'🏴‍☠️',title:'Shore leave, sailor!',                  sub:'Hoist the 🌴 flag. The seven seas will be there when you\'re back.'},
+  'under-the-mountain': {hero:'⛏️', title:'The mountain rests — and so do you.',     sub:'The halls of stone endure. Return when you\'re refreshed and ready.'},
+  'jane-austen':        {hero:'📖', title:'It is a truth universally acknowledged…', sub:'…that every hardworking engineer deserves genuine rest. Close the laptop.'},
+};
+function _updatePTOState(){
+  const today=new Date();today.setHours(12,0,0,0);
+  const active=S.ptoRanges.some(r=>{
+    const s=new Date(r.start);s.setHours(0,0,0,0);
+    const e=new Date(r.end);e.setHours(23,59,59,999);
+    return today.getTime()>=s.getTime()&&today.getTime()<=e.getTime();
+  });
+  // Handover banner (pre-PTO day)
+  _checkHandoverBanner();
+  // PTO nav button indicator
+  const btn=document.getElementById('pto-nav-btn');
+  if(btn)btn.classList.toggle('pto-on',active);
+  // Streak pill frozen indicator
+  const firePill=document.querySelector('.pill.fire');
+  if(firePill)firePill.classList.toggle('pto-frozen',active);
+  // Vacation screen
+  if(active&&!sessionStorage.getItem('qb-peek')){
+    _showVacationScreen();
+  } else {
+    _hideVacationScreen();
+  }
+}
+function _showVacationScreen(){
+  // Find which PTO range is active to show end date
+  const today=new Date();today.setHours(12,0,0,0);
+  const range=S.ptoRanges.find(r=>{
+    const s=new Date(r.start);s.setHours(0,0,0,0);
+    const e=new Date(r.end);e.setHours(23,59,59,999);
+    return today.getTime()>=s.getTime()&&today.getTime()<=e.getTime();
+  });
+  const themeId=localStorage.getItem('qb-theme')||'enchanted-forest';
+  const msg=VACATION_MSGS[themeId]||{hero:'🌴',title:'Rest up, adventurer!',sub:'Your quests will be here when you return.'};
+  document.getElementById('vac-hero').textContent=msg.hero;
+  document.getElementById('vac-title').textContent=msg.title;
+  document.getElementById('vac-sub').textContent=msg.sub;
+  document.getElementById('vac-until').textContent=range?`PTO through ${range.endLabel}`:'';
+  document.getElementById('vac-streak').innerHTML=`🔥 Streak frozen at <strong>${S.streak}</strong>`;
+  document.getElementById('vacation-screen').style.display='flex';
+  // Hide board content
+  document.getElementById('t-today').style.display='none';
+  const bt=document.getElementById('t-backlog');if(bt)bt.style.display='none';
+  const at=document.getElementById('t-achievements');if(at)at.style.display='none';
+  const ct=document.getElementById('t-companion');if(ct)ct.style.display='none';
+  const sgt=document.getElementById('t-sage');if(sgt)sgt.style.display='none';
+}
+function _hideVacationScreen(){
+  document.getElementById('vacation-screen').style.display='none';
+  // Restore current tab
+  const active=document.querySelector('.tab-btn.on');
+  if(active)active.click();
+}
+function peekAtBoard(){
+  sessionStorage.setItem('qb-peek','1');
+  _hideVacationScreen();
+}
+
+// ── Handover Document ─────────────────────────────────────────────────────────
+function _isPrePTODay(){
+  if(!S.ptoRanges||!S.ptoRanges.length)return null;
+  const today=new Date();today.setHours(12,0,0,0);
+  for(const r of S.ptoRanges){
+    const s=new Date(r.start);s.setHours(12,0,0,0);
+    if(s<=today)continue; // already started or past
+    // Walk back from PTO start to find the last working non-PTO day
+    const prev=new Date(s);prev.setDate(prev.getDate()-1);
+    while(prev.getDay()===0||prev.getDay()===6||_isPTODay(prev))prev.setDate(prev.getDate()-1);
+    prev.setHours(12,0,0,0);
+    if(prev.getTime()===today.getTime())return r;
+  }
+  return null;
+}
+
+function _checkHandoverBanner(){
+  const pre=_isPrePTODay();
+  const banner=document.getElementById('handover-banner');
+  if(!banner)return;
+  if(pre){
+    document.getElementById('handover-banner-dates').textContent=`${pre.startLabel} – ${pre.endLabel}`;
+    banner.style.display='flex';
+  } else {
+    banner.style.display='none';
+  }
+}
+
+function _generateHandoverMd(){
+  const range=_isPrePTODay()||S.ptoRanges.filter(r=>new Date(r.start)>new Date()).sort((a,b)=>new Date(a.start)-new Date(b.start))[0]||null;
+  const now=new Date();
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmt=d=>`${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+  const L=[];
+  const ln=(s='')=>L.push(s);
+
+  ln('# Handover — '+(CFG.my_name||'You'));ln('');
+  if(range)ln(`**Out of office:** ${range.startLabel} – ${range.endLabel}`);
+  ln(`**Written:** ${fmt(now)}`);ln('');ln('---');ln('');
+
+  // ── Triage section: grouped by channel ──
+  const triages=S.tasks.filter(t=>t.type==='triage'&&!t.done);
+  if(triages.length){
+    ln('## Triage');ln('');
+    // group by t.key (channel) — fall back to "General" if no key
+    const byChannel={};
+    triages.forEach(t=>{
+      const ch=t.key||'General';
+      if(!byChannel[ch])byChannel[ch]=[];
+      byChannel[ch].push(t);
+    });
+    Object.entries(byChannel).forEach(([ch,tasks])=>{
+      ln(`### ${ch}`);ln('');
+      tasks.forEach(t=>{
+        const esc=t.escalated?' ⚠️':'';
+        ln(`- [${t.id}](${t.link||'#'}) — ${t.title}${esc}`);
+        if(t.desc)ln(`  > ${t.desc.replace(/\n/g,' ')}`);
+      });
+      ln('');
+      ln('📌 **Who to ping:** _add coverage contact here_');
+      ln('> 💡 Monitor the channel too — items can come in outside the board.');
+      ln('');
+    });
+    ln('---');ln('');
+  }
+
+  // ── Dev work: group by proj (epic/initiative) ──
+  const devTasks=S.tasks.filter(t=>!t.done&&!t.available&&t.type!=='triage'&&t.type!=='meeting');
+  if(devTasks.length){
+    // group by proj
+    const byProj={};
+    devTasks.forEach(t=>{
+      const p=t.proj||'General';
+      if(!byProj[p])byProj[p]=[];
+      byProj[p].push(t);
+    });
+    Object.entries(byProj).forEach(([proj,tasks])=>{
+      ln(`## ${proj}`);ln('');
+      tasks.forEach(t=>{
+        const esc=t.escalated?' ⚠️ **ESCALATED**':'';
+        ln(`- [${t.key||t.id}](${t.link||'#'}) — ${t.title}${esc}`);
+        if(t.desc)ln(`  > ${t.desc.replace(/\n/g,' ')}`);
+        if(t.dead==='today')ln('  🔥 Due today');
+        else if(t.dead==='tomorrow')ln('  ⏰ Due tomorrow');
+      });
+      ln('');
+      ln('📌 **Who to ping:** _add coverage contact here_');
+      ln('');ln('---');ln('');
+    });
+  }
+
+  // ── Notes / blockers ──
+  ln('## Notes / To Monitor');ln('');
+  ln('> _Add any blockers, pending decisions, prerequisites, or things to keep an eye on..._');ln('');
+
+  return L.join('\n');
+}
+
+function openHandover(){
+  const range=_isPrePTODay()||S.ptoRanges.filter(r=>new Date(r.start)>new Date()).sort((a,b)=>new Date(a.start)-new Date(b.start))[0]||null;
+  if(range){
+    document.getElementById('handover-subtitle').textContent=`PTO: ${range.startLabel} – ${range.endLabel} · Edit below, then export`;
+  }
+  document.getElementById('handover-editor').value=_generateHandoverMd();
+  document.getElementById('handover-overlay').classList.add('open');
+}
+
+function closeHandover(){
+  document.getElementById('handover-overlay').classList.remove('open');
+}
+
+function regenerateHandover(){
+  document.getElementById('handover-editor').value=_generateHandoverMd();
+}
+
+function copyHandover(){
+  const md=document.getElementById('handover-editor').value;
+  navigator.clipboard.writeText(md).then(()=>{
+    const btn=document.getElementById('handover-copy-btn');
+    const orig=btn.textContent;
+    btn.textContent='✓ Copied!';
+    btn.classList.add('handover-copied');
+    setTimeout(()=>{btn.textContent=orig;btn.classList.remove('handover-copied');},1800);
+  }).catch(()=>{});
+}
+
+function exportHandoverMd(){
+  const md=document.getElementById('handover-editor').value;
+  const now=new Date();
+  const fname=`handover-${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}.md`;
+  const blob=new Blob([md],{type:'text/markdown'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=fname;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function openThemePicker(){
+  const cur=localStorage.getItem('qb-theme')||'enchanted-forest';
+  document.getElementById('tp-list').innerHTML=Object.values(THEMES).map(t=>`
+    <div class="tp-card ${t.id===cur?'active':''}" onclick="selectTheme('${t.id}')">
+      <div class="tp-swatches">${t.preview.map(c=>`<div class="tp-swatch" style="background:${c}"></div>`).join('')}</div>
+      <div class="tp-deco">${t.emoji}</div>
+      <div class="tp-info"><div class="tp-name">${t.name}</div></div>
+      ${t.id===cur?'<div class="tp-check">✓</div>':''}
+    </div>`).join('');
+  document.getElementById('tp-overlay').classList.add('open');
+}
+function closeThemePicker(){document.getElementById('tp-overlay').classList.remove('open');}
+function selectTheme(id){applyTheme(id);ra();closeThemePicker();toast('🎨','Theme Changed!',THEMES[id].name+' '+THEMES[id].emoji);if(typeof onThemeMusicChanged==='function'){const _t=resolveTheme(id);onThemeMusicChanged(_t&&_t.music?_t.music:null);}}
+
+// ── Shared digest card builder ────────────────────────────────────────────────
+function digestCardHtml(d,{tagHtml,borderStyle,linkHtml,onAction,readDone,triedDone,xp}){
+  const fed=readDone||triedDone;
+  const diff=d.difficulty||'snack';
+  return `<div class="dig-card${fed?' fed':''}" style="${borderStyle}">
+    ${tagHtml}
+    <div class="dig-card-title">${d.title}</div>
+    <div class="dig-card-summary">${d.summary}</div>
+    ${d.challenge?`<div class="dig-challenge">💡 ${d.challenge}</div>`:''}
+    <div class="dig-actions">
+      ${linkHtml}
+      <button class="dig-btn${readDone?' done-btn':''}" onclick="${onAction}('${d.id}','read','${diff}')" ${readDone?'disabled':''}>📖 I read it (+${xp.read} XP)</button>
+      <button class="dig-btn${triedDone?' done-btn':''}" onclick="${onAction}('${d.id}','tried','${diff}')" ${triedDone?'disabled':''}>🧪 I tried it (+${xp.tried} XP)</button>
+    </div>
+  </div>`;
+}
+
+// ── AI Companion ──────────────────────────────────────────────────────────────
+const PET_ROSTER={
+  bitling: [{name:'Egg',     emoji:'🥚'},{name:'Bitling', emoji:'🐣'},{name:'Byte',     emoji:'🤖'},{name:'Nexus',     emoji:'🦾'}],
+  crawler: [{name:'Grub',    emoji:'🐛'},{name:'Crawler', emoji:'🪲'},{name:'Arachno',  emoji:'🕷️'},{name:'Scorpio',   emoji:'🦂'}],
+  weaver:  [{name:'Sprout',  emoji:'🌱'},{name:'Weaver',  emoji:'🌿'},{name:'Arboris',  emoji:'🌳'},{name:'Verdant',   emoji:'🌍'}],
+  ember:   [{name:'Spark',   emoji:'⚡'},{name:'Ember',   emoji:'🔥'},{name:'Magmar',   emoji:'🌋'},{name:'Solaris',   emoji:'☄️'}],
+  tideform:[{name:'Droplet', emoji:'💧'},{name:'Bubble',  emoji:'🫧'},{name:'Tideform', emoji:'🌊'},{name:'Vortex',    emoji:'🌀'}],
+  luminos: [{name:'Glimmer', emoji:'✨'},{name:'Stardust',emoji:'💫'},{name:'Luminos',  emoji:'🌟'},{name:'Cosmos',    emoji:'🌌'}],
+  bloom:   [{name:'Seedling',emoji:'🌰'},{name:'Bloom',   emoji:'🌸'},{name:'Floriana', emoji:'🌺'},{name:'Thornrose', emoji:'🪷'}],
+  aegis:   [{name:'Chick',   emoji:'🐤'},{name:'Fledge',  emoji:'🐦'},{name:'Pluma',    emoji:'🦜'},{name:'Aegis',     emoji:'🦅'}],
+  kraken:  [{name:'Finlet',  emoji:'🐟'},{name:'Puffer',  emoji:'🐡'},{name:'Inkari',   emoji:'🦑'},{name:'Kraken',    emoji:'🐙'}],
+};
+const PET_XP_THRESHOLDS=[0,400,1000,2200];
+const PET_XP={
+  snack: {read:6,  tried:15, hunger:10},
+  meal:  {read:10, tried:25, hunger:15},
+  feast: {read:15, tried:38, hunger:22},
+};
+const EGG_WEIGHTS=[
+  {line:'bitling',w:10},{line:'crawler',w:10},{line:'weaver',w:10},
+  {line:'ember',w:10},{line:'tideform',w:10},{line:'luminos',w:4},
+  {line:'bloom',w:10},{line:'aegis',w:10},{line:'kraken',w:10},
+];
+
+let CFG={my_name:'You'};
+let CP={lastRefreshed:'',digest:[]};
+let PET={xp:0,hunger:100,lastFed:'',readIds:[],triedIds:[],line:'bitling',eggs:[],retired:[]};
+
+function loadPetState(){
+  const raw=localStorage.getItem('qb-companion');
+  if(raw){
+    try{
+      const saved=JSON.parse(raw);
+      PET=Object.assign({xp:0,hunger:100,lastFed:'',readIds:[],triedIds:[],line:'bitling',eggs:[],retired:[]},saved);
+    }catch(e){}
+  }
+  if(PET.lastFed){
+    const today=new Date().toISOString().split('T')[0];
+    const days=Math.max(0,Math.round((new Date(today)-new Date(PET.lastFed))/86400000));
+    if(days>0)PET.hunger=Math.max(0,PET.hunger-10*days);
+  }
+}
+
+function savePetState(){localStorage.setItem('qb-companion',JSON.stringify(PET));}
+
+function _rollEgg(){
+  const total=EGG_WEIGHTS.reduce((s,e)=>s+e.w,0);
+  let r=Math.random()*total;
+  for(const e of EGG_WEIGHTS){r-=e.w;if(r<=0)return e.line;}
+  return EGG_WEIGHTS[0].line;
+}
+
+function _getPetStageInfo(){
+  const stages=PET_ROSTER[PET.line]||PET_ROSTER.bitling;
+  let si=0;
+  for(let i=0;i<PET_XP_THRESHOLDS.length;i++){if(PET.xp>=PET_XP_THRESHOLDS[i])si=i;}
+  return {stage:stages[si],idx:si};
+}
+
+function _petMsg(){
+  if(!PET.line)return 'Hatch an egg from your tray to get started! 🥚';
+  const h=PET.hunger;
+  if(h<20)return "I'm so hungry... feed me knowledge 😢";
+  if(h<50)return 'Getting peckish... any new AI tricks? 👀';
+  const {stage,idx}=_getPetStageInfo();
+  if(idx===0)return `I'm just a ${stage.name}, but I feel potential inside 🌟`;
+  if(idx===1)return `${stage.name} form! Keep feeding me knowledge 🌱`;
+  if(idx===2)return `${stage.name} is thriving! What shall we try next? ✨`;
+  return `LEGENDARY ${stage.name}! Retire me to unlock a new egg! 🏆`;
+}
+
+async function loadCompanion(){
+  try{
+    const r=await fetch('./companion.json?t='+Date.now());
+    if(!r.ok)return;
+    CP=await r.json();
+  }catch(e){}
+}
+
+function retirePet(){
+  const legend=PET_ROSTER[PET.line][3];
+  PET.retired.push({line:PET.line,retiredAt:Date.now()});
+  const newEgg=_rollEgg();
+  PET.eggs.push(newEgg);
+  const prevName=legend.name;
+  PET.line=null;
+  PET.xp=0;
+  savePetState();
+  unlock('byte_legend');
+  toast('🏆',prevName+' retired!','A new egg appeared in your tray 🥚');
+  renderCompanion();
+}
+
+function hatchEgg(idx){
+  if(idx<0||idx>=PET.eggs.length)return;
+  const lineId=PET.eggs[idx];
+  PET.eggs.splice(idx,1);
+  PET.line=lineId;
+  PET.xp=0;
+  PET.hunger=100;
+  PET.lastFed='';
+  savePetState();
+  const baby=PET_ROSTER[lineId][0];
+  toast('🥚','New pet hatched!',baby.emoji+' '+baby.name+' is ready to grow!');
+  renderCompanion();
+}
+
+function renderCompanion(){
+  const retireWrap=document.getElementById('pet-retire-wrap');
+  if(!PET.line){
+    document.getElementById('pet-stage-name').textContent='';
+    document.getElementById('pet-avatar').textContent='🪺';
+    document.getElementById('pet-name').textContent='No active pet';
+    document.getElementById('pet-hunger-val').textContent='–';
+    document.getElementById('pet-hunger-fill').style.width='0%';
+    document.getElementById('pet-xp-val').textContent='–';
+    document.getElementById('pet-xp-max').textContent='–';
+    document.getElementById('pet-stage-fill').style.width='0%';
+    retireWrap.innerHTML='';
+  } else {
+    const {stage,idx}=_getPetStageInfo();
+    const stageLabels=['Baby','Teen','Adult','Legendary'];
+    document.getElementById('pet-stage-name').textContent=stageLabels[idx];
+    document.getElementById('pet-avatar').textContent=stage.emoji;
+    document.getElementById('pet-name').textContent=stage.name;
+    document.getElementById('pet-hunger-val').textContent=Math.round(PET.hunger);
+    document.getElementById('pet-hunger-fill').style.width=PET.hunger+'%';
+    const isLegendary=idx===3;
+    document.getElementById('pet-xp-val').textContent=PET.xp;
+    document.getElementById('pet-xp-max').textContent=isLegendary?'MAX':PET_XP_THRESHOLDS[idx+1];
+    const fillPct=isLegendary?100:Math.min(100,Math.round((PET.xp-PET_XP_THRESHOLDS[idx])/(PET_XP_THRESHOLDS[idx+1]-PET_XP_THRESHOLDS[idx])*100));
+    document.getElementById('pet-stage-fill').style.width=fillPct+'%';
+    retireWrap.innerHTML=isLegendary?'<button class="pet-retire-btn" onclick="retirePet()">🏆 Retire to Collection</button>':'';
+  }
+  document.getElementById('pet-msg').textContent=_petMsg();
+
+  const eggTray=document.getElementById('egg-tray');
+  const eggItems=document.getElementById('egg-tray-items');
+  if(PET.eggs&&PET.eggs.length>0){
+    eggTray.style.display='';
+    eggItems.innerHTML=PET.eggs.map((lineId,i)=>{
+      const baby=(PET_ROSTER[lineId]||PET_ROSTER.bitling)[0];
+      return `<span class="egg-item" onclick="hatchEgg(${i})" title="Hatch: ${baby.name}">${baby.emoji}</span>`;
+    }).join('');
+  } else {
+    eggTray.style.display='none';
+  }
+
+  const collSection=document.getElementById('collection-section');
+  const collGrid=document.getElementById('collection-grid');
+  if(PET.retired&&PET.retired.length>0){
+    collSection.style.display='';
+    collGrid.innerHTML=PET.retired.map(r=>{
+      const legend=(PET_ROSTER[r.line]||PET_ROSTER.bitling)[3];
+      return `<div class="collection-item" title="${legend.name}">${legend.emoji}<div class="collection-item-name">${legend.name}</div></div>`;
+    }).join('');
+  } else {
+    collSection.style.display='none';
+  }
+
+  const list=document.getElementById('dig-list');
+  if(CP.lastRefreshed)document.getElementById('digest-refresh').textContent='Last refreshed: '+CP.lastRefreshed;
+  if(!CP.digest||!CP.digest.length){
+    list.innerHTML=`<div class="companion-empty"><div class="big-ico">🧠</div><p>No digest yet!<br>Say <strong>"AI Boost!"</strong> to pull AI insights from your team's Slack channels.</p></div>`;
+    return;
+  }
+  list.innerHTML=CP.digest.map(d=>{
+    const isCurriculum=d.channel==='claude-curriculum';
+    const diff=d.difficulty||'snack';
+    const diffLabel=diff==='feast'?'🍱 Feast':diff==='meal'?'🍽 Meal':'🍪 Snack';
+    const tagHtml=isCurriculum
+      ?`<span class="dig-pill" style="background:var(--lilac-lt);color:var(--lilac-dk)">📚 Byte's Lesson</span>`
+      :`<span class="dig-pill dig-pill-${diff}">${diffLabel}</span> <span class="dig-pill dig-pill-${diff}" style="margin-left:4px">${diffLabel}</span>`;
+    const linkHtml=d.link?`<a class="qlink" href="${d.link}" target="_blank">${isCurriculum?'📖 Read the docs':'🔗 View thread'}</a>`:'';
+    const xp=PET_XP[diff]||PET_XP.snack;
+    const readDone=(PET.readIds||[]).includes(d.id);
+    const triedDone=(PET.triedIds||[]).includes(d.id);
+    const borderStyle=isCurriculum&&!(readDone||triedDone)?'border-color:var(--lilac);':'';
+    return digestCardHtml(d,{tagHtml,borderStyle,linkHtml,onAction:'feedPet',readDone,triedDone,xp});
+  }).join('');
+}
+
+// ── Sage Career Coach ────────────────────────────────────────────────────────
+let SAGE={lastRefreshed:null,digest:[]};
+let SAGE_CURR={taught:[],tracks:{},concepts:[]};
+
+async function loadSage(){
+  try{const r=await fetch('./sage.json?t='+Date.now());if(r.ok)SAGE=await r.json();}catch(e){}
+  try{const r=await fetch('./sage-curriculum.json?t='+Date.now());if(r.ok)SAGE_CURR=await r.json();}catch(e){}
+}
+
+function renderSage(){
+  const taughtSet=new Set(SAGE_CURR.taught||[]);
+  const concepts=SAGE_CURR.concepts||[];
+  const sweAll=concepts.filter(c=>c.track==='swe');
+  const dataAll=concepts.filter(c=>c.track==='data');
+  const sweDone=sweAll.filter(c=>taughtSet.has(c.id)).length;
+  const dataDone=dataAll.filter(c=>taughtSet.has(c.id)).length;
+  document.getElementById('sage-swe-fill').style.width=sweAll.length?Math.round(sweDone/sweAll.length*100)+'%':'0%';
+  document.getElementById('sage-swe-pct').textContent=sweDone+' / '+sweAll.length+' concepts';
+  document.getElementById('sage-data-fill').style.width=dataAll.length?Math.round(dataDone/dataAll.length*100)+'%':'0%';
+  document.getElementById('sage-data-pct').textContent=dataDone+' / '+dataAll.length+' concepts';
+  if(SAGE.lastRefreshed)document.getElementById('sage-refresh-label').textContent='Last refreshed: '+SAGE.lastRefreshed;
+  const list=document.getElementById('sage-list');
+  if(!SAGE.digest||!SAGE.digest.length){
+    list.innerHTML=`<div class="sage-empty"><div class="big-ico">🔮</div><p>No lesson yet!<br>Say <strong>"Sage Boost"</strong> to pull today's career lesson from Lore.</p></div>`;
+    return;
+  }
+  list.innerHTML=SAGE.digest.map(d=>{
+    const diff=d.difficulty||'snack';
+    const diffLabel=diff==='feast'?'🍱 Feast':diff==='meal'?'🍽 Meal':'🍪 Snack';
+    const trackClass=d.track==='swe'?'sage-pill-swe':d.track==='data'?'sage-pill-data':'';
+    const trackLabel=d.track==='swe'?'⚙️ SWE':d.track==='data'?'🗄️ Data':'📚 Lesson';
+    const tagHtml=`<span class="dig-pill ${trackClass}">${trackLabel}</span> <span class="dig-pill dig-pill-${diff}" style="margin-left:4px">${diffLabel}</span>`;
+    const linkHtml=d.link?`<a class="qlink" href="${d.link}" target="_blank">📖 Read / Watch</a>`:'';
+    const xp=PET_XP[diff]||PET_XP.snack;
+    const readDone=(S.sageReadIds||[]).includes(d.id);
+    const triedDone=(S.sageTriedIds||[]).includes(d.id);
+    const borderStyle=!(readDone||triedDone)?'border-color:var(--sky);':'';
+    return digestCardHtml(d,{tagHtml,borderStyle,linkHtml,onAction:'markSageLesson',readDone,triedDone,xp});
+  }).join('');
+}
+
+function markSageLesson(id,action,diff){
+  const xpTable=PET_XP[diff]||PET_XP.snack;
+  const gain=xpTable[action]||xpTable.read;
+  S.xp+=gain;S.xpToday+=gain;S.totalXp+=gain;
+  if(!S.sageReadIds)S.sageReadIds=[];
+  if(!S.sageTriedIds)S.sageTriedIds=[];
+  if(action==='read'&&!S.sageReadIds.includes(id))S.sageReadIds.push(id);
+  if(action==='tried'&&!S.sageTriedIds.includes(id))S.sageTriedIds.push(id);
+  const sageDone=new Set([...S.sageReadIds,...S.sageTriedIds]).size;
+  if(sageDone>=1)unlock('sage_first');
+  if(sageDone>=5)unlock('sage_scholar');
+  saveState();
+  toast('🔮','Lore is impressed!','+'+gain+' XP · Your career path grows clearer 🌟');
+  renderSage();ra();
+}
+
+function feedPet(id,action,diff){
+  if(!PET.line){toast('🥚','No active pet!','Hatch an egg first.');return;}
+  const xpTable=PET_XP[diff]||PET_XP.snack;
+  const gain=xpTable[action]||xpTable.read;
+  PET.xp+=gain;
+  PET.hunger=Math.min(100,PET.hunger+xpTable.hunger);
+  PET.lastFed=new Date().toISOString().split('T')[0];
+  if(action==='read'&&!PET.readIds.includes(id))PET.readIds.push(id);
+  if(action==='tried'&&!PET.triedIds.includes(id))PET.triedIds.push(id);
+  savePetState();
+  const {stage}=_getPetStageInfo();
+  toast('🧠',stage.name+' learned something!','+'+gain+' XP · '+stage.emoji+' '+stage.name);
+  renderCompanion();
+}
+
+// ── Daily Learning ────────────────────────────────────────────────────────
+function renderQuizSec(){
+  const e=document.getElementById('sec-learning');
+  if(!e)return;
+  const tasks=S.tasks.filter(t=>t.type==='learning');
+  if(!tasks.length){e.innerHTML=`<div class="empty"><span class="e-ico">📚</span>No lessons today!</div>`;return;}
+  e.innerHTML=tasks.map(lrnCard).join('');
+  updateQuizTimers();
+}
+
+function updateQuizTimers(){
+  const now=new Date();
+  const midnight=new Date(now);midnight.setHours(24,0,0,0);
+  const msLeft=midnight-now;
+  const h=Math.floor(msLeft/3600000);
+  const m=Math.floor((msLeft%3600000)/60000);
+  const label=msLeft>0?`⏳ Next quest in ${h}h ${m}m`:`✨ New day — type <b>summon</b> to refresh`;
+  document.querySelectorAll('.quiz-timer').forEach(el=>{el.innerHTML=label;});
+}
+setInterval(updateQuizTimers,60000);
+
+function lrnCard(t){
+  if(t.quizType==='ai-learn')return aiLearnCard(t);
+  if(t.quizType==='ai-career')return aiCareerCard(t);
+  if(t.quizType==='be-code')return beCodeCard(t);
+  if(t.quizType==='fe-code')return feCodeCard(t);
+  return feCodeMcCard(t); // fe-mc: code snippet + multiple choice
+}
+
+// ── FE: code snippet + multiple choice ───────────────────────────────────
+function feCodeMcCard(t){
+  const labels=['A','B','C','D'];
+  const answered=t.quizAnswer!==undefined;
+  const isCorrect=answered&&t.quizAnswer===t.answer;
+  const codeHtml=t.code?`<pre class="lrn-code">${t.code}</pre>`:'';
+  const choicesHtml=(t.choices||[]).map((c,i)=>{
+    let cls='';
+    if(answered){if(i===t.answer)cls='choice-correct';else if(i===t.quizAnswer)cls='choice-wrong';}
+    return`<button class="quiz-choice ${cls}" ${answered?'disabled':''} onclick="answerQuiz('${t.id}',${i},event)"><span class="quiz-lbl">${labels[i]}.</span>${c}</button>`;
+  }).join('');
+  const resultMsg=answered?(isCorrect?`✓ Correct! +${t.xp} XP`:'✗ Not quite — see explanation below.'):'';
+  return`<div class="lrn-card ${answered?(isCorrect?'correct':'wrong'):''}" id="qc${t.id}">
+    <div class="lrn-track">${t.proj||'🖥️ Frontend'}</div>
+    <div class="quiz-q">${t.title}</div>
+    ${codeHtml}
+    <div class="quiz-choices">${choicesHtml}</div>
+    <div class="lrn-result ${answered?'show':''} ${answered?(isCorrect?'win':'lose'):''}">${resultMsg}</div>
+    <div class="lrn-explain ${answered?'show':''}">${t.explanation||''}</div>
+  </div>`;
+}
+
+function answerQuiz(id,choiceIdx,e){
+  e.stopPropagation();
+  const t=S.tasks.find(x=>x.id===id);
+  if(!t||t.quizAnswer!==undefined)return;
+  t.quizAnswer=choiceIdx;
+  const isCorrect=choiceIdx===t.answer;
+  if(isCorrect){gainXP(t.xp,e);S.doneToday++;S.doneAllTime=(S.doneAllTime||0)+1;t.done=true;toast('🖥️','Correct!',`+${t.xp} XP ✨`);}
+  else{toast('💡','Not quite!','Check the explanation.');}
+  saveState();renderQuizSec();set('cnt-learning',S.tasks.filter(t=>t.type==='learning'&&!t.done).length);
+  if(isCorrect)ra();
+}
+
+// ── shared: set learning flow state and re-render ────────────────────────
+function setLrnState(id,state){
+  const t=S.tasks.find(x=>x.id===id);
+  if(!t)return;
+  t.lrnState=state;
+  saveState();renderQuizSec();
+}
+
+// ── FE: write code challenge with optional lesson ─────────────────────────
+function feCodeCard(t){
+  const submitted=t.quizAnswer!==undefined;
+  const isCorrect=t.quizAnswer===true;
+  const editorId='fe-ed-'+t.id;
+  const savedCode=t.submittedCode||'';
+  const attempts=t.lrnAttempts||0;
+  const maxTries=3;
+
+  if(submitted){
+    const fbHtml=(!isCorrect&&t.lrnFeedback&&t.lrnFeedback.length)
+      ?`<div class="be-feedback">${t.lrnFeedback.map(h=>`<div class="be-hint">⚠ ${h}</div>`).join('')}</div>`:'';
+    return`<div class="lrn-card ${isCorrect?'correct':'wrong'}" id="qc${t.id}">
+      <div class="lrn-track">${t.proj||'🖥️ Frontend'}</div>
+      <div class="lrn-result show ${isCorrect?'win':'lose'}">${isCorrect?`✓ Looks right! +${t.xp} XP`:'✗ No more tries — see the correct answer:'}</div>
+      ${fbHtml}
+      ${isCorrect?`<div class="be-answer-label">Your answer</div><pre class="be-correct-code show" style="background:#1a1a2b;color:#cdd6f4">${savedCode}</pre>`:''}
+      <div class="be-answer-label">${isCorrect?'Reference answer':'Correct answer'}</div>
+      <pre class="be-correct-code show">${t.correctAnswer||''}</pre>
+      <div class="lrn-explain show">${t.explanation||''}</div>
+      <div class="quiz-timer" id="qt-${t.id}"></div>
+    </div>`;
+  }
+
+  if(t.lrnState==='lesson'){
+    return`<div class="lrn-card" id="qc${t.id}">
+      <div class="lrn-track">${t.proj||'🖥️ Frontend'}</div>
+      <div class="be-lesson">${t.lesson||''}</div>
+      ${t.lessonCode?`<pre class="lrn-code">${t.lessonCode}</pre>`:''}
+      <button class="be-submit" onclick="setLrnState('${t.id}',null)">Ready — give me the challenge!</button>
+    </div>`;
+  }
+
+  const livesLeft=maxTries-attempts;
+  const livesHtml=attempts>0
+    ?`<div class="be-lives">${'❤️'.repeat(livesLeft)}${'🖤'.repeat(attempts)}<span>${livesLeft} tr${livesLeft===1?'y':'ies'} left</span></div>`:'';
+  const fbHtml=(t.lrnFeedback&&t.lrnFeedback.length)
+    ?`<div class="be-feedback">${t.lrnFeedback.map(h=>`<div class="be-hint">⚠ ${h}</div>`).join('')}</div>`:'';
+
+  return`<div class="lrn-card" id="qc${t.id}">
+    <div class="lrn-track">${t.proj||'🖥️ Frontend'}</div>
+    <div class="quiz-q">${t.challenge||t.title||''}</div>
+    ${t.code?`<pre class="lrn-code">${t.code}</pre>`:''}
+    ${livesHtml}${fbHtml}
+    <textarea class="be-editor" id="${editorId}">${attempts>0?savedCode:(t.placeholder||'')}</textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+      <button class="be-submit" onclick="submitFECode('${t.id}',event)">Submit →</button>
+      ${t.lesson?`<button class="be-submit" style="opacity:0.75" onclick="setLrnState('${t.id}','lesson')">I haven't learned this yet</button>`:''}
+    </div>
+  </div>`;
+}
+
+// ── Validators ────────────────────────────────────────────────────────────
+function phpLint(code){
+  const hints=[];
+  code.split('\n').forEach((raw,i)=>{
+    const line=raw.trim();
+    if(!line||line.startsWith('//')||line.startsWith('<?')||line.endsWith('{')||line==='}')return;
+    if(/\breturn\b|\becho\b|\$\w+\s*=/.test(line)&&!line.endsWith(';')&&!line.endsWith(','))
+      hints.push(`Line ${i+1}: missing semicolon`);
+  });
+  if(code.includes('${$'))
+    hints.push('`${$...}` is a PHP variable variable — inside a double-quoted string use `{$donor[\'key\']}`, or build the string with dot concatenation');
+  return hints;
+}
+
+function validateFECode(code,task){
+  const hints=[];
+  try{
+    const cleaned=code.replace(/^import\s+.*;\s*$/gm,'');
+    new Function(cleaned);
+  }catch(err){hints.push('Syntax error: '+err.message);return{correct:false,hints};}
+  (task.forbiddenPatterns||[]).forEach(fp=>{
+    const pat=typeof fp==='string'?fp:fp.pattern;
+    const hint=typeof fp==='string'?`"${pat}" looks incorrect`:fp.hint;
+    if(code.includes(pat))hints.push(hint);
+  });
+  const missing=(task.checkPatterns||[]).filter(p=>!code.includes(p));
+  if(missing.length)hints.push("Return value or structure doesn't match — double-check what you're returning");
+  return{correct:hints.length===0,hints};
+}
+
+function validatePHPCode(code,task){
+  const hints=[...phpLint(code)];
+  (task.forbiddenPatterns||[]).forEach(fp=>{
+    const pat=typeof fp==='string'?fp:fp.pattern;
+    const hint=typeof fp==='string'?`"${pat}" looks incorrect`:fp.hint;
+    if(code.includes(pat))hints.push(hint);
+  });
+  const missing=(task.checkPatterns||[]).filter(p=>!code.includes(p));
+  if(missing.length)hints.push("Output doesn't match — check your string format and return value");
+  return{correct:hints.length===0,hints};
+}
+
+function submitFECode(id,e){
+  e.stopPropagation();
+  const t=S.tasks.find(x=>x.id===id);
+  if(!t||t.quizAnswer!==undefined)return;
+  const editor=document.getElementById('fe-ed-'+id);
+  const code=editor?editor.value:'';
+  t.submittedCode=code;
+  if(t.lrnAttempts===undefined)t.lrnAttempts=0;
+  const{correct,hints}=validateFECode(code,t);
+  if(correct){
+    t.quizAnswer=true;t.done=true;t.lrnFeedback=[];t.completedAt=Date.now();
+    gainXP(t.xp,e);S.doneToday++;S.doneAllTime=(S.doneAllTime||0)+1;
+    toast('🖥️','Correct!',`+${t.xp} XP ✨`);
+  }else{
+    t.lrnAttempts++;
+    t.lrnFeedback=hints.length?hints:['Check your structure and return value'];
+    if(t.lrnAttempts>=3){t.quizAnswer=false;t.completedAt=Date.now();toast('💡','No more tries','See the correct answer below.');}
+    else{const r=3-t.lrnAttempts;toast('💡',`Not quite — ${r} tr${r===1?'y':'ies'} left`,'Check the feedback below.');}
+  }
+  saveState();renderQuizSec();set('cnt-learning',S.tasks.filter(t=>t.type==='learning'&&!t.done).length);
+  if(correct)ra();
+}
+
+// ── AI: Claude tools & features ──────────────────────────────────────────
+function aiLearnCard(t){
+  const read=t.quizAnswer===1;
+  return`<div class="lrn-card" id="qc${t.id}">
+    <div class="lrn-track">🤖 Claude Tools</div>
+    <div class="quiz-q">${t.title}</div>
+    <div class="ai-insight">${t.insight||''}</div>
+    ${t.source?`<div class="ai-source">${t.source}</div>`:''}
+    <button class="ai-read-btn" ${read?'disabled':''} onclick="markAiRead('${t.id}',event)">${read?'Read ✓':'Got it — mark as read'}</button>
+    <div class="ai-read-done ${read?'show':''}">+${t.xp} XP earned ✨</div>
+    ${read?`<div class="quiz-timer" id="qt-${t.id}"></div>`:''}
+  </div>`;
+}
+
+// ── AI: career & SE growth ────────────────────────────────────────────────
+function aiCareerCard(t){
+  const read=t.quizAnswer===1;
+  return`<div class="lrn-card" id="qc${t.id}">
+    <div class="lrn-track">🚀 AI & Growth</div>
+    <div class="quiz-q">${t.title}</div>
+    <div class="ai-insight">${t.insight||''}</div>
+    ${t.source?`<div class="ai-source">${t.source}</div>`:''}
+    <button class="ai-growth-btn" ${read?'disabled':''} onclick="markAiRead('${t.id}',event)">${read?'Read ✓':'Got it — mark as read'}</button>
+    <div class="ai-read-done ${read?'show':''}">+${t.xp} XP earned ✨</div>
+    ${read?`<div class="quiz-timer" id="qt-${t.id}"></div>`:''}
+  </div>`;
+}
+
+function markAiRead(id,e){
+  e.stopPropagation();
+  const t=S.tasks.find(x=>x.id===id);
+  if(!t||t.quizAnswer===1)return;
+  t.quizAnswer=1;t.done=true;t.completedAt=Date.now();
+  gainXP(t.xp,e);S.doneToday++;S.doneAllTime=(S.doneAllTime||0)+1;
+  toast('🤖','Insight absorbed!',`+${t.xp} XP ✨`);
+  saveState();renderQuizSec();set('cnt-learning',S.tasks.filter(t=>t.type==='learning'&&!t.done).length);ra();
+}
+
+// ── BE: ask → teach → quiz flow ───────────────────────────────────────────
+function beCodeCard(t){
+  const submitted=t.quizAnswer!==undefined;
+  const isCorrect=t.quizAnswer===true;
+  const editorId='be-ed-'+t.id;
+  const savedCode=t.submittedCode||'';
+  const state=t.lrnState;
+  const attempts=t.lrnAttempts||0;
+  const maxTries=3;
+
+  if(submitted){
+    const fbHtml=(!isCorrect&&t.lrnFeedback&&t.lrnFeedback.length)
+      ?`<div class="be-feedback">${t.lrnFeedback.map(h=>`<div class="be-hint">⚠ ${h}</div>`).join('')}</div>`:'';
+    return`<div class="lrn-card ${isCorrect?'correct':'wrong'}" id="qc${t.id}">
+      <div class="lrn-track">${t.proj||'⚙️ Backend'}</div>
+      <div class="lrn-result show ${isCorrect?'win':'lose'}">${isCorrect?`✓ Looks right! +${t.xp} XP`:'✗ No more tries — see the correct answer:'}</div>
+      ${fbHtml}
+      ${isCorrect?`<div class="be-answer-label">Your answer</div><pre class="be-correct-code show" style="background:#1a1a2b;color:#cdd6f4">${savedCode}</pre>`:''}
+      <div class="be-answer-label">${isCorrect?'Reference answer':'Correct answer'}</div>
+      <pre class="be-correct-code show">${t.correctAnswer||''}</pre>
+      <div class="lrn-explain show">${t.explanation||''}</div>
+      <div class="quiz-timer" id="qt-${t.id}"></div>
+    </div>`;
+  }
+
+  if(!state){
+    return`<div class="lrn-card" id="qc${t.id}">
+      <div class="lrn-track">${t.proj||'⚙️ Backend'}</div>
+      <div class="quiz-q">Do you know about <strong>${t.topic||'this topic'}</strong>?</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="be-submit" onclick="setLrnState('${t.id}','quiz')">Yes — quiz me!</button>
+        <button class="be-submit" style="opacity:0.75" onclick="setLrnState('${t.id}','lesson')">No — teach me first</button>
+      </div>
+    </div>`;
+  }
+
+  if(state==='lesson'){
+    return`<div class="lrn-card" id="qc${t.id}">
+      <div class="lrn-track">${t.proj||'⚙️ Backend'}</div>
+      <div class="be-lesson">${t.lesson||''}</div>
+      ${t.lessonCode?`<pre class="lrn-code">${t.lessonCode}</pre>`:''}
+      <button class="be-submit" onclick="setLrnState('${t.id}','quiz')">Got it — give me the quiz!</button>
+    </div>`;
+  }
+
+  const livesLeft=maxTries-attempts;
+  const livesHtml=attempts>0
+    ?`<div class="be-lives">${'❤️'.repeat(livesLeft)}${'🖤'.repeat(attempts)}<span>${livesLeft} tr${livesLeft===1?'y':'ies'} left</span></div>`:'';
+  const fbHtml=(t.lrnFeedback&&t.lrnFeedback.length)
+    ?`<div class="be-feedback">${t.lrnFeedback.map(h=>`<div class="be-hint">⚠ ${h}</div>`).join('')}</div>`:'';
+
+  return`<div class="lrn-card" id="qc${t.id}">
+    <div class="lrn-track">${t.proj||'⚙️ Backend'}</div>
+    <div class="be-challenge">${t.challenge||''}</div>
+    ${livesHtml}${fbHtml}
+    <textarea class="be-editor" id="${editorId}">${attempts>0?savedCode:(t.placeholder||'')}</textarea>
+    <button class="be-submit" onclick="submitCode('${t.id}',event)">Submit →</button>
+  </div>`;
+}
+
+function submitCode(id,e){
+  e.stopPropagation();
+  const t=S.tasks.find(x=>x.id===id);
+  if(!t||t.quizAnswer!==undefined)return;
+  const editor=document.getElementById('be-ed-'+id);
+  const code=editor?editor.value:'';
+  t.submittedCode=code;
+  if(t.lrnAttempts===undefined)t.lrnAttempts=0;
+  const{correct,hints}=validatePHPCode(code,t);
+  if(correct){
+    t.quizAnswer=true;t.done=true;t.lrnFeedback=[];t.completedAt=Date.now();
+    gainXP(t.xp,e);S.doneToday++;S.doneAllTime=(S.doneAllTime||0)+1;
+    toast('⚙️','Correct!',`+${t.xp} XP ✨`);
+  }else{
+    t.lrnAttempts++;
+    t.lrnFeedback=hints.length?hints:['Check your logic and string format'];
+    if(t.lrnAttempts>=3){t.quizAnswer=false;t.completedAt=Date.now();toast('💡','No more tries','See the correct answer below.');}
+    else{const r=3-t.lrnAttempts;toast('💡',`Not quite — ${r} tr${r===1?'y':'ies'} left`,'Check the feedback below.');}
+  }
+  saveState();renderQuizSec();set('cnt-learning',S.tasks.filter(t=>t.type==='learning'&&!t.done).length);
+  if(correct)ra();
+}
+
+init();
+</script>
+<script>
+// ── Background music (YouTube IFrame API) ────────────────────────────────────
+(function(){
+  const tag=document.createElement('script');
+  tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+
+let _ytPlayer=null;
+let _musicPlaying=false;
+let _musicReady=false;
+
+window.onYouTubeIframeAPIReady=function(){
+  const vid=_activeMusicId();
+  if(!vid)return;
+  _ytPlayer=new YT.Player('yt-player',{
+    videoId:vid,
+    playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,loop:1,playlist:vid},
+    events:{
+      onReady:function(){_musicReady=true;},
+      onStateChange:function(e){
+        if(e.data===YT.PlayerState.ENDED)_ytPlayer.seekTo(0);
+        _musicPlaying=(e.data===YT.PlayerState.PLAYING);
+        _updateMusicBtn();
+      }
+    }
+  });
+};
+
+function _activeMusicId(){
+  const id=localStorage.getItem('qb-theme')||'enchanted-forest';
+  const theme=typeof resolveTheme==='function'?resolveTheme(id):null;
+  return theme&&theme.music?theme.music:null;
+}
+
+function musicToggle(){
+  if(!_musicReady||!_ytPlayer){return;}
+  if(_musicPlaying){_ytPlayer.pauseVideo();}
+  else{_ytPlayer.playVideo();}
+}
+
+function onThemeMusicChanged(newVid){
+  if(!_musicReady||!_ytPlayer||!newVid)return;
+  if(_musicPlaying){_ytPlayer.loadVideoById(newVid);}
+  else{_ytPlayer.cueVideoById(newVid);}
+}
+
+function _updateMusicBtn(){
+  const btn=document.getElementById('music-btn');
+  if(!btn)return;
+  if(_musicPlaying){btn.textContent='🎶';btn.classList.add('on');btn.title='Pause music';}
+  else{btn.textContent='🎵';btn.classList.remove('on');btn.title='Play background music';}
+}
+</script>
+<script>
+// ── Break Reminders ───────────────────────────────────────────────────────────
+(function(){
+  function _localDate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  const SK='qb-session-'+_localDate();
+  let sessionStart=parseInt(localStorage.getItem(SK)||'0');
+  if(!sessionStart){sessionStart=Date.now();localStorage.setItem(SK,sessionStart);}
+
+  const TIERS=[
+    {id:'micro',   emoji:'🧘', label:'Micro Break',    msg:'Look away, roll your shoulders. 90 seconds is all it takes.',    interval:45*60*1000, snooze:10*60*1000, confirm:false},
+    {id:'mini',    emoji:'🚶', label:'Mini Break',     msg:'5-minute walk. Step away from the screen and move.',             interval:45*60*1000, snooze:10*60*1000, confirm:false},
+    {id:'standard',emoji:'🌿', label:'Standard Break', msg:"3-hour mark. This one's non-negotiable — take a real break.",   interval:90*60*1000, snooze:15*60*1000, confirm:true }
+  ];
+
+  let tierIdx=0;
+  let nextFireTime=sessionStart+TIERS[0].interval;
+  let _brTimer=null;
+
+  function _chime(){
+    try{
+      const ctx=new(window.AudioContext||window.webkitAudioContext)();
+      const osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.connect(g);g.connect(ctx.destination);
+      osc.type='sine';
+      osc.frequency.setValueAtTime(660,ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(440,ctx.currentTime+0.5);
+      g.gain.setValueAtTime(0.22,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+1.6);
+      osc.start();osc.stop(ctx.currentTime+1.6);
+    }catch(e){}
+  }
+
+  function _schedule(){
+    if(_brTimer)clearTimeout(_brTimer);
+    _brTimer=setTimeout(_fire,Math.max(0,nextFireTime-Date.now()));
+  }
+
+  function _hide(){
+    const el=document.getElementById('break-toast');
+    if(el)el.classList.remove('visible');
+  }
+
+  function _fire(){
+    _chime();
+    const tier=TIERS[tierIdx];
+    const el=document.getElementById('break-toast');
+    if(!el)return;
+    el.querySelector('.bt-icon').textContent=tier.emoji;
+    el.querySelector('.bt-label').textContent=tier.label;
+    el.querySelector('.bt-msg').textContent=tier.msg;
+    const acts=el.querySelector('.bt-actions');
+    acts.innerHTML='';
+
+    const sBtn=document.createElement('button');
+    sBtn.className='bt-btn bt-snooze';
+    sBtn.textContent='Snooze '+(tier.snooze/60000)+' min';
+    sBtn.onclick=function(){_hide();nextFireTime=Date.now()+tier.snooze;_schedule();};
+
+    const dBtn=document.createElement('button');
+    dBtn.className='bt-btn bt-confirm';
+    dBtn.textContent=tier.confirm?'I took a break ✓':'Got it';
+    dBtn.onclick=function(){_hide();tierIdx=(tierIdx+1)%TIERS.length;nextFireTime=Date.now()+TIERS[tierIdx].interval;_schedule();};
+
+    acts.appendChild(sBtn);acts.appendChild(dBtn);
+    el.classList.add('visible');
+  }
+
+  _schedule();
+
+  const _badge=document.getElementById('break-timer-badge');
+  const _bti=document.getElementById('bti');
+  const _btc=document.getElementById('btc');
+  function _updateBadge(){
+    if(!_badge)return;
+    const toast=document.getElementById('break-toast');
+    if(toast&&toast.classList.contains('visible')){
+      _bti.textContent=TIERS[tierIdx].emoji;
+      _btc.textContent='now';
+      _badge.title=TIERS[tierIdx].label+' — time to move!';
+      _badge.classList.remove('break-soon');
+      return;
+    }
+    const rem=Math.max(0,nextFireTime-Date.now());
+    const mins=Math.floor(rem/60000);
+    const secs=Math.floor((rem%60000)/1000);
+    const soon=rem<5*60*1000;
+    _bti.textContent=soon?'⌛':'⏳';
+    _btc.textContent=mins+':'+String(secs).padStart(2,'0');
+    _badge.title='Next: '+TIERS[tierIdx].label+' in '+mins+'m';
+    _badge.classList.toggle('break-soon',soon);
+  }
+  setInterval(_updateBadge,1000);
+  _updateBadge();
+})();
+</script>
+</body>
+</html>
